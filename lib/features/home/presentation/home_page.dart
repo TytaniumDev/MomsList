@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:moms_list/design_system/design_system.dart';
-import 'package:moms_list/features/account/account.dart';
 import 'package:moms_list/features/feedback/feedback.dart';
 import 'package:moms_list/features/grocery/grocery.dart';
+import 'package:moms_list/features/settings/settings.dart';
 import 'package:moms_list/l10n/l10n.dart';
 
 /// The app's main page: the list for the store Mom picked, with the store's
@@ -24,7 +24,8 @@ class HomePage extends ConsumerWidget {
           : (menuContext) =>
                 StoreMenu(onDone: () => Navigator.of(menuContext).pop()),
       titleTapHint: l10n.switchStoreHint,
-      actions: const [SignOutButton(), FeedbackButton()],
+      // Kept to just these two so the header stays clean.
+      actions: const [SettingsButton(), FeedbackButton()],
       // Loading, a store's list, or another store's: fade between them.
       body: FadeSwitcher(
         child: switch (store) {

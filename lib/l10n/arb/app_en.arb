@@ -64,9 +64,46 @@
     "@signInErrorMessage": {
         "description": "Shown when signing in fails"
     },
-    "signOutButtonTooltip": "Sign out",
-    "@signOutButtonTooltip": {
-        "description": "App bar button that signs out"
+    "settingsButtonTooltip": "Settings",
+    "@settingsButtonTooltip": {
+        "description": "Header button that opens the Settings page"
+    },
+    "settingsTitle": "Settings",
+    "@settingsTitle": {
+        "description": "Title of the Settings page"
+    },
+    "accountSignedInAs": "Signed in as {name}",
+    "@accountSignedInAs": {
+        "description": "Settings row saying whose Google account is signed in. The email address is shown under it",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "accountSignedIn": "Signed in",
+    "@accountSignedIn": {
+        "description": "Settings row shown when the signed-in Google account has no name or email"
+    },
+    "signOutButton": "Sign out",
+    "@signOutButton": {
+        "description": "Settings row that signs out"
+    },
+    "appVersionLabel": "App version",
+    "@appVersionLabel": {
+        "description": "Settings row with which version of the app is installed"
+    },
+    "appVersionDetail": "{version} ({build})",
+    "@appVersionDetail": {
+        "description": "The installed version and build number, under App version on the Settings page, such as 0.1.0 (1)",
+        "placeholders": {
+            "version": {
+                "type": "String"
+            },
+            "build": {
+                "type": "String"
+            }
+        }
     },
     "signOutDialogTitle": "Sign out?",
     "@signOutDialogTitle": {

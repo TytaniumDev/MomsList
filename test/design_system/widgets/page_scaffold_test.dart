@@ -61,6 +61,33 @@ void main() {
       expect(tester.getSize(find.byType(AppBar)).height, greaterThan(150));
     });
 
+    testWidgets('leaves room for the back button on a page opened on top', (
+      tester,
+    ) async {
+      const title = 'Albertsons on Main Street by the old post office';
+      await tester.pumpApp(
+        const PageScaffold(title: title, body: SizedBox()),
+        textScale: 2,
+      );
+      final firstPageHeight = tester.getSize(find.byType(AppBar)).height;
+
+      tester
+          .state<NavigatorState>(find.byType(Navigator))
+          .push(
+            MaterialPageRoute<void>(
+              builder: (_) =>
+                  const PageScaffold(title: title, body: SizedBox()),
+            ),
+          );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(BackButton), findsOneWidget);
+      expect(
+        tester.getSize(find.byType(AppBar)).height,
+        greaterThan(firstPageHeight),
+      );
+    });
+
     for (final MapEntry(key: theme, value: brightness)
         in brightnessesUnderTest.entries) {
       testWidgets('meets accessibility guidelines on the $theme', (

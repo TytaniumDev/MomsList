@@ -13,6 +13,7 @@ void main() {
       String text, {
       double textScale = 1,
       int actionCount = 0,
+      bool hasLeading = false,
       bool hasTrailingIcon = false,
     }) async {
       late double height;
@@ -23,6 +24,7 @@ void main() {
               context,
               text,
               actionCount: actionCount,
+              hasLeading: hasLeading,
               hasTrailingIcon: hasTrailingIcon,
             );
             return const SizedBox();
@@ -125,6 +127,18 @@ void main() {
       );
 
       expect(twoActions, greaterThan(noActions));
+    });
+
+    testWidgets('leaves room for a back button', (tester) async {
+      final noBackButton = await heightFor(tester, longName, textScale: 2);
+      final backButton = await heightFor(
+        tester,
+        longName,
+        textScale: 2,
+        hasLeading: true,
+      );
+
+      expect(backButton, greaterThan(noBackButton));
     });
   });
 }

@@ -10,6 +10,7 @@ import 'package:moms_list/features/grocery/data/in_memory_grocery_repository.dar
 import 'package:moms_list/features/grocery/domain/grocery_repository.dart';
 import 'package:moms_list/features/grocery/grocery.dart';
 import 'package:moms_list/features/home/home.dart';
+import 'package:moms_list/features/settings/settings.dart';
 
 import '../../../helpers/helpers.dart';
 
@@ -111,16 +112,26 @@ void main() {
       );
     });
 
-    testWidgets('shows the sign-out button when signed in', (tester) async {
+    testWidgets('keeps just Settings and Send feedback in the header', (
+      tester,
+    ) async {
       final auth = MockAuthService();
       when(auth.watchUser).thenAnswer((_) => Stream.value(testUser));
 
       await tester.pumpApp(
         const HomePage(),
-        overrides: [authServiceProvider.overrideWithValue(auth)],
+        overrides: [
+          authServiceProvider.overrideWithValue(auth),
+          ...groceryOverrides(await seededGroceries()),
+        ],
       );
 
-      expect(find.byTooltip('Sign out'), findsOneWidget);
+      final actions = tester.widget<AppBar>(find.byType(AppBar)).actions;
+      expect(actions?.map((action) => action.runtimeType), [
+        SettingsButton,
+        FeedbackButton,
+      ]);
+      expect(find.byTooltip('Sign out'), findsNothing);
     });
 
     testWidgets('meets accessibility guidelines in dark mode', (tester) async {

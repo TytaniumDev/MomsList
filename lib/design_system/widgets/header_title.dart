@@ -43,17 +43,24 @@ class HeaderTitle extends StatelessWidget {
   }
 
   /// An app bar height that fits [text] at the system text size, beside
-  /// [actionCount] action buttons, with a ▼ if [hasTrailingIcon].
+  /// [actionCount] action buttons, after a back button if [hasLeading], and
+  /// with a ▼ if [hasTrailingIcon].
   static double toolbarHeight(
     BuildContext context,
     String text, {
     int actionCount = 0,
+    bool hasLeading = false,
     bool hasTrailingIcon = false,
   }) {
     final textScaler = _systemTextScaler(context);
     final iconWidth = hasTrailingIcon ? textScaler.scale(_iconSize) : 0;
+    // AppBar gives a back button a square as wide as the default bar.
+    final leadingWidth = hasLeading ? kToolbarHeight : 0;
     final reservedWidth =
-        _sideSpacing * 2 + AppSpacing.tapTarget * actionCount + iconWidth;
+        _sideSpacing * 2 +
+        leadingWidth +
+        AppSpacing.tapTarget * actionCount +
+        iconWidth;
     final painter =
         TextPainter(
           text: TextSpan(text: text, style: _style(context)),
