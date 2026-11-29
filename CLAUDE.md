@@ -46,8 +46,9 @@ The codebase follows Very Good Ventures conventions (Very Good Core template,
   `AppTheme.blackPad()` for dark mode, following the phone, plus
   `NotepadColors`) and one widget per component (`PageScaffold`,
   `EntryRow`, `CoverIconButton`, `ItemRow`, `GotItBand`, `StoreRow`,
-  `SuggestionRow`, `ConfirmDialog`, `EmptyState`, `FadeSwitcher`,
-  `GlidingColumn`, with `RuledRow` and `MarginLine` underneath). Import only
+  `SuggestionRow`, `SettingRow`, `ConfirmDialog`, `EmptyState`,
+  `FadeSwitcher`, `GlidingColumn`, `AppPageRoute`, with `RuledRow` and
+  `MarginLine` underneath). Import only
   `package:moms_list/design_system/design_system.dart`.
   - Features build screens from these widgets and read colors through the
     theme, never raw colors or numbers. `ColorScheme.primary` is the
@@ -74,6 +75,10 @@ The codebase follows Very Good Ventures conventions (Very Good Core template,
   `FeedbackButton()` (from `lib/features/feedback/`), so Mom can always
   send feedback. It opens
   Sentry's feedback form with a screenshot of the page attached.
+- The list page's header holds only `SettingsButton()` and
+  `FeedbackButton()`; everything else, such as Sign out, goes on the
+  Settings page (`lib/features/settings/`). Open pages on top with
+  `AppPageRoute`.
 - No IDE folders (`.idea/`, `.vscode/`) and no build flavors: there is one
   production build from `lib/main.dart`.
 - State management is Riverpod 3 with code generation only (`@riverpod`,

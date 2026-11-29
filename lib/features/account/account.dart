@@ -3,5 +3,6 @@
 library;
 
 export 'application/auth_user.dart';
+export 'presentation/account_row.dart';
 export 'presentation/auth_gate.dart';
-export 'presentation/sign_out_button.dart';
+export 'presentation/sign_out_row.dart';

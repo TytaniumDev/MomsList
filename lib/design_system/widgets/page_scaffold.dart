@@ -11,6 +11,9 @@ import 'package:moms_list/design_system/widgets/header_title.dart';
 /// it wraps. With [titleDropdown] the title gets a ▼ and becomes a button
 /// that drops that content down from the header, like the store name that
 /// opens the store menu. End [actions] with the app's Send feedback button.
+///
+/// A page opened on top of another, such as Settings, gets a back button
+/// before the title.
 class PageScaffold extends StatelessWidget {
   const new({
     required this.title,
@@ -39,6 +42,8 @@ class PageScaffold extends StatelessWidget {
       context,
       title,
       actionCount: actions.length,
+      // The back button AppBar adds on a page opened on top of another.
+      hasLeading: ModalRoute.of(context)?.impliesAppBarDismissal ?? false,
       hasTrailingIcon: dropdown != null,
     );
 
