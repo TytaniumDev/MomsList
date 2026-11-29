@@ -46,9 +46,11 @@ The codebase follows Very Good Ventures conventions (Very Good Core template,
   `AppTheme.blackPad()` for dark mode, following the phone, plus
   `NotepadColors`) and one widget per component (`PageScaffold`,
   `EntryRow`, `CoverIconButton`, `ItemRow`, `GotItBand`, `StoreRow`,
-  `SuggestionRow`, `SettingRow`, `ConfirmDialog`, `EmptyState`,
-  `FadeSwitcher`, `GlidingColumn`, `AppPageRoute`, with `RuledRow` and
-  `MarginLine` underneath). Import only
+  `SuggestionRow`, `SettingRow`, `CategoryHeading`, `ConfirmDialog`,
+  `FormDialog` (with `FormSection`, `ChoiceGrid`, `QuantityStepper` and
+  `NotesField`), `EmptyState`, `FadeSwitcher`, `GlidingColumn`,
+  `AppPageRoute`, with `RuledRow` and `MarginLine` underneath). Category
+  stripes are `MarkerColor`s, read with `NotepadColors.marker`. Import only
   `package:moms_list/design_system/design_system.dart`.
   - Features build screens from these widgets and read colors through the
     theme, never raw colors or numbers. `ColorScheme.primary` is the

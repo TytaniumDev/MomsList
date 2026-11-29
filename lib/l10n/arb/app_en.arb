@@ -199,5 +199,99 @@
     "groceryLoadErrorMessage": "Your lists couldn't be loaded. Please check your internet connection.",
     "@groceryLoadErrorMessage": {
         "description": "Shown when stores cannot be loaded"
+    },
+    "editItemButtonTooltip": "Edit {item}",
+    "@editItemButtonTooltip": {
+        "description": "Pencil button at the end of a list line that opens the item's details",
+        "placeholders": {
+            "item": {
+                "type": "String"
+            }
+        }
+    },
+    "itemQuantity": "×{count}",
+    "@itemQuantity": {
+        "description": "How many of an item to get, right after its name on the list, such as Milk ×2. Only shown for 2 or more",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "itemDetailsCategoryLabel": "Category",
+    "@itemDetailsCategoryLabel": {
+        "description": "Heading above the category buttons in an item's details dialog"
+    },
+    "itemDetailsQuantityLabel": "How many",
+    "@itemDetailsQuantityLabel": {
+        "description": "Heading above the number of an item to get in its details dialog"
+    },
+    "itemDetailsQuantityDecrease": "One less",
+    "@itemDetailsQuantityDecrease": {
+        "description": "Button that lowers how many of an item to get"
+    },
+    "itemDetailsQuantityIncrease": "One more",
+    "@itemDetailsQuantityIncrease": {
+        "description": "Button that raises how many of an item to get"
+    },
+    "itemDetailsNotesLabel": "Notes",
+    "@itemDetailsNotesLabel": {
+        "description": "Heading above the notes box in an item's details dialog"
+    },
+    "itemDetailsNotesHint": "Like: 2%, the big jug",
+    "@itemDetailsNotesHint": {
+        "description": "Hint in the empty notes box of an item's details dialog"
+    },
+    "itemDetailsCancelButton": "Cancel",
+    "@itemDetailsCancelButton": {
+        "description": "Closes an item's details dialog without saving"
+    },
+    "itemDetailsSaveButton": "Save",
+    "@itemDetailsSaveButton": {
+        "description": "Saves the changes in an item's details dialog"
+    },
+    "itemDetailsDeleteButton": "Delete",
+    "@itemDetailsDeleteButton": {
+        "description": "Button in an item's details dialog that asks to delete the item"
+    },
+    "categoryProduce": "Produce",
+    "@categoryProduce": {
+        "description": "Item category, shown as a heading on the list and as a button in the details dialog. Keep it short"
+    },
+    "categoryMeatAndFish": "Meat & fish",
+    "@categoryMeatAndFish": {
+        "description": "Item category, shown as a heading on the list and as a button in the details dialog. Keep it short"
+    },
+    "categoryDairyAndEggs": "Dairy & eggs",
+    "@categoryDairyAndEggs": {
+        "description": "Item category, shown as a heading on the list and as a button in the details dialog. Keep it short"
+    },
+    "categoryBakery": "Bakery",
+    "@categoryBakery": {
+        "description": "Item category, shown as a heading on the list and as a button in the details dialog. Keep it short"
+    },
+    "categoryFrozen": "Frozen",
+    "@categoryFrozen": {
+        "description": "Item category, shown as a heading on the list and as a button in the details dialog. Keep it short"
+    },
+    "categoryPantry": "Pantry",
+    "@categoryPantry": {
+        "description": "Item category, shown as a heading on the list and as a button in the details dialog. Keep it short"
+    },
+    "categorySnacks": "Snacks",
+    "@categorySnacks": {
+        "description": "Item category, shown as a heading on the list and as a button in the details dialog. Keep it short"
+    },
+    "categoryDrinks": "Drinks",
+    "@categoryDrinks": {
+        "description": "Item category, shown as a heading on the list and as a button in the details dialog. Keep it short"
+    },
+    "categoryHousehold": "Household",
+    "@categoryHousehold": {
+        "description": "Item category, shown as a heading on the list and as a button in the details dialog. Keep it short"
+    },
+    "categoryOther": "Other",
+    "@categoryOther": {
+        "description": "Item category, shown as a heading on the list and as a button in the details dialog. Keep it short"
     }
 }

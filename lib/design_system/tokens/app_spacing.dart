@@ -38,4 +38,8 @@ abstract final class AppStrokes {
 
   /// The ink rule under the entry row and above the Got it band.
   static const double heavy = 3;
+
+  /// The coloured marker stripe down the left edge of a categorised line
+  /// and its heading.
+  static const double marker = 6;
 }

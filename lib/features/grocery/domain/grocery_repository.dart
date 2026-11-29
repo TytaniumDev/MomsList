@@ -1,4 +1,5 @@
 import 'package:moms_list/features/grocery/domain/grocery_item.dart';
+import 'package:moms_list/features/grocery/domain/item_category.dart';
 import 'package:moms_list/features/grocery/domain/store.dart';
 
 /// Mom's stores and every item she has added to them.
@@ -22,10 +23,19 @@ abstract interface class GroceryRepository {
 
   /// Adds [name] to the store's list, unchecked. An item with the same name
   /// that was added before (see [GroceryItem.idFor]) is un-checked and moves
-  /// back to the top instead.
+  /// back to the top instead, keeping its category, quantity and notes.
   Future<void> addItem({required String storeId, required String name});
 
   Future<void> setChecked(String itemId, {required bool checked});
+
+  /// Sets the item's category (null for none), how many to get and its
+  /// notes (trimmed).
+  Future<void> updateDetails(
+    String itemId, {
+    required ItemCategory? category,
+    required int quantity,
+    required String notes,
+  });
 
   Future<void> deleteItem(String itemId);
 }

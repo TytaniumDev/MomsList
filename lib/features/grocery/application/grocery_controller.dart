@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:moms_list/features/grocery/application/grocery_providers.dart';
 import 'package:moms_list/features/grocery/domain/grocery_repository.dart';
+import 'package:moms_list/features/grocery/domain/item_category.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
@@ -42,6 +43,21 @@ class GroceryController extends _$GroceryController {
 
   void setChecked(String itemId, {required bool checked}) =>
       _save((repository) => repository.setChecked(itemId, checked: checked));
+
+  /// Sets the item's category, how many to get and its notes.
+  void updateDetails(
+    String itemId, {
+    required ItemCategory? category,
+    required int quantity,
+    required String notes,
+  }) => _save(
+    (repository) => repository.updateDetails(
+      itemId,
+      category: category,
+      quantity: quantity,
+      notes: notes,
+    ),
+  );
 
   void deleteItem(String itemId) =>
       _save((repository) => repository.deleteItem(itemId));

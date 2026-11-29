@@ -12,6 +12,12 @@ void main() {
 
       await repository.renameStore(id: 'nope', name: 'Costco');
       await repository.setChecked('nope', checked: true);
+      await repository.updateDetails(
+        'nope',
+        category: null,
+        quantity: 2,
+        notes: '',
+      );
 
       expect(await repository.watchStores().first, isEmpty);
       expect(await repository.watchItems().first, isEmpty);
