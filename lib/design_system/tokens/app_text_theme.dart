@@ -14,8 +14,9 @@ TextTheme appTextTheme({required Color color}) => const TextTheme(
   titleLarge: _LatoStyle(size: 20, lineHeight: 24, weight: FontWeight.w900),
   // dialog-title.
   headlineSmall: _LatoStyle(size: 20, lineHeight: 26, weight: FontWeight.w700),
-  // item and field: every list line and typed text. Never bold.
-  bodyLarge: _LatoStyle(size: 18, lineHeight: 24),
+  // item, field and body: every list line, typed text and sentences. One
+  // step under the 18 of Mom's old app. Never bold.
+  bodyLarge: _LatoStyle(size: 17, lineHeight: 24),
   // button.
   labelLarge: _LatoStyle(size: 18, lineHeight: 24, weight: FontWeight.w700),
   // section-label: the Got it heading.

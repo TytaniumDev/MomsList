@@ -21,11 +21,11 @@ void main() {
         expect(theme.extension<NotepadColors>(), NotepadColors.from(colors));
       });
 
-      test('uses Lato at the sizes Mom reads in her old app', () {
+      test('uses Lato at the sizes Mom reads', () {
         final text = theme.textTheme;
 
         expect(text.bodyLarge?.fontFamily, 'Lato');
-        expect(text.bodyLarge?.fontSize, 18);
+        expect(text.bodyLarge?.fontSize, 17);
         expect(text.bodyLarge?.fontWeight, FontWeight.w400);
         expect(text.titleLarge?.fontSize, 20);
         expect(text.titleLarge?.fontWeight, FontWeight.w900);
