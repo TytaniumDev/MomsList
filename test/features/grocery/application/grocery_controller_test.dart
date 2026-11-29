@@ -46,6 +46,16 @@ void main() {
       controller().setChecked(id, checked: true);
       expect((await items()).single.checked, isTrue);
 
+      controller().updateDetails(
+        id,
+        category: ItemCategory.bakery,
+        quantity: 3,
+        notes: 'Sliced',
+      );
+      expect((await items()).single.category, ItemCategory.bakery);
+      expect((await items()).single.quantity, 3);
+      expect((await items()).single.notes, 'Sliced');
+
       controller().deleteItem(id);
       expect(await items(), isEmpty);
     });

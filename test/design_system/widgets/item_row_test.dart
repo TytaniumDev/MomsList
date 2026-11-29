@@ -9,8 +9,12 @@ void main() {
     Future<void> pump(
       WidgetTester tester, {
       bool checked = false,
+      String? quantity,
+      String? notes,
+      MarkerColor? marker,
       VoidCallback? onTap,
       VoidCallback? onLongPress,
+      VoidCallback? onEdit,
       Brightness brightness = Brightness.light,
     }) => tester.pumpApp(
       Scaffold(
@@ -19,8 +23,13 @@ void main() {
             ItemRow(
               name: 'Eggs',
               checked: checked,
+              quantity: quantity,
+              notes: notes,
+              marker: marker,
               onTap: onTap ?? () {},
               onLongPress: onLongPress,
+              onEdit: onEdit,
+              editLabel: onEdit == null ? null : 'Edit Eggs',
             ),
           ],
         ),
@@ -64,12 +73,49 @@ void main() {
       expect(holds, 1);
     });
 
+    testWidgets('shows how many right after the name, and notes under it', (
+      tester,
+    ) async {
+      await pump(tester, quantity: '×2', notes: 'Large, brown');
+
+      expect(find.text('Eggs ×2'), findsOneWidget);
+      final name = tester.getBottomLeft(find.text('Eggs ×2'));
+      final notes = tester.getTopLeft(find.text('Large, brown'));
+      expect(notes.dy, greaterThanOrEqualTo(name.dy));
+      expect(notes.dx, name.dx);
+    });
+
+    testWidgets('opens details from the pencil button', (tester) async {
+      var edits = 0;
+      var taps = 0;
+      await pump(tester, onTap: () => taps++, onEdit: () => edits++);
+
+      await tester.tap(find.byTooltip('Edit Eggs'));
+
+      expect(edits, 1);
+      expect(taps, 0);
+    });
+
+    testWidgets('has no pencil button without onEdit', (tester) async {
+      await pump(tester);
+
+      expect(find.byIcon(Icons.edit), findsNothing);
+    });
+
     for (final MapEntry(key: theme, value: brightness)
         in brightnessesUnderTest.entries) {
       for (final checked in [false, true]) {
         testWidgets('meets accessibility guidelines on the $theme '
             '(checked: $checked)', (tester) async {
-          await pump(tester, checked: checked, brightness: brightness);
+          await pump(
+            tester,
+            checked: checked,
+            quantity: '×2',
+            notes: 'Large, brown',
+            marker: MarkerColor.orange,
+            onEdit: () {},
+            brightness: brightness,
+          );
 
           await tester.expectAccessibilityGuidelines();
         });

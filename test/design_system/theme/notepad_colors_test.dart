@@ -5,12 +5,15 @@ import 'package:moms_list/design_system/design_system.dart';
 void main() {
   group(NotepadColors, () {
     final legalPad = NotepadColors.from(AppColors.legalPad);
-    const other = NotepadColors(
-      paperField: Color(0xFFFFFFFF),
-      ruleLine: Color(0xFF000000),
-      marginLine: Color(0xFF00FF00),
-      cover: Color(0xFF0000FF),
-      onCover: Color(0xFFFF0000),
+    final other = NotepadColors(
+      paperField: const Color(0xFFFFFFFF),
+      ruleLine: const Color(0xFF000000),
+      marginLine: const Color(0xFF00FF00),
+      cover: const Color(0xFF0000FF),
+      onCover: const Color(0xFFFF0000),
+      markers: {
+        for (final color in MarkerColor.values) color: const Color(0xFF123456),
+      },
     );
 
     test('from takes the palette colours', () {
@@ -19,6 +22,16 @@ void main() {
       expect(legalPad.marginLine, AppColors.legalPad.margin);
       expect(legalPad.cover, AppColors.legalPad.cover);
       expect(legalPad.onCover, AppColors.legalPad.onCover);
+      expect(legalPad.markers, AppColors.legalPad.markers);
+    });
+
+    test('has a shade of every marker in both themes', () {
+      for (final palette in [AppColors.legalPad, AppColors.blackPad]) {
+        final colors = NotepadColors.from(palette);
+        for (final marker in MarkerColor.values) {
+          expect(colors.marker(marker), palette.markers[marker]);
+        }
+      }
     });
 
     test('copyWith replaces only the given colours', () {
@@ -30,6 +43,7 @@ void main() {
           marginLine: other.marginLine,
           cover: other.cover,
           onCover: other.onCover,
+          markers: other.markers,
         ),
         other,
       );

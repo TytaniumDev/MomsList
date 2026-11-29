@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moms_list/features/grocery/domain/grocery_item.dart';
+import 'package:moms_list/features/grocery/domain/item_category.dart';
 
 void main() {
   group(GroceryItem, () {
@@ -24,17 +25,28 @@ void main() {
     });
 
     test('compares by value', () {
-      GroceryItem item({bool checked = false}) => GroceryItem(
+      GroceryItem item({
+        bool checked = false,
+        ItemCategory? category,
+        int quantity = 1,
+        String notes = '',
+      }) => GroceryItem(
         id: '1',
         storeId: 's',
         name: 'Milk',
         checked: checked,
         addedAt: t0,
+        category: category,
+        quantity: quantity,
+        notes: notes,
       );
 
       expect(item(), item());
       expect(item().hashCode, item().hashCode);
       expect(item(), isNot(item(checked: true)));
+      expect(item(), isNot(item(category: ItemCategory.dairyAndEggs)));
+      expect(item(), isNot(item(quantity: 2)));
+      expect(item(), isNot(item(notes: '2%')));
     });
   });
 }

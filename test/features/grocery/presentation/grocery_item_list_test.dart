@@ -53,6 +53,43 @@ void main() {
       expect(tester.getTopLeft(find.text('Eggs')).dy, from);
     });
 
+    testWidgets('groups items to get under category headings', (tester) async {
+      final repository = await seededGroceries();
+      await repository.updateDetails(
+        GroceryItem.idFor(storeId: 'costco', name: 'Paper towels'),
+        category: ItemCategory.household,
+        quantity: 1,
+        notes: '',
+      );
+      await pumpList(tester, repository);
+
+      final eggs = tester.getTopLeft(find.text('Eggs')).dy;
+      final heading = tester.getTopLeft(find.text('Household')).dy;
+      final towels = tester.getTopLeft(find.text('Paper towels')).dy;
+      expect(eggs, lessThan(heading), reason: 'no category comes first');
+      expect(heading, lessThan(towels));
+      expect(towels, lessThan(tester.getTopLeft(find.text('Got it (1)')).dy));
+    });
+
+    testWidgets('glides an item to its new category', (tester) async {
+      final repository = await seededGroceries();
+      await pumpList(tester, repository);
+      expect(find.text('Dairy & eggs'), findsNothing);
+
+      await repository.updateDetails(
+        GroceryItem.idFor(storeId: 'costco', name: 'Eggs'),
+        category: ItemCategory.dairyAndEggs,
+        quantity: 1,
+        notes: '',
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getTopLeft(find.text('Dairy & eggs')).dy,
+        lessThan(tester.getTopLeft(find.text('Eggs')).dy),
+      );
+    });
+
     testWidgets('says when there is nothing to get', (tester) async {
       final repository = await seededGroceries();
       await repository.setChecked(

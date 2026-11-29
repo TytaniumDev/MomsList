@@ -2,6 +2,7 @@ import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moms_list/features/grocery/domain/grocery_item.dart';
 import 'package:moms_list/features/grocery/domain/grocery_repository.dart';
+import 'package:moms_list/features/grocery/domain/item_category.dart';
 import 'package:moms_list/features/grocery/domain/store.dart';
 
 /// Behaviour every [GroceryRepository] must have. Each implementation's test
@@ -106,6 +107,60 @@ void groceryRepositoryContract(GroceryRepository Function() create) {
       expect(item.checked, isFalse);
       expect(item.addedAt, t2);
       expect(item.checkedAt, isNull);
+    });
+
+    test('start with no category, one to get and no notes', () async {
+      await repository.addItem(storeId: 'a', name: 'Milk');
+
+      final item = (await items()).single;
+      expect(item.category, isNull);
+      expect(item.quantity, 1);
+      expect(item.notes, isEmpty);
+    });
+
+    test('have their details set', () async {
+      await repository.addItem(storeId: 'a', name: 'Milk');
+      final id = (await items()).single.id;
+
+      await repository.updateDetails(
+        id,
+        category: ItemCategory.dairyAndEggs,
+        quantity: 2,
+        notes: ' 2%, the big jug ',
+      );
+
+      final item = (await items()).single;
+      expect(item.category, ItemCategory.dairyAndEggs);
+      expect(item.quantity, 2);
+      expect(item.notes, '2%, the big jug');
+
+      await repository.updateDetails(
+        id,
+        category: null,
+        quantity: 1,
+        notes: '',
+      );
+      expect((await items()).single.category, isNull);
+    });
+
+    test('keep their details when checked off and added again', () async {
+      await repository.addItem(storeId: 'a', name: 'Milk');
+      final id = (await items()).single.id;
+      await repository.updateDetails(
+        id,
+        category: ItemCategory.dairyAndEggs,
+        quantity: 2,
+        notes: '2%',
+      );
+
+      await repository.setChecked(id, checked: true);
+      await repository.addItem(storeId: 'a', name: 'milk');
+
+      final item = (await items()).single;
+      expect(item.checked, isFalse);
+      expect(item.category, ItemCategory.dairyAndEggs);
+      expect(item.quantity, 2);
+      expect(item.notes, '2%');
     });
 
     test('with the same name at two stores stay separate', () async {

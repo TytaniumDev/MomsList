@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:moms_list/design_system/tokens/marker_color.dart';
 
 /// A palette from Mom's List design system
 /// (https://claude.ai/artifact/LAZBw61TibWwNXD6CKWv1G): [legalPad] for
@@ -21,6 +22,7 @@ class AppColors {
     required this.margin,
     required this.band,
     required this.error,
+    required this.markers,
   });
 
   /// Light mode: a yellow legal pad with a navy cover.
@@ -36,6 +38,17 @@ class AppColors {
     margin: Color(0xFFC2362F),
     band: Color(0xFFDCE6F2),
     error: Color(0xFF9B1C1C),
+    markers: {
+      MarkerColor.green: Color(0xFF2E7D32),
+      MarkerColor.raspberry: Color(0xFFAD1457),
+      MarkerColor.blue: Color(0xFF1976D2),
+      MarkerColor.brown: Color(0xFF8D5524),
+      MarkerColor.teal: Color(0xFF00838F),
+      MarkerColor.orange: Color(0xFFE65100),
+      MarkerColor.purple: Color(0xFF7B1FA2),
+      MarkerColor.indigo: Color(0xFF303F9F),
+      MarkerColor.gray: Color(0xFF616161),
+    },
   );
 
   /// Dark mode: a black pad with the same navy cover.
@@ -51,6 +64,17 @@ class AppColors {
     margin: Color(0xFFB3443D),
     band: Color(0xFF263449),
     error: Color(0xFFFF8A80),
+    markers: {
+      MarkerColor.green: Color(0xFF81C784),
+      MarkerColor.raspberry: Color(0xFFF06292),
+      MarkerColor.blue: Color(0xFF64B5F6),
+      MarkerColor.brown: Color(0xFFC8A27A),
+      MarkerColor.teal: Color(0xFF4DD0E1),
+      MarkerColor.orange: Color(0xFFFFB74D),
+      MarkerColor.purple: Color(0xFFCE93D8),
+      MarkerColor.indigo: Color(0xFF9FA8DA),
+      MarkerColor.gray: Color(0xFFBDBDBD),
+    },
   );
 
   /// Page background: the pad's sheet.
@@ -86,4 +110,8 @@ class AppColors {
 
   /// Error text and destructive buttons.
   final Color error;
+
+  /// The stripe down the left of a list line, one per [MarkerColor], at
+  /// least 3:1 on [paper]. Decorative only.
+  final Map<MarkerColor, Color> markers;
 }

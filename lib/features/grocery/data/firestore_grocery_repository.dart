@@ -2,13 +2,15 @@ import 'package:clock/clock.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:moms_list/features/grocery/domain/grocery_item.dart';
 import 'package:moms_list/features/grocery/domain/grocery_repository.dart';
+import 'package:moms_list/features/grocery/domain/item_category.dart';
 import 'package:moms_list/features/grocery/domain/store.dart';
 
 /// [GroceryRepository] in Cloud Firestore, under the signed-in user:
 ///
 /// - `users/{uid}/stores/{storeId}`: `name`, `createdAt`
 /// - `users/{uid}/items/{itemId}`: `storeId`, `name`, `checked`,
-///   `addedAt`, `checkedAt`
+///   `addedAt`, `checkedAt`, and once Mom sets them `category` (an
+///   [ItemCategory] name), `quantity` and `notes`
 ///
 /// Items are one collection rather than one per store, so suggestions can
 /// come from every store with a single listener. Firestore keeps a local
@@ -60,7 +62,7 @@ class FirestoreGroceryRepository({
   }
 
   /// Keeps the name as typed this time, so the list shows Mom's latest
-  /// spelling.
+  /// spelling. Merges, so an item added again keeps its details.
   @override
   Future<void> addItem({required String storeId, required String name}) =>
       _items.doc(GroceryItem.idFor(storeId: storeId, name: name)).set({
@@ -69,7 +71,7 @@ class FirestoreGroceryRepository({
         'checked': false,
         'addedAt': Timestamp.fromDate(clock.now()),
         'checkedAt': null,
-      });
+      }, SetOptions(merge: true));
 
   @override
   Future<void> setChecked(String itemId, {required bool checked}) =>
@@ -77,6 +79,18 @@ class FirestoreGroceryRepository({
         'checked': checked,
         'checkedAt': checked ? Timestamp.fromDate(clock.now()) : null,
       });
+
+  @override
+  Future<void> updateDetails(
+    String itemId, {
+    required ItemCategory? category,
+    required int quantity,
+    required String notes,
+  }) => _items.doc(itemId).update({
+    'category': category?.name,
+    'quantity': quantity,
+    'notes': notes.trim(),
+  });
 
   @override
   Future<void> deleteItem(String itemId) => _items.doc(itemId).delete();
@@ -100,5 +114,8 @@ GroceryItem _toItem(DocumentSnapshot<Map<String, dynamic>> doc) {
     checked: data['checked'] as bool,
     addedAt: (data['addedAt'] as Timestamp).toDate(),
     checkedAt: (data['checkedAt'] as Timestamp?)?.toDate(),
+    category: ItemCategory.fromName(data['category'] as String?),
+    quantity: (data['quantity'] as num?)?.toInt() ?? 1,
+    notes: data['notes'] as String? ?? '',
   );
 }

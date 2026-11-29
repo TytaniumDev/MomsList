@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:moms_list/features/grocery/data/in_memory_grocery_repository.dart';
 import 'package:moms_list/features/grocery/grocery.dart';
 import 'package:moms_list/features/grocery/presentation/grocery_item_tile.dart';
+import 'package:moms_list/features/grocery/presentation/item_details_dialog.dart';
 
 import '../../../helpers/helpers.dart';
 
@@ -54,6 +55,37 @@ void main() {
         tester.getSemantics(find.byType(GroceryItemTile)),
         isSemantics(hasCheckedState: true, isChecked: true),
       );
+    });
+
+    testWidgets('shows how many after the name and notes under it', (
+      tester,
+    ) async {
+      await repository.updateDetails(
+        eggsId,
+        category: ItemCategory.dairyAndEggs,
+        quantity: 2,
+        notes: 'Large, brown',
+      );
+      await pumpTile(tester, eggsId);
+
+      expect(find.text('Eggs ×2'), findsOneWidget);
+      expect(find.text('Large, brown'), findsOneWidget);
+    });
+
+    testWidgets('shows no number for just one', (tester) async {
+      await pumpTile(tester, eggsId);
+
+      expect(find.text('Eggs'), findsOneWidget);
+    });
+
+    testWidgets('opens the details from the pencil button', (tester) async {
+      await pumpTile(tester, eggsId);
+
+      await tester.tap(find.byTooltip('Edit Eggs'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ItemDetailsDialog), findsOneWidget);
+      expect((await itemWithId(eggsId))!.checked, isFalse);
     });
 
     testWidgets('deletes an item after holding it down', (tester) async {

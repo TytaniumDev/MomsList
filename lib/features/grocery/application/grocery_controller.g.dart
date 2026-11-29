@@ -56,7 +56,7 @@ final class GroceryControllerProvider
   }
 }
 
-String _$groceryControllerHash() => r'064867e98ea99fe52a6167de6a367fa6015773e2';
+String _$groceryControllerHash() => r'100a8899aa6436e8855107bfd8514fc998cb2165';
 
 /// Changes Mom's stores and items.
 ///
