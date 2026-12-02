@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:moms_list/features/grocery/data/in_memory_grocery_repository.dart';
 import 'package:moms_list/features/grocery/grocery.dart';
+import 'package:moms_list/features/grocery/presentation/new_store_field.dart';
 import 'package:moms_list/features/grocery/presentation/store_tile.dart';
 
 import '../../../helpers/helpers.dart';
@@ -26,6 +27,17 @@ void main() {
       expect(
         tester.getTopLeft(find.text('Costco')).dy,
         lessThan(tester.getTopLeft(find.text('Albertsons')).dy),
+      );
+    });
+
+    testWidgets('puts the box for adding a store above the stores', (
+      tester,
+    ) async {
+      await pumpList(tester, await seededGroceries());
+
+      expect(
+        tester.getBottomLeft(find.byType(NewStoreField)).dy,
+        lessThanOrEqualTo(tester.getTopLeft(find.byType(StoreTile).first).dy),
       );
     });
 

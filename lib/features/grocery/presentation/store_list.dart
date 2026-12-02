@@ -7,8 +7,9 @@ import 'package:moms_list/features/grocery/presentation/store_tile.dart';
 import 'package:moms_list/l10n/l10n.dart';
 
 /// Every one of Mom's [stores], each opening its list on a [StorePage],
-/// with a box underneath for adding a store. A new store's list opens
-/// straight away. Before there are any stores, it asks her to add one.
+/// with the box for adding a store at the top, like the box for adding
+/// items on a store's page. A new store's list opens straight away.
+/// Before there are any stores, it asks her to add one.
 class StoreList extends StatelessWidget {
   const new({required this.stores, super.key});
 
@@ -16,23 +17,29 @@ class StoreList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
+    return Column(
       children: [
-        MarginLine(
-          child: stores.isEmpty
-              ? EmptyState(message: context.l10n.noStoresMessage)
-              : GlidingColumn(
-                  children: [
-                    for (final store in stores)
-                      StoreTile(
-                        key: ValueKey(store.id),
-                        store: store,
-                        onTap: () => _open(context, store.id),
-                      ),
-                  ],
-                ),
-        ),
         NewStoreField(onAdded: (storeId) => _open(context, storeId)),
+        Expanded(
+          child: ListView(
+            children: [
+              MarginLine(
+                child: stores.isEmpty
+                    ? EmptyState(message: context.l10n.noStoresMessage)
+                    : GlidingColumn(
+                        children: [
+                          for (final store in stores)
+                            StoreTile(
+                              key: ValueKey(store.id),
+                              store: store,
+                              onTap: () => _open(context, store.id),
+                            ),
+                        ],
+                      ),
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }
