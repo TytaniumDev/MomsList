@@ -24,29 +24,6 @@ void main() {
       expect(find.text('Stores'), findsOneWidget);
       expect(find.byTooltip('Send feedback'), findsOneWidget);
       expect(find.text('Body'), findsOneWidget);
-      expect(find.byIcon(Icons.arrow_drop_down), findsNothing);
-    });
-
-    testWidgets('drops titleDropdown down from under the header', (
-      tester,
-    ) async {
-      await tester.pumpApp(
-        PageScaffold(
-          title: 'Costco',
-          titleDropdown: (_) => const Text('Albertsons'),
-          titleTapHint: 'Switch store',
-          body: const SizedBox(),
-        ),
-      );
-
-      expect(find.byIcon(Icons.arrow_drop_down), findsOneWidget);
-      await tester.tap(find.text('Costco'));
-      await tester.pumpAndSettle();
-
-      expect(
-        tester.getTopLeft(find.text('Albertsons')).dy,
-        greaterThanOrEqualTo(tester.getBottomLeft(find.byType(AppBar)).dy),
-      );
     });
 
     testWidgets('grows the header to fit a long title', (tester) async {
@@ -94,11 +71,7 @@ void main() {
         tester,
       ) async {
         await tester.pumpApp(
-          PageScaffold(
-            title: 'Costco',
-            titleDropdown: (_) => const SizedBox(),
-            body: const Text('Body'),
-          ),
+          const PageScaffold(title: 'Costco', body: Text('Body')),
           brightness: brightness,
         );
 

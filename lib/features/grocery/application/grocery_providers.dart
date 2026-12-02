@@ -1,12 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:moms_list/app/services/firebase.dart';
 import 'package:moms_list/features/account/account.dart';
+import 'package:moms_list/features/grocery/application/item_sort_setting.dart';
 import 'package:moms_list/features/grocery/data/firestore_grocery_repository.dart';
 import 'package:moms_list/features/grocery/data/in_memory_grocery_repository.dart';
 import 'package:moms_list/features/grocery/domain/grocery_item.dart';
 import 'package:moms_list/features/grocery/domain/grocery_repository.dart';
 import 'package:moms_list/features/grocery/domain/item_suggestions.dart';
-import 'package:moms_list/features/grocery/domain/shopping_order.dart';
+import 'package:moms_list/features/grocery/domain/list_lines.dart';
 import 'package:moms_list/features/grocery/domain/store.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -32,13 +33,27 @@ Stream<List<Store>> stores(Ref ref) =>
 Stream<List<GroceryItem>> groceryItems(Ref ref) =>
     ref.watch(groceryRepositoryProvider).watchItems();
 
-/// The items at [storeId], in [shoppingOrder].
+/// The items at [storeId].
 @riverpod
 AsyncValue<List<GroceryItem>> storeItems(Ref ref, String storeId) => ref
     .watch(groceryItemsProvider)
     .whenData(
-      (items) => shoppingOrder(items.where((item) => item.storeId == storeId)),
+      (items) => items.where((item) => item.storeId == storeId).toList(),
     );
+
+/// The lines of [storeId]'s list, in the order Mom picked. Loading until
+/// both the items and her saved sort are read, so the list doesn't open in
+/// one order and jump to another.
+@riverpod
+AsyncValue<List<ListLine>> storeLines(Ref ref, String storeId) {
+  final items = ref.watch(storeItemsProvider(storeId));
+  return switch (ref.watch(itemSortSettingProvider)) {
+    AsyncData(value: final sort) => items.whenData(
+      (items) => listLines(items, sort),
+    ),
+    _ => const AsyncLoading(),
+  };
+}
 
 /// Up to [limit] previously entered names matching [query] at [storeId].
 /// See [itemSuggestions].

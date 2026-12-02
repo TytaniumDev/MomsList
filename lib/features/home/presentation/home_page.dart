@@ -6,34 +6,23 @@ import 'package:moms_list/features/grocery/grocery.dart';
 import 'package:moms_list/features/settings/settings.dart';
 import 'package:moms_list/l10n/l10n.dart';
 
-/// The app's main page: the list for the store Mom picked, with the store's
-/// name in the header to switch stores.
+/// The page the app opens on: the names of all of Mom's lists. Tapping one
+/// opens it on its own page, with a back arrow to here.
 class HomePage extends ConsumerWidget {
   const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final store = ref.watch(currentStoreProvider);
-    final current = store.value;
 
     return PageScaffold(
-      title: current?.name ?? l10n.appTitle,
-      titleDropdown: current == null
-          ? null
-          : (menuContext) =>
-                StoreMenu(onDone: () => Navigator.of(menuContext).pop()),
-      titleTapHint: l10n.switchStoreHint,
+      title: l10n.appTitle,
       // Kept to just these two so the header stays clean.
       actions: const [SettingsButton(), FeedbackButton()],
-      // Loading, a store's list, or another store's: fade between them.
+      // Loading, then the lists: fade between them.
       body: FadeSwitcher(
-        child: switch (store) {
-          AsyncData(value: final store?) => GroceryListView(
-            key: ValueKey(store.id),
-            storeId: store.id,
-          ),
-          AsyncData() => const NoStoresView(),
+        child: switch (ref.watch(storesProvider)) {
+          AsyncData(value: final stores) => StoreList(stores: stores),
           AsyncError() => ListView(
             children: [
               EmptyState(message: l10n.groceryLoadErrorMessage, isError: true),

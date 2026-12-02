@@ -11,21 +11,11 @@ import 'package:moms_list/design_system/widgets/fade_switcher.dart';
 /// title uses the system text size again and wraps instead of being cut
 /// off. Give the [AppBar] a matching [toolbarHeight] so it fits.
 ///
-/// With [onTap], it shows a ▼ and is a button, such as the store name that
-/// opens the store menu. A new [text], such as after switching stores,
-/// cross-fades in.
+/// A new [text], such as a store's name once it loads, cross-fades in.
 class HeaderTitle extends StatelessWidget {
-  const new(this.text, {this.onTap, this.tapHint, super.key});
+  const new(this.text, {super.key});
 
   final String text;
-
-  /// Called when the title is tapped. Adds a ▼ after the text.
-  final VoidCallback? onTap;
-
-  /// What tapping does, for VoiceOver, such as "Switch store".
-  final String? tapHint;
-
-  static const double _iconSize = 24;
 
   /// Side spacing [AppBar] keeps around its title.
   static const double _sideSpacing = 16;
@@ -43,24 +33,18 @@ class HeaderTitle extends StatelessWidget {
   }
 
   /// An app bar height that fits [text] at the system text size, beside
-  /// [actionCount] action buttons, after a back button if [hasLeading], and
-  /// with a ▼ if [hasTrailingIcon].
+  /// [actionCount] action buttons and after a back button if [hasLeading].
   static double toolbarHeight(
     BuildContext context,
     String text, {
     int actionCount = 0,
     bool hasLeading = false,
-    bool hasTrailingIcon = false,
   }) {
     final textScaler = _systemTextScaler(context);
-    final iconWidth = hasTrailingIcon ? textScaler.scale(_iconSize) : 0;
     // AppBar gives a back button a square as wide as the default bar.
     final leadingWidth = hasLeading ? kToolbarHeight : 0;
     final reservedWidth =
-        _sideSpacing * 2 +
-        leadingWidth +
-        AppSpacing.tapTarget * actionCount +
-        iconWidth;
+        _sideSpacing * 2 + leadingWidth + AppSpacing.tapTarget * actionCount;
     final painter =
         TextPainter(
           text: TextSpan(text: text, style: _style(context)),
@@ -79,9 +63,9 @@ class HeaderTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textScaler = _systemTextScaler(context);
-    final title = MediaQuery(
-      data: MediaQuery.of(context).copyWith(textScaler: textScaler),
+    return MediaQuery(
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: _systemTextScaler(context)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -91,22 +75,7 @@ class HeaderTitle extends StatelessWidget {
               child: Text(text, key: ValueKey(text), style: _style(context)),
             ),
           ),
-          if (onTap != null)
-            Icon(Icons.arrow_drop_down, size: textScaler.scale(_iconSize)),
         ],
-      ),
-    );
-    if (onTap == null) return title;
-
-    return Semantics(
-      button: true,
-      hint: tapHint,
-      child: InkWell(
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: AppSpacing.tapTarget),
-          child: title,
-        ),
       ),
     );
   }

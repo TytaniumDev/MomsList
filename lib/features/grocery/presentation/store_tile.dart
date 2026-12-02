@@ -5,18 +5,12 @@ import 'package:moms_list/features/grocery/application/grocery_providers.dart';
 import 'package:moms_list/features/grocery/domain/store.dart';
 import 'package:moms_list/l10n/l10n.dart';
 
-/// A store in the store menu, as a [StoreRow] with how many items are
+/// A store on the lists page, as a [StoreRow] with how many items are
 /// left to get there.
 class StoreTile extends ConsumerWidget {
-  const new({
-    required this.store,
-    required this.selected,
-    required this.onTap,
-    super.key,
-  });
+  const new({required this.store, required this.onTap, super.key});
 
   final Store store;
-  final bool selected;
   final VoidCallback onTap;
 
   @override
@@ -27,7 +21,6 @@ class StoreTile extends ConsumerWidget {
     return StoreRow(
       name: store.name,
       countLabel: context.l10n.storeItemsToGet(toGet),
-      selected: selected,
       onTap: onTap,
     );
   }

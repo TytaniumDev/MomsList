@@ -153,12 +153,12 @@ final class GroceryItemsProvider
 
 String _$groceryItemsHash() => r'14e69ba22cde50548361650b98b6f03f5720361b';
 
-/// The items at [storeId], in [shoppingOrder].
+/// The items at [storeId].
 
 @ProviderFor(storeItems)
 final storeItemsProvider = StoreItemsFamily._();
 
-/// The items at [storeId], in [shoppingOrder].
+/// The items at [storeId].
 
 final class StoreItemsProvider
     extends
@@ -168,7 +168,7 @@ final class StoreItemsProvider
           AsyncValue<List<GroceryItem>>
         >
     with $Provider<AsyncValue<List<GroceryItem>>> {
-  /// The items at [storeId], in [shoppingOrder].
+  /// The items at [storeId].
   StoreItemsProvider._({
     required StoreItemsFamily super.from,
     required String super.argument,
@@ -223,9 +223,9 @@ final class StoreItemsProvider
   }
 }
 
-String _$storeItemsHash() => r'0180ab2dd2db978558b33b241611920fec7a74cf';
+String _$storeItemsHash() => r'bf14819a4c007ea3b87eedd3c4973fa71b819c0f';
 
-/// The items at [storeId], in [shoppingOrder].
+/// The items at [storeId].
 
 final class StoreItemsFamily extends $Family
     with $FunctionalFamilyOverride<AsyncValue<List<GroceryItem>>, String> {
@@ -238,13 +238,115 @@ final class StoreItemsFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// The items at [storeId], in [shoppingOrder].
+  /// The items at [storeId].
 
   StoreItemsProvider call(String storeId) =>
       StoreItemsProvider._(argument: storeId, from: this);
 
   @override
   String toString() => r'storeItemsProvider';
+}
+
+/// The lines of [storeId]'s list, in the order Mom picked. Loading until
+/// both the items and her saved sort are read, so the list doesn't open in
+/// one order and jump to another.
+
+@ProviderFor(storeLines)
+final storeLinesProvider = StoreLinesFamily._();
+
+/// The lines of [storeId]'s list, in the order Mom picked. Loading until
+/// both the items and her saved sort are read, so the list doesn't open in
+/// one order and jump to another.
+
+final class StoreLinesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<ListLine>>,
+          AsyncValue<List<ListLine>>,
+          AsyncValue<List<ListLine>>
+        >
+    with $Provider<AsyncValue<List<ListLine>>> {
+  /// The lines of [storeId]'s list, in the order Mom picked. Loading until
+  /// both the items and her saved sort are read, so the list doesn't open in
+  /// one order and jump to another.
+  StoreLinesProvider._({
+    required StoreLinesFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'storeLinesProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$storeLinesHash();
+
+  @override
+  String toString() {
+    return r'storeLinesProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $ProviderElement<AsyncValue<List<ListLine>>> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AsyncValue<List<ListLine>> create(Ref ref) {
+    final argument = this.argument as String;
+    return storeLines(ref, argument);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AsyncValue<List<ListLine>> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AsyncValue<List<ListLine>>>(value),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is StoreLinesProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$storeLinesHash() => r'40c857833a033d76b0a2d78f3f5099a4f666f643';
+
+/// The lines of [storeId]'s list, in the order Mom picked. Loading until
+/// both the items and her saved sort are read, so the list doesn't open in
+/// one order and jump to another.
+
+final class StoreLinesFamily extends $Family
+    with $FunctionalFamilyOverride<AsyncValue<List<ListLine>>, String> {
+  StoreLinesFamily._()
+    : super(
+        retry: null,
+        name: r'storeLinesProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The lines of [storeId]'s list, in the order Mom picked. Loading until
+  /// both the items and her saved sort are read, so the list doesn't open in
+  /// one order and jump to another.
+
+  StoreLinesProvider call(String storeId) =>
+      StoreLinesProvider._(argument: storeId, from: this);
+
+  @override
+  String toString() => r'storeLinesProvider';
 }
 
 /// Up to [limit] previously entered names matching [query] at [storeId].

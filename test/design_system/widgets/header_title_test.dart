@@ -14,7 +14,6 @@ void main() {
       double textScale = 1,
       int actionCount = 0,
       bool hasLeading = false,
-      bool hasTrailingIcon = false,
     }) async {
       late double height;
       await tester.pumpApp(
@@ -25,7 +24,6 @@ void main() {
               text,
               actionCount: actionCount,
               hasLeading: hasLeading,
-              hasTrailingIcon: hasTrailingIcon,
             );
             return const SizedBox();
           },
@@ -37,28 +35,12 @@ void main() {
 
     testWidgets('shows the title at the full text size', (tester) async {
       await tester.pumpApp(
-        Scaffold(
-          appBar: AppBar(title: HeaderTitle('Costco', onTap: () {})),
-        ),
+        Scaffold(appBar: AppBar(title: const HeaderTitle('Costco'))),
         textScale: 3.12,
       );
 
       final title = tester.element(find.text('Costco'));
       expect(MediaQuery.textScalerOf(title).scale(10), closeTo(31.2, 0.01));
-      expect(
-        tester.getSize(find.byIcon(Icons.arrow_drop_down)).width,
-        24 * 3.12,
-      );
-    });
-
-    testWidgets('is a plain title without onTap', (tester) async {
-      await tester.pumpApp(
-        Scaffold(appBar: AppBar(title: const HeaderTitle('Stores'))),
-      );
-
-      expect(find.text('Stores'), findsOneWidget);
-      expect(find.byIcon(Icons.arrow_drop_down), findsNothing);
-      expect(find.byType(InkWell), findsNothing);
     });
 
     testWidgets('cross-fades to a new title', (tester) async {
@@ -76,28 +58,6 @@ void main() {
       expect(find.text('Target'), findsOneWidget);
     });
 
-    testWidgets('is a button with a hint when it has onTap', (tester) async {
-      var taps = 0;
-      await tester.pumpApp(
-        Scaffold(
-          appBar: AppBar(
-            title: HeaderTitle(
-              'Costco',
-              onTap: () => taps++,
-              tapHint: 'Switch store',
-            ),
-          ),
-        ),
-      );
-
-      await tester.tap(find.text('Costco'));
-      expect(taps, 1);
-      expect(
-        tester.getSemantics(find.byType(InkWell)),
-        isSemantics(isButton: true, hint: 'Switch store'),
-      );
-    });
-
     testWidgets('keeps the standard app bar height for short titles', (
       tester,
     ) async {
@@ -106,12 +66,7 @@ void main() {
 
     testWidgets('grows the app bar so long titles wrap', (tester) async {
       final oneLine = await heightFor(tester, 'Costco', textScale: 3.12);
-      final wrapped = await heightFor(
-        tester,
-        longName,
-        textScale: 3.12,
-        hasTrailingIcon: true,
-      );
+      final wrapped = await heightFor(tester, longName, textScale: 3.12);
 
       expect(oneLine, greaterThan(kToolbarHeight));
       expect(wrapped, greaterThan(oneLine * 2));
