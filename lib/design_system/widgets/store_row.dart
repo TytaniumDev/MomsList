@@ -2,13 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:moms_list/design_system/tokens/app_spacing.dart';
 import 'package:moms_list/design_system/widgets/ruled_row.dart';
 
-/// A store in the store menu, with a second line such as "3 to get".
-/// The [selected] store has the blue band behind it and a check mark.
+/// A store on the lists page, with a second line such as "3 to get" and a
+/// › at the end, since tapping it opens that store's list.
 class StoreRow extends StatelessWidget {
   const new({
     required this.name,
     required this.countLabel,
-    required this.selected,
     required this.onTap,
     super.key,
   });
@@ -17,7 +16,6 @@ class StoreRow extends StatelessWidget {
 
   /// How many items are left to get there, such as "Nothing to get".
   final String countLabel;
-  final bool selected;
   final VoidCallback onTap;
 
   static const double _iconSize = 24;
@@ -26,9 +24,8 @@ class StoreRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Semantics(
-      selected: selected,
+      button: true,
       child: RuledRow(
-        color: selected ? theme.colorScheme.secondaryContainer : null,
         onTap: onTap,
         child: Row(
           spacing: AppSpacing.sm,
@@ -47,12 +44,11 @@ class StoreRow extends StatelessWidget {
                 ],
               ),
             ),
-            if (selected)
-              Icon(
-                Icons.check,
-                size: MediaQuery.textScalerOf(context).scale(_iconSize),
-                color: theme.colorScheme.primary,
-              ),
+            Icon(
+              Icons.chevron_right,
+              size: MediaQuery.textScalerOf(context).scale(_iconSize),
+              color: theme.colorScheme.primary,
+            ),
           ],
         ),
       ),

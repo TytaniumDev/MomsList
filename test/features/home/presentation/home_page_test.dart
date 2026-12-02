@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:moms_list/app/services/auth_service.dart';
-import 'package:moms_list/design_system/design_system.dart';
 import 'package:moms_list/features/feedback/feedback.dart';
 import 'package:moms_list/features/grocery/data/in_memory_grocery_repository.dart';
 import 'package:moms_list/features/grocery/domain/grocery_repository.dart';
@@ -18,52 +17,34 @@ class _MockGroceryRepository extends Mock implements GroceryRepository;
 
 void main() {
   group(HomePage, () {
-    testWidgets("shows the first store's list", (tester) async {
+    testWidgets('lists every store', (tester) async {
       await tester.pumpApp(
         const HomePage(),
         overrides: groceryOverrides(await seededGroceries()),
       );
 
-      expect(find.byIcon(Icons.arrow_drop_down), findsOneWidget);
+      expect(find.text("Mom's List"), findsOneWidget);
+      expect(find.byType(StoreList), findsOneWidget);
       expect(find.text('Costco'), findsOneWidget);
-      expect(find.text('Eggs'), findsOneWidget);
-      expect(find.byType(FeedbackButton), findsOneWidget);
+      expect(find.text('Albertsons'), findsOneWidget);
+      expect(find.text('Eggs'), findsNothing);
     });
 
-    testWidgets('switches stores from the app bar', (tester) async {
+    testWidgets("opens a store's list and goes back", (tester) async {
       await tester.pumpApp(
         const HomePage(),
         overrides: groceryOverrides(await seededGroceries()),
       );
 
-      await tester.tap(find.text('Costco'));
-      await tester.pumpAndSettle();
-      expect(find.byType(StoreMenu), findsOneWidget);
       await tester.tap(find.text('Albertsons'));
       await tester.pumpAndSettle();
-
-      expect(find.byType(StoreMenu), findsNothing);
+      expect(find.byType(StorePage), findsOneWidget);
       expect(find.text('Milk'), findsOneWidget);
-      expect(find.text('Eggs'), findsNothing);
-    });
 
-    testWidgets("fades from one store's list to the next", (tester) async {
-      await tester.pumpApp(
-        const HomePage(),
-        overrides: groceryOverrides(await seededGroceries()),
-      );
-
-      await tester.tap(find.text('Costco'));
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Albertsons'));
-      await tester.pump();
-      await tester.pump();
-      await tester.pump(AppMotion.quick);
-
-      expect(find.text('Eggs'), findsOneWidget);
-      expect(find.text('Milk'), findsOneWidget);
-      await tester.pumpAndSettle();
-      expect(find.text('Eggs'), findsNothing);
+      expect(find.byType(StorePage), findsNothing);
+      expect(find.text('Costco'), findsOneWidget);
     });
 
     testWidgets('asks for a store before there are any', (tester) async {
@@ -72,8 +53,10 @@ void main() {
         overrides: groceryOverrides(InMemoryGroceryRepository()),
       );
 
-      expect(find.byType(NoStoresView), findsOneWidget);
-      expect(find.text("Mom's List"), findsOneWidget);
+      expect(
+        find.text('Add a store to start a list, like Costco or Albertsons.'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('shows a spinner while loading', (tester) async {

@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:moms_list/design_system/design_system.dart';
@@ -106,6 +107,23 @@ void main() {
       await pumpList(tester, await seededGroceries(), storeId: 'albertsons');
 
       expect(find.textContaining('Got it'), findsNothing);
+    });
+
+    testWidgets('follows the sort Mom picked', (tester) async {
+      await pumpList(tester, await seededGroceries());
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(GroceryItemList)),
+      );
+
+      container
+          .read(itemSortSettingProvider.notifier)
+          .select(ItemSort.checkedFirst);
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getTopLeft(find.text('Coffee beans')).dy,
+        lessThan(tester.getTopLeft(find.text('Eggs')).dy),
+      );
     });
 
     testWidgets('is empty while loading', (tester) async {

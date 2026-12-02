@@ -131,7 +131,7 @@
     },
     "groceryListEmptyMessage": "Nothing to get. Type an item above.",
     "@groceryListEmptyMessage": {
-        "description": "Shown at the top of a store list when every item is checked off"
+        "description": "Shown on a store list when every item is checked off"
     },
     "gotItHeading": "Got it ({count})",
     "@gotItHeading": {
@@ -171,13 +171,9 @@
     "@deleteItemDialogConfirmButton": {
         "description": "Deletes the item"
     },
-    "switchStoreHint": "Switch store",
-    "@switchStoreHint": {
-        "description": "Screen reader hint on the store name in the app bar, which drops down the store menu"
-    },
     "storeItemsToGet": "{count, plural, =0{Nothing to get} =1{1 to get} other{{count} to get}}",
     "@storeItemsToGet": {
-        "description": "How many unchecked items a store has, under its name in the store list",
+        "description": "How many unchecked items a store has, under its name on the lists page",
         "placeholders": {
             "count": {
                 "type": "int"
@@ -293,5 +289,49 @@
     "categoryOther": "Other",
     "@categoryOther": {
         "description": "Item category, shown as a heading on the list and as a button in the details dialog. Keep it short"
+    },
+    "moreOptionsTooltip": "More options",
+    "@moreOptionsTooltip": {
+        "description": "Three-dot button in the header of a store list. It opens the sort dialog"
+    },
+    "sortDialogTitle": "Sort list",
+    "@sortDialogTitle": {
+        "description": "Title of the dialog for choosing how a store list is ordered"
+    },
+    "sortDialogCloseButton": "Close",
+    "@sortDialogCloseButton": {
+        "description": "Closes the sort dialog without changing the order"
+    },
+    "sortByCategoryLabel": "By category",
+    "@sortByCategoryLabel": {
+        "description": "Sort option: items to get grouped under category headings, then checked items"
+    },
+    "sortByCategoryDetail": "Tap to group items by category",
+    "@sortByCategoryDetail": {
+        "description": "Under By category in the sort dialog: what tapping it does"
+    },
+    "sortByStatusLabel": "By status",
+    "@sortByStatusLabel": {
+        "description": "Sort option: order items by whether they are checked off"
+    },
+    "sortUncheckedFirstDetail": "Tap for unchecked items first",
+    "@sortUncheckedFirstDetail": {
+        "description": "Under By status in the sort dialog: tapping puts items still to get above checked ones"
+    },
+    "sortCheckedFirstDetail": "Tap for checked items first",
+    "@sortCheckedFirstDetail": {
+        "description": "Under By status in the sort dialog: tapping puts checked items above items still to get"
+    },
+    "sortAlphabeticallyLabel": "Alphabetically",
+    "@sortAlphabeticallyLabel": {
+        "description": "Sort option: order items by name"
+    },
+    "sortAToZDetail": "Tap for A to Z",
+    "@sortAToZDetail": {
+        "description": "Under Alphabetically in the sort dialog: tapping orders items A to Z"
+    },
+    "sortZToADetail": "Tap for Z to A",
+    "@sortZToADetail": {
+        "description": "Under Alphabetically in the sort dialog: tapping orders items Z to A"
     }
 }

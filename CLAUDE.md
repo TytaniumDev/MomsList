@@ -47,6 +47,7 @@ The codebase follows Very Good Ventures conventions (Very Good Core template,
   `NotepadColors`) and one widget per component (`PageScaffold`,
   `EntryRow`, `CoverIconButton`, `ItemRow`, `GotItBand`, `StoreRow`,
   `SuggestionRow`, `SettingRow`, `CategoryHeading`, `ConfirmDialog`,
+  `MenuDialog` (with `MenuOption`),
   `FormDialog` (with `FormSection`, `ChoiceGrid`, `QuantityStepper` and
   `NotesField`), `EmptyState`, `FadeSwitcher`, `GlidingColumn`,
   `AppPageRoute`, with `RuledRow` and `MarginLine` underneath). Category
@@ -73,14 +74,16 @@ The codebase follows Very Good Ventures conventions (Very Good Core template,
 - Every page gets a widget test that loops over `textScalesUnderTest`, pumps
   with `pumpApp(..., textScale: scale)` and calls
   `expectAccessibilityGuidelines()` (all from `test/helpers/helpers.dart`).
-- Every page is a `PageScaffold` whose `actions` end with
+- Every page is a `PageScaffold` whose `actions` include
   `FeedbackButton()` (from `lib/features/feedback/`), so Mom can always
   send feedback. It opens
   Sentry's feedback form with a screenshot of the page attached.
-- The list page's header holds only `SettingsButton()` and
-  `FeedbackButton()`; everything else, such as Sign out, goes on the
-  Settings page (`lib/features/settings/`). Open pages on top with
-  `AppPageRoute`.
+- The app opens on the lists page (`HomePage`), whose header holds only
+  `SettingsButton()` and `FeedbackButton()`; everything else, such as
+  Sign out, goes on the Settings page (`lib/features/settings/`). A
+  store's list (`StorePage`) opens on top, and its header holds only
+  `FeedbackButton()` and the ⋮ `SortButton()`, last. Open pages on top
+  with `AppPageRoute`.
 - No IDE folders (`.idea/`, `.vscode/`) and no build flavors: there is one
   production build from `lib/main.dart`.
 - State management is Riverpod 3 with code generation only (`@riverpod`,

@@ -8,7 +8,6 @@ void main() {
   group(StoreRow, () {
     Future<void> pump(
       WidgetTester tester, {
-      bool selected = false,
       VoidCallback? onTap,
       Brightness brightness = Brightness.light,
     }) => tester.pumpApp(
@@ -18,7 +17,6 @@ void main() {
             StoreRow(
               name: 'Costco',
               countLabel: '3 to get',
-              selected: selected,
               onTap: onTap ?? () {},
             ),
           ],
@@ -27,21 +25,15 @@ void main() {
       brightness: brightness,
     );
 
-    testWidgets('shows the name and count', (tester) async {
+    testWidgets('shows the name, count and a › to open it', (tester) async {
       await pump(tester);
 
       expect(find.text('Costco'), findsOneWidget);
       expect(find.text('3 to get'), findsOneWidget);
-      expect(find.byIcon(Icons.check), findsNothing);
-    });
-
-    testWidgets('ticks and highlights the selected store', (tester) async {
-      await pump(tester, selected: true);
-
-      expect(find.byIcon(Icons.check), findsOneWidget);
+      expect(find.byIcon(Icons.chevron_right), findsOneWidget);
       expect(
         tester.getSemantics(find.byType(StoreRow)),
-        isSemantics(hasSelectedState: true, isSelected: true),
+        isSemantics(isButton: true, hasTapAction: true),
       );
     });
 
@@ -59,7 +51,7 @@ void main() {
       testWidgets('meets accessibility guidelines on the $theme', (
         tester,
       ) async {
-        await pump(tester, selected: true, brightness: brightness);
+        await pump(tester, brightness: brightness);
 
         await tester.expectAccessibilityGuidelines();
       });

@@ -69,6 +69,16 @@ void main() {
       expect(items.read().value?.map((item) => item.name), ['Eggs']);
     });
 
+    test('storeLinesProvider waits for the items and saved sort', () async {
+      final lines = container.listen(storeLinesProvider('costco'), (_, _) {});
+      expect(lines.read().isLoading, isTrue);
+
+      await container.read(groceryItemsProvider.future);
+      await container.read(itemSortSettingProvider.future);
+
+      expect(lines.read().value, [isA<ItemLine>()]);
+    });
+
     test('itemSuggestionsForProvider suggests only from that store', () async {
       container
         ..listen(storesProvider, (_, _) {})

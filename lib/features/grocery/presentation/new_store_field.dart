@@ -1,16 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:moms_list/design_system/design_system.dart';
-import 'package:moms_list/features/grocery/application/current_store.dart';
 import 'package:moms_list/features/grocery/application/grocery_controller.dart';
 import 'package:moms_list/l10n/l10n.dart';
 
-/// A box for adding a store, such as Costco. The new store's list opens
-/// straight away, and [onAdded] runs after it is added.
+/// A box for adding a store, such as Costco. [onAdded] runs with the new
+/// store's id once it is added.
 class NewStoreField extends ConsumerStatefulWidget {
   const new({this.onAdded, super.key});
 
-  final VoidCallback? onAdded;
+  final ValueChanged<String>? onAdded;
 
   @override
   ConsumerState<NewStoreField> createState() => _NewStoreFieldState();
@@ -29,9 +28,8 @@ class _NewStoreFieldState extends ConsumerState<NewStoreField> {
     final name = _controller.text.trim();
     if (name.isEmpty) return;
     final id = ref.read(groceryControllerProvider.notifier).addStore(name);
-    ref.read(selectedStoreIdProvider.notifier).select(id);
     _controller.clear();
-    widget.onAdded?.call();
+    widget.onAdded?.call(id);
   }
 
   @override
