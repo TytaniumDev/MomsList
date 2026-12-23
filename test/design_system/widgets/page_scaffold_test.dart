@@ -56,7 +56,7 @@ void main() {
 
       final strip = find.byWidgetPredicate(
         (widget) =>
-            widget is ColoredBox && widget.color == AppColors.legalPad.cover,
+            widget is ColoredBox && widget.color == AppColors.light.brand,
       );
       expect(
         tester.getRect(strip),
@@ -114,7 +114,7 @@ void main() {
 
     for (final MapEntry(key: theme, value: brightness)
         in brightnessesUnderTest.entries) {
-      testWidgets('meets accessibility guidelines on the $theme', (
+      testWidgets('meets accessibility guidelines in the $theme theme', (
         tester,
       ) async {
         await tester.pumpApp(

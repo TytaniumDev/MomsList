@@ -2,67 +2,73 @@ import 'package:material_ui/material_ui.dart';
 import 'package:moms_list/design_system/tokens/marker_color.dart';
 
 /// A palette from Mom's List design system
-/// (https://claude.ai/artifact/LAZBw61TibWwNXD6CKWv1G): [legalPad] for
-/// light mode and [blackPad] for dark mode. Every text pair is at least
-/// 7:1 in both.
+/// (https://claude.ai/artifact/LAZBw61TibWwNXD6CKWv1G): [light] and [dark],
+/// following the phone. Text in ink is at least 7:1 in both, and every
+/// other text pair at least 4.5:1.
 ///
 /// Features read these through the theme (`ColorScheme` and
-/// `NotepadColors`), not directly.
+/// `AppPalette`), not directly.
 @immutable
 class AppColors {
   const new({
-    required this.paper,
-    required this.paperField,
+    required this.page,
+    required this.sheet,
+    required this.field,
+    required this.fieldEdge,
     required this.ink,
     required this.inkMuted,
-    required this.cover,
-    required this.onCover,
+    required this.brand,
+    required this.onBrand,
+    required this.brandHint,
     required this.accent,
-    required this.rule,
-    required this.margin,
-    required this.band,
+    required this.divider,
+    required this.tint,
     required this.error,
     required this.markers,
   });
 
-  /// Light mode: a yellow legal pad with a navy cover.
-  static const legalPad = AppColors(
-    paper: Color(0xFFFFF4A8),
-    paperField: Color(0xFFFFFBE0),
+  /// Light mode: a white page with a navy header.
+  static const light = AppColors(
+    page: Color(0xFFFFFFFF),
+    sheet: Color(0xFFFFFFFF),
+    field: Color(0xFFF1F3F6),
+    fieldEdge: Color(0xFF7D8490),
     ink: Color(0xFF1A1A1A),
-    inkMuted: Color(0xFF4D4527),
-    cover: Color(0xFF1D3557),
-    onCover: Color(0xFFFFFFFF),
+    inkMuted: Color(0xFF4B5260),
+    brand: Color(0xFF1D3557),
+    onBrand: Color(0xFFFFFFFF),
+    brandHint: Color(0xFF4B5260),
     accent: Color(0xFF1D3557),
-    rule: Color(0xFF7FA7D1),
-    margin: Color(0xFFC2362F),
-    band: Color(0xFFDCE6F2),
+    divider: Color(0xFFDFE3E8),
+    tint: Color(0xFFE8EDF5),
     error: Color(0xFF9B1C1C),
     markers: {
       MarkerColor.green: Color(0xFF2E7D32),
       MarkerColor.raspberry: Color(0xFFAD1457),
-      MarkerColor.blue: Color(0xFF1976D2),
+      MarkerColor.blue: Color(0xFF1565C0),
       MarkerColor.brown: Color(0xFF8D5524),
-      MarkerColor.teal: Color(0xFF00838F),
-      MarkerColor.orange: Color(0xFFE65100),
+      MarkerColor.teal: Color(0xFF00767F),
+      MarkerColor.orange: Color(0xFFC43E00),
       MarkerColor.purple: Color(0xFF7B1FA2),
       MarkerColor.indigo: Color(0xFF303F9F),
       MarkerColor.gray: Color(0xFF616161),
     },
   );
 
-  /// Dark mode: a black pad with the same navy cover.
-  static const blackPad = AppColors(
-    paper: Color(0xFF121212),
-    paperField: Color(0xFF1E1E1E),
+  /// Dark mode: a near-black page with the same navy header.
+  static const dark = AppColors(
+    page: Color(0xFF121212),
+    sheet: Color(0xFF1F2023),
+    field: Color(0xFF2B2D31),
+    fieldEdge: Color(0xFF858B96),
     ink: Color(0xFFFFFFFF),
-    inkMuted: Color(0xFFC2C2C2),
-    cover: Color(0xFF1D3557),
-    onCover: Color(0xFFFFFFFF),
+    inkMuted: Color(0xFFB8BCC4),
+    brand: Color(0xFF1D3557),
+    onBrand: Color(0xFFFFFFFF),
+    brandHint: Color(0xFF4B5260),
     accent: Color(0xFF8FB3E0),
-    rule: Color(0xFF3C5A80),
-    margin: Color(0xFFB3443D),
-    band: Color(0xFF263449),
+    divider: Color(0xFF2E3136),
+    tint: Color(0xFF1F2A3B),
     error: Color(0xFFFF8A80),
     markers: {
       MarkerColor.green: Color(0xFF81C784),
@@ -77,41 +83,47 @@ class AppColors {
     },
   );
 
-  /// Page background: the pad's sheet.
-  final Color paper;
+  /// Page background.
+  final Color page;
 
-  /// Text fields, dialogs and menus: a lighter sheet on top of [paper].
-  final Color paperField;
+  /// Dialogs, on top of [page].
+  final Color sheet;
 
-  /// All main text and icons, heavy rules and field borders.
+  /// Fill of text fields and choices, on [page] or [sheet].
+  final Color field;
+
+  /// The thin line around a [field], at least 3:1 on [page] and [sheet].
+  final Color fieldEdge;
+
+  /// All main text and icons.
   final Color ink;
 
-  /// Checked-off items, hints and counts. Never for anything to act on.
+  /// Checked-off items, hints, counts, and quiet icons.
   final Color inkMuted;
 
-  /// Navy notepad cover: the header and filled buttons.
-  final Color cover;
+  /// Navy: the header, the bottom of the screen and filled buttons.
+  final Color brand;
 
-  /// Text and icons on [cover].
-  final Color onCover;
+  /// Text and icons on [brand], and the fill of a text box in the header.
+  final Color onBrand;
 
-  /// Blue text and marks on [paper]: text buttons, check marks, the focused
-  /// field border and the cursor.
+  /// The hint in a text box in the header, on [onBrand].
+  final Color brandHint;
+
+  /// Navy as text or a mark on [page]: text buttons, checks, the focused
+  /// field's edge and the cursor. Light blue in dark mode.
   final Color accent;
 
-  /// The blue rule under each row. Decorative only.
-  final Color rule;
+  /// The thin line under each row. Decorative only.
+  final Color divider;
 
-  /// The red margin line down the left of a list. Decorative only.
-  final Color margin;
-
-  /// Section headings (Got it) and the current store in the store menu.
-  final Color band;
+  /// Pale navy behind a row's icon.
+  final Color tint;
 
   /// Error text and destructive buttons.
   final Color error;
 
-  /// The stripe down the left of a list line, one per [MarkerColor], at
-  /// least 3:1 on [paper]. Decorative only.
+  /// One shade per [MarkerColor], for a category's stripe and heading. At
+  /// least 4.5:1 on [page].
   final Map<MarkerColor, Color> markers;
 }

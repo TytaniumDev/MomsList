@@ -13,13 +13,15 @@ const appFontFamily = 'Lato';
 /// it. Weights: 400 for anything read in a list, 700 for buttons, 900 for
 /// headings.
 TextTheme appTextTheme({required Color color}) => const TextTheme(
-  // store-title: the store name in the header, and page titles.
+  // page-title: the title in the header.
   titleLarge: _LatoStyle(size: 14, lineHeight: 17, weight: FontWeight.w900),
   // dialog-title.
   headlineSmall: _LatoStyle(size: 14, lineHeight: 18, weight: FontWeight.w700),
   // item, field and body: every list line, typed text and sentences.
   // Never bold.
   bodyLarge: _LatoStyle(size: 12, lineHeight: 17),
+  // row-title: the name of a list or note on the app's two tabs.
+  titleMedium: _LatoStyle(size: 12, lineHeight: 17, weight: FontWeight.w700),
   // button.
   labelLarge: _LatoStyle(size: 13, lineHeight: 17, weight: FontWeight.w700),
   // section-label: category headings, the Got it heading and form labels.

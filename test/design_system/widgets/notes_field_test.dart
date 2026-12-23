@@ -8,7 +8,9 @@ void main() {
   group(NotesField, () {
     for (final MapEntry(key: theme, value: brightness)
         in brightnessesUnderTest.entries) {
-      testWidgets('takes a few lines of notes on the $theme', (tester) async {
+      testWidgets('takes a few lines of notes in the $theme theme', (
+        tester,
+      ) async {
         final controller = TextEditingController();
         addTearDown(controller.dispose);
         await tester.pumpApp(

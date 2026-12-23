@@ -13,9 +13,18 @@ import 'package:moms_list/l10n/l10n.dart';
 /// opens its details (category, how many and notes). Holding it down
 /// offers to delete it, for typos.
 class GroceryItemTile extends ConsumerWidget {
-  const new({required this.item, super.key});
+  const new({
+    required this.item,
+    this.startsGroup = false,
+    this.endsGroup = false,
+    super.key,
+  });
 
   final GroceryItem item;
+
+  /// Whether the category's stripe starts or ends at this line.
+  final bool startsGroup;
+  final bool endsGroup;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -26,6 +35,8 @@ class GroceryItemTile extends ConsumerWidget {
       quantity: item.quantity > 1 ? l10n.itemQuantity(item.quantity) : null,
       notes: item.notes.isEmpty ? null : item.notes,
       marker: item.category?.marker,
+      startsGroup: startsGroup,
+      endsGroup: endsGroup,
       onTap: () => ref
           .read(groceryControllerProvider.notifier)
           .setChecked(item.id, checked: !item.checked),

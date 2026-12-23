@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:moms_list/design_system/tokens/app_spacing.dart';
-import 'package:moms_list/design_system/widgets/ruled_row.dart';
+import 'package:moms_list/design_system/widgets/list_row.dart';
 
 /// A line on the Settings page, such as who's signed in or the app
 /// version, with an optional second line such as an email address.
@@ -25,7 +25,7 @@ class SettingRow extends StatelessWidget {
   final IconData? icon;
   final VoidCallback? onTap;
 
-  static const double _iconSize = 24;
+  static const double _iconSize = 20;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +34,7 @@ class SettingRow extends StatelessWidget {
     final icon = this.icon;
     return Semantics(
       button: onTap != null,
-      child: RuledRow(
+      child: ListRow(
         onTap: onTap,
         child: Row(
           spacing: AppSpacing.sm,

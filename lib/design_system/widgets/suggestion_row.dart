@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:moms_list/design_system/widgets/ruled_row.dart';
+import 'package:moms_list/design_system/widgets/list_row.dart';
 
 /// An item entered before that matches what Mom is typing, followed by
 /// where it came from, such as "bought before".
@@ -23,7 +23,7 @@ class SuggestionRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return RuledRow(
+    return ListRow(
       onTap: onTap,
       child: Text.rich(
         TextSpan(

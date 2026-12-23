@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:moms_list/design_system/theme/notepad_colors.dart';
+import 'package:moms_list/design_system/theme/app_palette.dart';
 import 'package:moms_list/design_system/widgets/header_title.dart';
 
 /// A page with the navy header bar (the design system's StoreHeader) on
@@ -13,7 +13,7 @@ import 'package:moms_list/design_system/widgets/header_title.dart';
 ///
 /// A page opened on top of another, such as a store's list or Settings,
 /// gets a back button before the title. The app's top page has a
-/// [bottomBar] of tabs instead.
+/// [bottomBar] of tabs and an [addButton] instead.
 class PageScaffold extends StatelessWidget {
   const new({
     required this.title,
@@ -22,6 +22,7 @@ class PageScaffold extends StatelessWidget {
     this.bottomBar,
     this.onTitleTap,
     this.titleTapHint,
+    this.addButton,
     super.key,
   });
 
@@ -29,7 +30,7 @@ class PageScaffold extends StatelessWidget {
   final Widget body;
   final List<Widget> actions;
 
-  /// Usually a `TabBarWithAdd`. It covers the bottom safe area itself.
+  /// Usually `BottomTabs`. It covers the bottom safe area itself.
   final Widget? bottomBar;
 
   /// Runs when the title is tapped, such as to rename a list.
@@ -37,6 +38,10 @@ class PageScaffold extends StatelessWidget {
 
   /// What tapping the title does, such as "Rename", read by VoiceOver.
   final String? titleTapHint;
+
+  /// Usually an `AddButton`. It sits in the middle, half above the
+  /// [bottomBar].
+  final Widget? addButton;
 
   @override
   Widget build(BuildContext context) {
@@ -53,10 +58,15 @@ class PageScaffold extends StatelessWidget {
         actions: actions,
       ),
       body: SafeArea(child: body),
+      // The top pages have no text box, so this only keeps the + button from
+      // riding up on the keyboard of a dialog above it.
+      resizeToAvoidBottomInset: addButton == null,
+      floatingActionButton: addButton,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar:
           bottomBar ??
           ColoredBox(
-            color: NotepadColors.of(context).cover,
+            color: AppPalette.of(context).brand,
             // The view padding, so the strip also shows around the keyboard's
             // rounded corners.
             child: SizedBox(

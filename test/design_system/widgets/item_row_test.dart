@@ -54,11 +54,19 @@ void main() {
 
       final text = tester.widget<Text>(find.text('Eggs'));
       expect(text.style?.decoration, TextDecoration.lineThrough);
-      expect(text.style?.color, AppColors.legalPad.inkMuted);
+      expect(text.style?.color, AppColors.light.inkMuted);
       expect(
         tester.getSemantics(find.byType(ItemRow)),
         isSemantics(hasCheckedState: true, isChecked: true),
       );
+    });
+
+    testWidgets('fills the circle once checked', (tester) async {
+      await pump(tester);
+      expect(find.byIcon(Icons.circle_outlined), findsOneWidget);
+
+      await pump(tester, checked: true);
+      expect(find.byIcon(Icons.check_circle), findsOneWidget);
     });
 
     testWidgets('calls onTap and onLongPress', (tester) async {
@@ -99,13 +107,13 @@ void main() {
     testWidgets('has no pencil button without onEdit', (tester) async {
       await pump(tester);
 
-      expect(find.byIcon(Icons.edit), findsNothing);
+      expect(find.byIcon(Icons.edit_outlined), findsNothing);
     });
 
     for (final MapEntry(key: theme, value: brightness)
         in brightnessesUnderTest.entries) {
       for (final checked in [false, true]) {
-        testWidgets('meets accessibility guidelines on the $theme '
+        testWidgets('meets accessibility guidelines in the $theme theme '
             '(checked: $checked)', (tester) async {
           await pump(
             tester,

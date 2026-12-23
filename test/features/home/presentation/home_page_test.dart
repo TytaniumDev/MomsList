@@ -41,7 +41,7 @@ void main() {
       await tester.tap(find.text('Albertsons'));
       await tester.pumpAndSettle();
       expect(find.byType(StorePage), findsOneWidget);
-      expect(find.byType(TabBarWithAdd), findsNothing);
+      expect(find.byType(BottomTabs), findsNothing);
       expect(find.text('Milk'), findsOneWidget);
 
       await tester.tap(find.byType(BackButton));
@@ -94,7 +94,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(TextNotePage), findsOneWidget);
-      expect(find.byType(TabBarWithAdd), findsNothing);
+      expect(find.byType(BottomTabs), findsNothing);
     });
 
     testWidgets('adds a grocery list from the + button', (tester) async {

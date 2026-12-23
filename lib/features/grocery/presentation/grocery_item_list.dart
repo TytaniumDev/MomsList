@@ -23,14 +23,12 @@ class GroceryItemList extends ConsumerWidget {
       storeProvider(storeId).select((list) => list?.kind == ListKind.checklist),
     );
 
-    return MarginLine(
-      child: SingleChildScrollView(
-        child: GlidingColumn(
-          children: [
-            for (final line in lines)
-              _line(context, line, isChecklist: isChecklist),
-          ],
-        ),
+    return SingleChildScrollView(
+      child: GlidingColumn(
+        children: [
+          for (var i = 0; i < lines.length; i++)
+            _line(context, lines, i, isChecklist: isChecklist),
+        ],
       ),
     );
   }
@@ -39,22 +37,25 @@ class GroceryItemList extends ConsumerWidget {
   // match an item's `ValueKey<String>`.
   static Widget _line(
     BuildContext context,
-    ListLine line, {
+    List<ListLine> lines,
+    int i, {
     required bool isChecklist,
   }) {
     final l10n = context.l10n;
-    return switch (line) {
+    return switch (lines[i]) {
       ItemLine(:final item) => GroceryItemTile(
         key: ValueKey(item.id),
         item: item,
+        startsGroup: _markerAt(lines, i - 1) != _markerAt(lines, i),
+        endsGroup: _markerAt(lines, i + 1) != _markerAt(lines, i),
       ),
-      CategoryLine(:final category) => CategoryHeading(
+      CategoryLine(:final category) => SectionHeading(
         key: ValueKey(category),
         label: category.label(l10n),
         marker: category.marker,
       ),
-      GotItLine(:final count) => GotItBand(
-        key: const ValueKey(GotItBand),
+      GotItLine(:final count) => SectionHeading(
+        key: const ValueKey(SectionHeading),
         label: isChecklist
             ? l10n.checklistDoneHeading(count)
             : l10n.gotItHeading(count),
@@ -67,4 +68,12 @@ class GroceryItemList extends ConsumerWidget {
       ),
     };
   }
+
+  /// The stripe colour of line [i], or null past either end of the list.
+  static MarkerColor? _markerAt(List<ListLine> lines, int i) =>
+      switch (i < 0 ? null : lines.elementAtOrNull(i)) {
+        ItemLine(:final item) => item.category?.marker,
+        CategoryLine(:final category) => category.marker,
+        _ => null,
+      };
 }

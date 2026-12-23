@@ -36,7 +36,7 @@ class NoteEditor extends StatelessWidget {
           color: theme.colorScheme.onSurfaceVariant,
         ),
         border: InputBorder.none,
-        contentPadding: const EdgeInsets.all(AppSpacing.row),
+        contentPadding: const EdgeInsets.all(AppSpacing.inset),
       ),
     );
   }

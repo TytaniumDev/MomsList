@@ -19,7 +19,7 @@ class NoteTile extends ConsumerWidget {
     return SwipeToDeleteList(
       list: note,
       child: NoteRow(
-        icon: isText ? Icons.notes : Icons.checklist,
+        icon: isText ? Icons.description_outlined : Icons.checklist,
         name: note.name,
         detail: isText ? _preview(context) : _toDo(context, ref),
         onTap: onTap,

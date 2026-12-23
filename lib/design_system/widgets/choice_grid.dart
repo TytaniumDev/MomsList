@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:moms_list/design_system/theme/notepad_colors.dart';
+import 'package:moms_list/design_system/theme/app_palette.dart';
 import 'package:moms_list/design_system/tokens/app_spacing.dart';
 
 /// Buttons for picking one of [labels], two to a row, such as an item's
-/// category. The [selected] one is filled with the navy cover and a check.
+/// category. The [selected] one is filled with navy and a check.
 ///
 /// Tapping a button selects it; tapping the selected one again clears the
 /// choice, so [onSelected] gets null. At large text sizes the buttons
@@ -80,9 +80,9 @@ class _ChoiceButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final notepad = NotepadColors.of(context);
-    final foreground = selected ? notepad.onCover : theme.colorScheme.onSurface;
-    final edge = selected ? notepad.cover : theme.colorScheme.onSurface;
+    final palette = AppPalette.of(context);
+    final foreground = selected ? palette.onBrand : theme.colorScheme.onSurface;
+    final edge = selected ? theme.colorScheme.primary : palette.fieldEdge;
 
     return MergeSemantics(
       child: Semantics(
@@ -90,17 +90,20 @@ class _ChoiceButton extends StatelessWidget {
         child: OutlinedButton(
           onPressed: onPressed,
           style: OutlinedButton.styleFrom(
-            backgroundColor: selected ? notepad.cover : notepad.paperField,
+            backgroundColor: selected ? palette.brand : palette.field,
             foregroundColor: foreground,
-            side: BorderSide(color: edge, width: AppStrokes.field),
+            side: BorderSide(
+              color: edge,
+              width: selected ? AppStrokes.focus : AppStrokes.hairline,
+            ),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(AppRadii.sm),
             ),
             alignment: AlignmentDirectional.centerStart,
             minimumSize: const Size(0, AppSpacing.tapTarget),
             padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.md,
-              vertical: AppSpacing.md,
+              horizontal: AppSpacing.row,
+              vertical: AppSpacing.sm,
             ),
             textStyle: theme.textTheme.bodyLarge?.copyWith(
               fontWeight: selected ? FontWeight.w700 : FontWeight.w400,

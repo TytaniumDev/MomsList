@@ -5,30 +5,27 @@ import 'package:moms_list/design_system/design_system.dart';
 import '../../helpers/helpers.dart';
 
 void main() {
-  group(TabBarWithAdd, () {
+  group(BottomTabs, () {
     Future<void> pump(
       WidgetTester tester, {
       ValueChanged<int>? onSelected,
-      VoidCallback? onAdd,
       double textScale = 1,
       Brightness brightness = Brightness.light,
     }) => tester.pumpApp(
       Scaffold(
-        bottomNavigationBar: TabBarWithAdd(
+        bottomNavigationBar: BottomTabs(
           start: const TabItem(
             icon: Icons.shopping_cart_outlined,
             selectedIcon: Icons.shopping_cart,
             label: 'Groceries',
           ),
           end: const TabItem(
-            icon: Icons.sticky_note_2_outlined,
-            selectedIcon: Icons.sticky_note_2,
+            icon: Icons.description_outlined,
+            selectedIcon: Icons.description,
             label: 'Notes',
           ),
           selectedIndex: 0,
           onSelected: onSelected ?? (_) {},
-          addTooltip: 'New list',
-          onAdd: onAdd ?? () {},
         ),
       ),
       textScale: textScale,
@@ -39,7 +36,7 @@ void main() {
       await pump(tester);
 
       expect(find.byIcon(Icons.shopping_cart), findsOneWidget);
-      expect(find.byIcon(Icons.sticky_note_2_outlined), findsOneWidget);
+      expect(find.byIcon(Icons.description_outlined), findsOneWidget);
       expect(
         tester.getSemantics(find.text('Groceries')),
         isSemantics(label: 'Groceries', isButton: true, isSelected: true),
@@ -60,17 +57,6 @@ void main() {
       expect(selected, [1, 0]);
     });
 
-    testWidgets('has the + button in the middle', (tester) async {
-      var adds = 0;
-      await pump(tester, onAdd: () => adds++);
-      final button = find.byTooltip('New list');
-
-      expect(tester.getCenter(button).dx, iPhoneProSize.width / 2);
-      await tester.tap(button);
-
-      expect(adds, 1);
-    });
-
     for (final MapEntry(key: name, value: scale)
         in textScalesUnderTest.entries) {
       testWidgets('meets accessibility guidelines at $name text size', (
@@ -84,7 +70,7 @@ void main() {
 
     for (final MapEntry(key: theme, value: brightness)
         in brightnessesUnderTest.entries) {
-      testWidgets('meets accessibility guidelines on the $theme', (
+      testWidgets('meets accessibility guidelines in the $theme theme', (
         tester,
       ) async {
         await pump(tester, brightness: brightness);
