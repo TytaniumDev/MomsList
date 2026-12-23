@@ -16,7 +16,7 @@ class App extends StatelessWidget {
       // Follows the phone's dark mode setting.
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       builder: (context, child) => KeyboardDismisser(child: child!),
       home: const AuthGate(),

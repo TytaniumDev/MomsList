@@ -18,9 +18,8 @@ jobs:
 
   build:
     uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v2
+    # No flutter_version, so it runs on the latest stable Flutter.
     with:
-      # Keep in step with environment.flutter in pubspec.yaml.
-      flutter_version: "3.47.x"
       # Riverpod's generated providers.
       coverage_excludes: "**/*.g.dart"
 

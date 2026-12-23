@@ -75,13 +75,13 @@ jobs:
       - name: 🐦 Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          # Keep in step with flutter_version in main.yaml.
-          flutter-version: 3.47.x
           channel: stable
           cache: true
 
       - name: 📦 Install Dependencies
-        run: flutter pub get --enforce-lockfile
+        # No --enforce-lockfile: a new Flutter release can move the few packages
+        # the SDK pins itself, which would fail every build until the next PR.
+        run: flutter pub get
 
       - name: 🧪 Build without signing
         if: env.IS_RELEASE != 'true'
