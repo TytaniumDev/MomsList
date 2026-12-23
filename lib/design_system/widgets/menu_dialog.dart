@@ -27,13 +27,13 @@ class MenuDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(title),
-      titlePadding: const EdgeInsets.fromLTRB(
-        AppSpacing.inset,
-        AppSpacing.dialog,
-        AppSpacing.inset,
-        0,
+      // Its own padding, since AlertDialog shrinks titlePadding as text
+      // grows and the title would no longer line up with the options.
+      title: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.inset),
+        child: Text(title),
       ),
+      titlePadding: const EdgeInsets.only(top: AppSpacing.dialog),
       scrollable: true,
       insetPadding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.row,

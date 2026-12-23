@@ -11,9 +11,9 @@ import 'package:moms_list/l10n/l10n.dart';
 ///
 /// While Mom types, items she entered before that match replace the list,
 /// so the matches stay visible above the keyboard, fading in and out as
-/// they come and go. Picking one, or pressing
-/// return, adds it and clears the box. Return keeps the keyboard up for the
-/// next item; a tap closes it, like every tap outside a text box.
+/// they come and go. Picking one, tapping the +, or pressing return adds it
+/// and clears the box. Return keeps the keyboard up for the next item; a tap
+/// closes it, like every tap outside a text box.
 class GroceryListView extends ConsumerStatefulWidget {
   const new({required this.storeId, super.key});
 
@@ -55,6 +55,13 @@ class _GroceryListViewState extends ConsumerState<GroceryListView> {
     _focusNode.requestFocus();
   }
 
+  // The + is inside the text box, so tapping it doesn't count as a tap
+  // outside the box, which would have closed the keyboard.
+  void _addAndStopTyping(String name) {
+    _add(name);
+    _focusNode.unfocus();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -72,7 +79,7 @@ class _GroceryListViewState extends ConsumerState<GroceryListView> {
           focusNode: _focusNode,
           hintText: l10n.addItemHint,
           onSubmitted: _addAndKeepTyping,
-          onAdd: _add,
+          onAdd: _addAndStopTyping,
           addTooltip: l10n.addItemButtonTooltip,
         ),
         Expanded(

@@ -87,7 +87,7 @@ void main() {
 
       expect(
         tester.getRect(find.widgetWithText(FilledButton, 'Save')).right,
-        iPhoneProSize.width - FormDialog.insetPadding.right - AppSpacing.row,
+        iPhoneProSize.width - FormDialog.insetPadding.right - AppSpacing.inset,
       );
     });
 
