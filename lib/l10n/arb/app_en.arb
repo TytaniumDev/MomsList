@@ -415,5 +415,50 @@
     "newListNameMissingError": "Type a name first.",
     "@newListNameMissingError": {
         "description": "Shown under the name box when adding a list or note without a name"
+    },
+    "deleteListButton": "Delete",
+    "@deleteListButton": {
+        "description": "Deletes a list or note: the button behind its row, and the one that confirms"
+    },
+    "deleteListDialogTitle": "Delete {list}?",
+    "@deleteListDialogTitle": {
+        "description": "Asks before deleting a list or note",
+        "placeholders": {
+            "list": {
+                "type": "String"
+            }
+        }
+    },
+    "deleteListDialogMessage": "The list and everything on it will be gone for good.",
+    "@deleteListDialogMessage": {
+        "description": "What deleting a grocery list or checklist does"
+    },
+    "deleteTextNoteDialogMessage": "The note will be gone for good.",
+    "@deleteTextNoteDialogMessage": {
+        "description": "What deleting a text note does"
+    },
+    "deleteListDialogCancelButton": "Cancel",
+    "@deleteListDialogCancelButton": {
+        "description": "Keeps the list or note"
+    },
+    "renameTitleHint": "Rename",
+    "@renameTitleHint": {
+        "description": "What tapping the name in the header does, read by VoiceOver"
+    },
+    "renameListTitle": "Rename list",
+    "@renameListTitle": {
+        "description": "Title of the dialog for renaming a grocery list"
+    },
+    "renameNoteTitle": "Rename note",
+    "@renameNoteTitle": {
+        "description": "Title of the dialog for renaming a note"
+    },
+    "renameListSaveButton": "Save",
+    "@renameListSaveButton": {
+        "description": "Saves the new name"
+    },
+    "renameListCancelButton": "Cancel",
+    "@renameListCancelButton": {
+        "description": "Keeps the old name"
     }
 }

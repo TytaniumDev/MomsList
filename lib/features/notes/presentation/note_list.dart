@@ -14,24 +14,26 @@ class NoteList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      children: [
-        MarginLine(
-          child: notes.isEmpty
-              ? EmptyState(message: context.l10n.noNotesMessage)
-              : GlidingColumn(
-                  children: [
-                    for (final note in notes)
-                      NoteTile(
-                        key: ValueKey(note.id),
-                        note: note,
-                        onTap: () =>
-                            openNote(context, id: note.id, kind: note.kind),
-                      ),
-                  ],
-                ),
-        ),
-      ],
+    return SwipeToDeleteGroup(
+      child: ListView(
+        children: [
+          MarginLine(
+            child: notes.isEmpty
+                ? EmptyState(message: context.l10n.noNotesMessage)
+                : GlidingColumn(
+                    children: [
+                      for (final note in notes)
+                        NoteTile(
+                          key: ValueKey(note.id),
+                          note: note,
+                          onTap: () =>
+                              openNote(context, id: note.id, kind: note.kind),
+                        ),
+                    ],
+                  ),
+          ),
+        ],
+      ),
     );
   }
 }

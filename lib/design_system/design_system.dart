@@ -41,4 +41,5 @@ export 'widgets/ruled_row.dart';
 export 'widgets/setting_row.dart';
 export 'widgets/store_row.dart';
 export 'widgets/suggestion_row.dart';
+export 'widgets/swipe_to_delete.dart';
 export 'widgets/tab_bar_with_add.dart';

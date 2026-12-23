@@ -15,5 +15,7 @@ export 'domain/store.dart';
 export 'presentation/grocery_list_view.dart';
 export 'presentation/new_grocery_list.dart';
 export 'presentation/new_list_dialog.dart';
+export 'presentation/rename_list_dialog.dart';
 export 'presentation/store_list.dart';
 export 'presentation/store_page.dart';
+export 'presentation/swipe_to_delete_list.dart';

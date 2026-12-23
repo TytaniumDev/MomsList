@@ -47,7 +47,7 @@ The codebase follows Very Good Ventures conventions (Very Good Core template,
   `NotepadColors`) and one widget per component (`PageScaffold`,
   `EntryRow`, `CoverIconButton`, `ItemRow`, `GotItBand`, `StoreRow`,
   `SuggestionRow`, `SettingRow`, `NoteRow`, `NoteEditor`, `NameField`,
-  `TabBarWithAdd`, `CategoryHeading`, `ConfirmDialog`,
+  `TabBarWithAdd`, `SwipeToDelete`, `CategoryHeading`, `ConfirmDialog`,
   `MenuDialog` (with `MenuOption`),
   `FormDialog` (with `FormSection`, `ChoiceGrid`, `QuantityStepper` and
   `NotesField`), `EmptyState`, `FadeSwitcher`, `GlidingColumn`,
@@ -93,6 +93,9 @@ The codebase follows Very Good Ventures conventions (Very Good Core template,
   `FeedbackButton()` and the ⋮ `SortButton()`, last; a text note's
   (`TextNotePage`) has only `FeedbackButton()`. Open pages on top with
   `AppPageRoute`.
+- Lists and notes are deleted by swiping their row on `HomePage`
+  (`SwipeToDelete`, always confirmed) and renamed by tapping the title on
+  their page (`PageScaffold.onTitleTap`).
 - Every list is a `Store` with a `ListKind`: `groceries` (the default, and
   what lists saved without a kind are), `checklist` or `text`. Checklists
   reuse the grocery items and `StorePage`, without categories. The Notes

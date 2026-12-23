@@ -14,23 +14,25 @@ class StoreList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      children: [
-        MarginLine(
-          child: stores.isEmpty
-              ? EmptyState(message: context.l10n.noStoresMessage)
-              : GlidingColumn(
-                  children: [
-                    for (final store in stores)
-                      StoreTile(
-                        key: ValueKey(store.id),
-                        store: store,
-                        onTap: () => openStorePage(context, store.id),
-                      ),
-                  ],
-                ),
-        ),
-      ],
+    return SwipeToDeleteGroup(
+      child: ListView(
+        children: [
+          MarginLine(
+            child: stores.isEmpty
+                ? EmptyState(message: context.l10n.noStoresMessage)
+                : GlidingColumn(
+                    children: [
+                      for (final store in stores)
+                        StoreTile(
+                          key: ValueKey(store.id),
+                          store: store,
+                          onTap: () => openStorePage(context, store.id),
+                        ),
+                    ],
+                  ),
+          ),
+        ],
+      ),
     );
   }
 }
