@@ -15,8 +15,8 @@
       "layers" : [
         {
           "glass" : false,
-          "image-name" : "Checklist.svg",
-          "name" : "Checklist",
+          "image-name" : "Cart.svg",
+          "name" : "Cart",
           "position" : {
             "scale" : 1,
             "translation-in-points" : [
