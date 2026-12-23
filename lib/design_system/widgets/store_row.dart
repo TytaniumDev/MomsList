@@ -19,7 +19,7 @@ class StoreRow extends StatelessWidget {
   final String countLabel;
   final VoidCallback onTap;
 
-  static const double _iconSize = 24;
+  static const double _iconSize = 20;
 
   @override
   Widget build(BuildContext context) {

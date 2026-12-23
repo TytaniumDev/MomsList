@@ -18,6 +18,7 @@ class App extends StatelessWidget {
       darkTheme: AppTheme.dark(),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      builder: (context, child) => KeyboardDismisser(child: child!),
       home: const AuthGate(),
     );
   }

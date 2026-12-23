@@ -28,6 +28,12 @@ class MenuDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text(title),
+      titlePadding: const EdgeInsets.fromLTRB(
+        AppSpacing.inset,
+        AppSpacing.dialog,
+        AppSpacing.inset,
+        0,
+      ),
       scrollable: true,
       insetPadding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.row,
@@ -64,7 +70,7 @@ class MenuOption extends StatelessWidget {
   final VoidCallback onTap;
   final bool selected;
 
-  static const double _iconSize = 24;
+  static const double _iconSize = 20;
 
   @override
   Widget build(BuildContext context) {

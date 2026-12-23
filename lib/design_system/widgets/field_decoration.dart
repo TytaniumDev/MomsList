@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:moms_list/design_system/theme/app_palette.dart';
 import 'package:moms_list/design_system/tokens/app_spacing.dart';
@@ -6,7 +8,7 @@ import 'package:moms_list/design_system/tokens/app_spacing.dart';
 /// thin edge that turns into the accent when focused, and [hintText] in
 /// muted ink. The box in the header is an `EntryRow` instead.
 ///
-/// A one-line box is at least as tall as the buttons beside it.
+/// A one-line box is at least 48 tall, as tall as the buttons beside it.
 InputDecoration fieldDecoration(
   BuildContext context, {
   required String hintText,
@@ -24,9 +26,9 @@ InputDecoration fieldDecoration(
     hintStyle: theme.textTheme.bodyLarge?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     ),
-    contentPadding: const EdgeInsets.symmetric(
+    contentPadding: EdgeInsets.symmetric(
       horizontal: AppSpacing.row,
-      vertical: AppSpacing.row,
+      vertical: fieldVerticalPadding(context),
     ),
     border: border,
     enabledBorder: border,
@@ -38,4 +40,13 @@ InputDecoration fieldDecoration(
       ),
     ),
   );
+}
+
+/// Fills a one-line box up to the tap target's height, and never goes under
+/// a list row's padding when the text is larger.
+double fieldVerticalPadding(BuildContext context) {
+  final style = Theme.of(context).textTheme.bodyLarge!;
+  final lineHeight =
+      MediaQuery.textScalerOf(context).scale(style.fontSize!) * style.height!;
+  return math.max(AppSpacing.row, (AppSpacing.tapTarget - lineHeight) / 2);
 }

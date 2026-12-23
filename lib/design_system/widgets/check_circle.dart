@@ -7,7 +7,7 @@ class CheckCircle extends StatelessWidget {
 
   final bool checked;
 
-  static const double _size = 26;
+  static const double _size = 21;
 
   @override
   Widget build(BuildContext context) {

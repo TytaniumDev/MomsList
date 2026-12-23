@@ -32,6 +32,7 @@ extension PumpApp on WidgetTester {
         darkTheme: AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        builder: (context, child) => KeyboardDismisser(child: child!),
         home: widget,
       ),
       textScale: textScale,

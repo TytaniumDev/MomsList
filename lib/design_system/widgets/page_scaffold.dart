@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:moms_list/design_system/theme/app_palette.dart';
 import 'package:moms_list/design_system/widgets/header_title.dart';
 
 /// A page with the navy header bar (the design system's StoreHeader) on
@@ -6,6 +7,9 @@ import 'package:moms_list/design_system/widgets/header_title.dart';
 ///
 /// The header shows [title] at the full text size and grows to fit it when
 /// it wraps. [actions] include the app's Send feedback button.
+///
+/// The strip below the bottom safe area, behind the home indicator, has the
+/// header's color, so the page is framed at both ends.
 ///
 /// A page opened on top of another, such as a store's list or Settings,
 /// gets a back button before the title.
@@ -36,6 +40,15 @@ class PageScaffold extends StatelessWidget {
         actions: actions,
       ),
       body: SafeArea(child: body),
+      bottomNavigationBar: ColoredBox(
+        color: AppPalette.of(context).brand,
+        // The view padding, so the strip also shows around the keyboard's
+        // rounded corners.
+        child: SizedBox(
+          width: double.infinity,
+          height: MediaQuery.viewPaddingOf(context).bottom,
+        ),
+      ),
     );
   }
 }

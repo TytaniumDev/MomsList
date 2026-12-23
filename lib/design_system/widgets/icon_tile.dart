@@ -9,7 +9,7 @@ class IconTile extends StatelessWidget {
 
   final IconData icon;
 
-  static const double _iconSize = 22;
+  static const double _iconSize = 18;
 
   @override
   Widget build(BuildContext context) {

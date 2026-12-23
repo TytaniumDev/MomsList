@@ -7,24 +7,28 @@ const appFontFamily = 'Lato';
 /// The design system's type styles, mapped onto Material's [TextTheme].
 ///
 /// Every style is drawn in [color], the theme's ink. Sizes are at iOS's
-/// default text size (scale 1.0) and grow with Dynamic Type. Weights: 400
-/// for anything read in a list, 700 for buttons, 900 for headings.
+/// default text size (scale 1.0) and grow with Dynamic Type. Mom's phone
+/// runs about 1.25x, where list text shows at about 15pt and category
+/// headings at about 13pt, the same as her old app (Out of Milk) next to
+/// it. Weights: 400 for anything read in a list, 700 for buttons, 900 for
+/// headings.
 TextTheme appTextTheme({required Color color}) => const TextTheme(
-  // store-title: the store name in the header, and page titles.
-  titleLarge: _LatoStyle(size: 20, lineHeight: 24, weight: FontWeight.w900),
+  // page-title: the title in the header.
+  titleLarge: _LatoStyle(size: 14, lineHeight: 17, weight: FontWeight.w900),
   // dialog-title.
-  headlineSmall: _LatoStyle(size: 20, lineHeight: 26, weight: FontWeight.w700),
-  // item, field and body: every list line, typed text and sentences. One
-  // step under the 18 of Mom's old app. Never bold.
-  bodyLarge: _LatoStyle(size: 17, lineHeight: 24),
-  // row-title: a store's name on the lists page.
-  titleMedium: _LatoStyle(size: 17, lineHeight: 24, weight: FontWeight.w700),
+  headlineSmall: _LatoStyle(size: 14, lineHeight: 18, weight: FontWeight.w700),
+  // item, field and body: every list line, typed text and sentences.
+  // Never bold.
+  bodyLarge: _LatoStyle(size: 12, lineHeight: 17),
+  // row-title: the name of a list or note on the app's two tabs.
+  titleMedium: _LatoStyle(size: 12, lineHeight: 17, weight: FontWeight.w700),
   // button.
-  labelLarge: _LatoStyle(size: 18, lineHeight: 24, weight: FontWeight.w700),
-  // section-label: category and Got it headings.
-  titleSmall: _LatoStyle(size: 17, lineHeight: 22, weight: FontWeight.w900),
+  labelLarge: _LatoStyle(size: 13, lineHeight: 17, weight: FontWeight.w700),
+  // section-label: category headings, the Got it heading and form labels.
+  // Smaller than list lines, so the items stand out.
+  titleSmall: _LatoStyle(size: 10.5, lineHeight: 15, weight: FontWeight.w900),
   // caption: a second line in ink-muted, such as "3 to get".
-  bodyMedium: _LatoStyle(size: 15, lineHeight: 20),
+  bodyMedium: _LatoStyle(size: 10.5, lineHeight: 14),
 ).apply(bodyColor: color, displayColor: color);
 
 class _LatoStyle extends TextStyle {
@@ -37,6 +41,8 @@ class _LatoStyle extends TextStyle {
          fontSize: size,
          height: lineHeight / size,
          fontWeight: weight,
+         // Material adds spacing by default, which makes lines wider.
+         letterSpacing: 0,
          leadingDistribution: TextLeadingDistribution.even,
        );
 }

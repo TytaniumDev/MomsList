@@ -35,11 +35,9 @@ class _LoadingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.appTitle),
-        actions: const [FeedbackButton()],
-      ),
+    return PageScaffold(
+      title: l10n.appTitle,
+      actions: const [FeedbackButton()],
       body: Center(
         child: CircularProgressIndicator(semanticsLabel: l10n.loadingLabel),
       ),
