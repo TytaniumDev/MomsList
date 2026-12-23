@@ -20,6 +20,7 @@ class AppColors {
     required this.brand,
     required this.onBrand,
     required this.brandHint,
+    required this.brandLight,
     required this.accent,
     required this.divider,
     required this.tint,
@@ -38,6 +39,7 @@ class AppColors {
     brand: Color(0xFF1D3557),
     onBrand: Color(0xFFFFFFFF),
     brandHint: Color(0xFF4B5260),
+    brandLight: Color(0xFF8FB3E0),
     accent: Color(0xFF1D3557),
     divider: Color(0xFFDFE3E8),
     tint: Color(0xFFE8EDF5),
@@ -66,6 +68,7 @@ class AppColors {
     brand: Color(0xFF1D3557),
     onBrand: Color(0xFFFFFFFF),
     brandHint: Color(0xFF4B5260),
+    brandLight: Color(0xFF8FB3E0),
     accent: Color(0xFF8FB3E0),
     divider: Color(0xFF2E3136),
     tint: Color(0xFF1F2A3B),
@@ -109,6 +112,10 @@ class AppColors {
 
   /// The hint in a text box in the header, on [onBrand].
   final Color brandHint;
+
+  /// Light blue: the + button on the tab bar, which has to stand out from
+  /// both [page] and [brand]. Its icon is [brand].
+  final Color brandLight;
 
   /// Navy as text or a mark on [page]: text buttons, checks, the focused
   /// field's edge and the cursor. Light blue in dark mode.

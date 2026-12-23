@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:moms_list/design_system/theme/app_palette.dart';
 import 'package:moms_list/design_system/tokens/app_spacing.dart';
 
-/// The round white + button in the middle of `BottomTabs`, for adding to
+/// The round light blue + button in the middle of `BottomTabs`, for adding to
 /// the open tab. Give it to a `PageScaffold` as its `addButton`, which
 /// sits it half above the bar.
 class AddButton extends StatelessWidget {
@@ -33,7 +33,7 @@ class AddButton extends StatelessWidget {
         tooltip: tooltip,
         heroTag: null,
         shape: const CircleBorder(),
-        backgroundColor: palette.onBrand,
+        backgroundColor: palette.brandLight,
         foregroundColor: palette.brand,
         child: const Icon(Icons.add, size: _iconSize),
       ),
