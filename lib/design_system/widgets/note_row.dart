@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:moms_list/design_system/tokens/app_spacing.dart';
-import 'package:moms_list/design_system/widgets/ruled_row.dart';
+import 'package:moms_list/design_system/widgets/icon_tile.dart';
+import 'package:moms_list/design_system/widgets/list_row.dart';
 
 /// A note on the Notes tab: an [icon] for what kind it is, its name, a
 /// second line such as "3 to do" or how the note starts, and a › at the
@@ -21,25 +22,24 @@ class NoteRow extends StatelessWidget {
   final String detail;
   final VoidCallback onTap;
 
-  static const double _iconSize = 24;
+  static const double _iconSize = 20;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final iconSize = MediaQuery.textScalerOf(context).scale(_iconSize);
     return Semantics(
       button: true,
-      child: RuledRow(
+      child: ListRow(
         onTap: onTap,
+        leading: IconTile(icon),
         child: Row(
           spacing: AppSpacing.sm,
           children: [
-            Icon(icon, size: iconSize, color: theme.colorScheme.primary),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(name, style: theme.textTheme.bodyLarge),
+                  Text(name, style: theme.textTheme.titleMedium),
                   Text(
                     detail,
                     maxLines: 2,
@@ -53,8 +53,8 @@ class NoteRow extends StatelessWidget {
             ),
             Icon(
               Icons.chevron_right,
-              size: iconSize,
-              color: theme.colorScheme.primary,
+              size: MediaQuery.textScalerOf(context).scale(_iconSize),
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ],
         ),

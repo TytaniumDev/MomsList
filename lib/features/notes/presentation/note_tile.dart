@@ -16,7 +16,7 @@ class NoteTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isText = note.kind == ListKind.text;
     return NoteRow(
-      icon: isText ? Icons.notes : Icons.checklist,
+      icon: isText ? Icons.description_outlined : Icons.checklist,
       name: note.name,
       detail: isText ? _preview(context) : _toDo(context, ref),
       onTap: onTap,

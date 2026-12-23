@@ -48,7 +48,7 @@ void main() {
 
     for (final MapEntry(key: theme, value: brightness)
         in brightnessesUnderTest.entries) {
-      testWidgets('meets accessibility guidelines on the $theme', (
+      testWidgets('meets accessibility guidelines in the $theme theme', (
         tester,
       ) async {
         await pump(tester, brightness: brightness);

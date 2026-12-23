@@ -56,7 +56,7 @@ class HeaderTitle extends StatelessWidget {
             double.infinity,
           ),
         );
-    final height = painter.height + AppSpacing.md;
+    final height = painter.height + AppSpacing.sm;
     painter.dispose();
     return height < kToolbarHeight ? kToolbarHeight : height;
   }

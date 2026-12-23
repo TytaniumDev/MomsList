@@ -4,21 +4,21 @@ import 'package:moms_list/design_system/design_system.dart';
 
 void main() {
   group(AppTheme, () {
-    group('legalPad', () {
-      final theme = AppTheme.legalPad();
+    group('light', () {
+      final theme = AppTheme.light();
 
-      test('is a yellow legal pad with a navy cover', () {
-        const colors = AppColors.legalPad;
+      test('is a white page with a navy header', () {
+        const colors = AppColors.light;
 
         expect(theme.colorScheme.brightness, Brightness.light);
-        expect(theme.scaffoldBackgroundColor, colors.paper);
-        expect(theme.colorScheme.surface, colors.paper);
+        expect(theme.scaffoldBackgroundColor, colors.page);
+        expect(theme.colorScheme.surface, colors.page);
         expect(theme.colorScheme.onSurface, colors.ink);
         expect(theme.colorScheme.primary, colors.accent);
-        expect(theme.appBarTheme.backgroundColor, colors.cover);
-        expect(theme.appBarTheme.foregroundColor, colors.onCover);
+        expect(theme.appBarTheme.backgroundColor, colors.brand);
+        expect(theme.appBarTheme.foregroundColor, colors.onBrand);
         expect(theme.textTheme.bodyLarge?.color, colors.ink);
-        expect(theme.extension<NotepadColors>(), NotepadColors.from(colors));
+        expect(theme.extension<AppPalette>(), AppPalette.from(colors));
       });
 
       test('uses Lato at the sizes Mom reads', () {
@@ -40,25 +40,25 @@ void main() {
       });
     });
 
-    group('blackPad', () {
-      final theme = AppTheme.blackPad();
+    group('dark', () {
+      final theme = AppTheme.dark();
 
-      test('is a black pad with the same navy cover', () {
-        const colors = AppColors.blackPad;
+      test('is a near-black page with the same navy header', () {
+        const colors = AppColors.dark;
 
         expect(theme.colorScheme.brightness, Brightness.dark);
-        expect(theme.scaffoldBackgroundColor, colors.paper);
+        expect(theme.scaffoldBackgroundColor, colors.page);
         expect(theme.colorScheme.onSurface, colors.ink);
         expect(theme.colorScheme.primary, colors.accent);
-        expect(theme.appBarTheme.backgroundColor, AppColors.legalPad.cover);
+        expect(theme.appBarTheme.backgroundColor, AppColors.light.brand);
         expect(theme.textTheme.bodyLarge?.color, colors.ink);
-        expect(theme.extension<NotepadColors>(), NotepadColors.from(colors));
+        expect(theme.extension<AppPalette>(), AppPalette.from(colors));
       });
 
-      test('uses the same type as legalPad', () {
+      test('uses the same type as light', () {
         expect(
           theme.textTheme.bodyLarge?.fontSize,
-          AppTheme.legalPad().textTheme.bodyLarge?.fontSize,
+          AppTheme.light().textTheme.bodyLarge?.fontSize,
         );
       });
     });

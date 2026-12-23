@@ -46,7 +46,7 @@ void main() {
       await pumpTile(tester, kind: ListKind.text, text: '\nPack light\nSocks');
 
       expect(find.text('Pack light'), findsOneWidget);
-      expect(find.byIcon(Icons.notes), findsOneWidget);
+      expect(find.byIcon(Icons.description_outlined), findsOneWidget);
     });
 
     testWidgets('says when a text note is empty', (tester) async {

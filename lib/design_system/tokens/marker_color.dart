@@ -1,9 +1,8 @@
-/// The coloured markers that tag a list line, like a highlighter stripe
-/// down the edge of the pad. Each theme gives every marker its own shade
-/// (see `NotepadColors.marker`).
+/// The colours that tag a list line's category, on its stripe and heading.
+/// Each theme gives every marker its own shade (see `AppPalette.marker`).
 ///
-/// Markers are decorative: the words beside them always say the same
-/// thing, so nothing is shown by colour alone.
+/// The words beside a marker always say the same thing, so nothing is
+/// shown by colour alone.
 enum MarkerColor() {
   green,
   raspberry,

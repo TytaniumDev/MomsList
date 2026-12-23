@@ -28,8 +28,8 @@ extension PumpApp on WidgetTester {
     addTearDown(platformDispatcher.clearPlatformBrightnessTestValue);
     await _pumpOnIPhonePro(
       MaterialApp(
-        theme: AppTheme.legalPad(),
-        darkTheme: AppTheme.blackPad(),
+        theme: AppTheme.light(),
+        darkTheme: AppTheme.dark(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => KeyboardDismisser(child: child!),

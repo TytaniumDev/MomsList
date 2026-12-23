@@ -15,21 +15,22 @@ class StoreList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
+      // Room to scroll the last row out from under the + button.
+      padding: const EdgeInsets.only(bottom: AddButton.clearance),
       children: [
-        MarginLine(
-          child: stores.isEmpty
-              ? EmptyState(message: context.l10n.noStoresMessage)
-              : GlidingColumn(
-                  children: [
-                    for (final store in stores)
-                      StoreTile(
-                        key: ValueKey(store.id),
-                        store: store,
-                        onTap: () => openStorePage(context, store.id),
-                      ),
-                  ],
+        if (stores.isEmpty)
+          EmptyState(message: context.l10n.noStoresMessage)
+        else
+          GlidingColumn(
+            children: [
+              for (final store in stores)
+                StoreTile(
+                  key: ValueKey(store.id),
+                  store: store,
+                  onTap: () => openStorePage(context, store.id),
                 ),
-        ),
+            ],
+          ),
       ],
     );
   }

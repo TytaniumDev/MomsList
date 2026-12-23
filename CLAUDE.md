@@ -38,26 +38,25 @@ The codebase follows Very Good Ventures conventions (Very Good Core template,
   `context.l10n`.
 - Keep modules small and single-purpose; prefer extracting a reusable widget
   over growing a file.
-- Styling follows the Mom's List design system, locked 2026-11-26
-  (https://claude.ai/artifact/LAZBw61TibWwNXD6CKWv1G). Change it there
-  first, then in `lib/design_system/`, which holds its tokens
+- Styling follows the Mom's List design system, the modern look of
+  2026-12-23 (https://claude.ai/artifact/LAZBw61TibWwNXD6CKWv1G). Change it
+  there first, then in `lib/design_system/`, which holds its tokens
   (`AppColors`, `AppSpacing`, `AppRadii`, `AppStrokes`, `AppMotion`, the
-  Lato text theme), themes (`AppTheme.legalPad()` for light mode and
-  `AppTheme.blackPad()` for dark mode, following the phone, plus
-  `NotepadColors`) and one widget per component (`PageScaffold`,
-  `EntryRow`, `CoverIconButton`, `ItemRow`, `GotItBand`, `StoreRow`,
-  `SuggestionRow`, `SettingRow`, `NoteRow`, `NoteEditor`, `NameField`,
-  `TabBarWithAdd`, `CategoryHeading`, `ConfirmDialog`,
-  `MenuDialog` (with `MenuOption`),
-  `FormDialog` (with `FormSection`, `ChoiceGrid`, `QuantityStepper` and
-  `NotesField`), `EmptyState`, `FadeSwitcher`, `GlidingColumn`,
-  `AppPageRoute`, with `RuledRow` and `MarginLine` underneath). Category
-  stripes are `MarkerColor`s, read with `NotepadColors.marker`. Import only
-  `package:moms_list/design_system/design_system.dart`.
+  Lato text theme), themes (`AppTheme.light()` and `AppTheme.dark()`,
+  following the phone, plus `AppPalette` for colors Material has no slot
+  for) and one widget per component (`PageScaffold`, `BottomTabs`,
+  `AddButton`, `EntryRow`, `SectionHeading`, `ItemRow`, `StoreRow`,
+  `NoteRow`, `SuggestionRow`, `SettingRow`, `NoteEditor`, `NameField`,
+  `ConfirmDialog`, `MenuDialog` (with `MenuOption`), `FormDialog` (with
+  `FormSection`, `ChoiceGrid`, `QuantityStepper` and `NotesField`),
+  `EmptyState`, `FadeSwitcher`, `GlidingColumn`, `AppPageRoute`, with
+  `ListRow`, `IconTile`, `CheckCircle` and `MarkerStripe` underneath).
+  Category stripes are `MarkerColor`s, read with `AppPalette.marker`.
+  Import only `package:moms_list/design_system/design_system.dart`.
   - Features build screens from these widgets and read colors through the
     theme, never raw colors or numbers. `ColorScheme.primary` is the
-    accent blue for marks on the paper; filled buttons and the header use
-    the navy cover.
+    accent blue for marks on the page; filled buttons, the header and the
+    bottom bar use the navy `AppPalette.brand`.
   - Design system widgets take plain values and labels (never entities,
     providers or `context.l10n`), and are tested in both themes with
     `brightnessesUnderTest`.
@@ -85,8 +84,8 @@ The codebase follows Very Good Ventures conventions (Very Good Core template,
   send feedback. It opens
   Sentry's feedback form with a screenshot of the page attached.
 - The app opens on `HomePage`, with a Groceries tab and a Notes tab. Its
-  `TabBarWithAdd` (the tabs, with a + button in the middle that adds to the
-  open one) shows only there: lists and notes open on top and cover it.
+  `BottomTabs` and the `AddButton` in their middle, which adds to the open
+  tab, show only there: lists and notes open on top and cover them.
   `HomePage`'s header holds only `SettingsButton()` and `FeedbackButton()`;
   everything else, such as Sign out, goes on the Settings page
   (`lib/features/settings/`). A list's page (`StorePage`) has only

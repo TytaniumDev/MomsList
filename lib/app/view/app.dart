@@ -14,8 +14,8 @@ class App extends StatelessWidget {
       onGenerateTitle: (context) => context.l10n.appTitle,
       debugShowCheckedModeBanner: false,
       // Follows the phone's dark mode setting.
-      theme: AppTheme.legalPad(),
-      darkTheme: AppTheme.blackPad(),
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       builder: (context, child) => KeyboardDismisser(child: child!),

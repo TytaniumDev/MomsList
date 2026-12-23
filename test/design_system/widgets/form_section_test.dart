@@ -8,7 +8,7 @@ void main() {
   group(FormSection, () {
     for (final MapEntry(key: theme, value: brightness)
         in brightnessesUnderTest.entries) {
-      testWidgets('puts a heading over its control on the $theme', (
+      testWidgets('puts a heading over its control in the $theme theme', (
         tester,
       ) async {
         await tester.pumpApp(

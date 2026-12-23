@@ -59,12 +59,12 @@ void main() {
         textScale: 2,
       );
 
-      expect(tester.getSize(find.byIcon(Icons.logout)).width, 48);
+      expect(tester.getSize(find.byIcon(Icons.logout)).width, 40);
     });
 
     for (final MapEntry(key: theme, value: brightness)
         in brightnessesUnderTest.entries) {
-      testWidgets('meets accessibility guidelines on the $theme', (
+      testWidgets('meets accessibility guidelines in the $theme theme', (
         tester,
       ) async {
         await pump(

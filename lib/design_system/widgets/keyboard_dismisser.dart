@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Closes the keyboard when Mom taps anywhere outside a text box: a row, a
-/// button, the header or empty paper. Goes once around the whole app, so
+/// button, the header or empty space. Goes once around the whole app, so
 /// every text box gets it, including ones in dialogs.
 ///
 /// Flutter tells a focused text box about each tap outside it, but ignores

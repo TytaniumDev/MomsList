@@ -39,24 +39,26 @@ class _HomePageState extends ConsumerState<HomePage> {
       },
       // Kept to just these two so the header stays clean.
       actions: const [SettingsButton(), FeedbackButton()],
-      bottomBar: TabBarWithAdd(
+      bottomBar: BottomTabs(
         start: TabItem(
           icon: Icons.shopping_cart_outlined,
           selectedIcon: Icons.shopping_cart,
           label: l10n.groceriesTabLabel,
         ),
         end: TabItem(
-          icon: Icons.sticky_note_2_outlined,
-          selectedIcon: Icons.sticky_note_2,
+          icon: Icons.description_outlined,
+          selectedIcon: Icons.description,
           label: l10n.notesTabLabel,
         ),
         selectedIndex: _tab.index,
         onSelected: (index) => setState(() => _tab = HomeTab.values[index]),
-        addTooltip: switch (_tab) {
+      ),
+      addButton: AddButton(
+        tooltip: switch (_tab) {
           HomeTab.groceries => l10n.newGroceryListTitle,
           HomeTab.notes => l10n.newNoteTitle,
         },
-        onAdd: () => switch (_tab) {
+        onPressed: () => switch (_tab) {
           HomeTab.groceries => addGroceryList(context),
           HomeTab.notes => addNote(context),
         },

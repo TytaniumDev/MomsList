@@ -21,27 +21,25 @@ void main() {
       await pump(tester);
 
       final text = tester.widget<Text>(find.text('Nothing to get'));
-      expect(text.style?.color, AppColors.legalPad.ink);
+      expect(text.style?.color, AppColors.light.ink);
     });
 
     testWidgets('shows an error in the error colour', (tester) async {
       await pump(tester, isError: true);
 
       final text = tester.widget<Text>(find.text('Nothing to get'));
-      expect(text.style?.color, AppColors.legalPad.error);
+      expect(text.style?.color, AppColors.light.error);
     });
 
     for (final MapEntry(key: theme, value: brightness)
         in brightnessesUnderTest.entries) {
       for (final isError in [false, true]) {
-        testWidgets(
-          'meets accessibility guidelines on the $theme (error: $isError)',
-          (tester) async {
-            await pump(tester, isError: isError, brightness: brightness);
+        testWidgets('meets accessibility guidelines in the $theme theme '
+            '(error: $isError)', (tester) async {
+          await pump(tester, isError: isError, brightness: brightness);
 
-            await tester.expectAccessibilityGuidelines();
-          },
-        );
+          await tester.expectAccessibilityGuidelines();
+        });
       }
     }
   });

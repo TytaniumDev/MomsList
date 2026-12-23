@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:moms_list/design_system/tokens/app_spacing.dart';
-import 'package:moms_list/design_system/widgets/margin_line.dart';
-import 'package:moms_list/design_system/widgets/ruled_row.dart';
+import 'package:moms_list/design_system/widgets/list_row.dart';
 
 /// A dialog of choices opened from a header's ⋮ button, such as how to
 /// sort the list: the [title], one [MenuOption] per line, and a button
@@ -28,14 +27,20 @@ class MenuDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(title),
+      // Its own padding, since AlertDialog shrinks titlePadding as text
+      // grows and the title would no longer line up with the options.
+      title: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.inset),
+        child: Text(title),
+      ),
+      titlePadding: const EdgeInsets.only(top: AppSpacing.dialog),
       scrollable: true,
       insetPadding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.row,
-        vertical: AppSpacing.textInset,
+        vertical: AppSpacing.dialog,
       ),
       contentPadding: const EdgeInsets.only(top: AppSpacing.row),
-      content: MarginLine(child: Column(children: options)),
+      content: Column(children: options),
       actions: [
         TextButton(
           onPressed: Navigator.of(context).pop,
@@ -65,7 +70,7 @@ class MenuOption extends StatelessWidget {
   final VoidCallback onTap;
   final bool selected;
 
-  static const double _iconSize = 24;
+  static const double _iconSize = 20;
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +78,7 @@ class MenuOption extends StatelessWidget {
     return Semantics(
       selected: selected,
       button: true,
-      child: RuledRow(
+      child: ListRow(
         onTap: onTap,
         child: Row(
           spacing: AppSpacing.sm,

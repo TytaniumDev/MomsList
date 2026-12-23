@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:moms_list/design_system/theme/notepad_colors.dart';
+import 'package:moms_list/design_system/theme/app_palette.dart';
 import 'package:moms_list/design_system/tokens/app_motion.dart';
 import 'package:moms_list/design_system/tokens/app_spacing.dart';
+import 'package:moms_list/design_system/widgets/add_button.dart';
 
-/// One tab in a [TabBarWithAdd].
+/// One tab in a [BottomTabs].
 @immutable
 class const TabItem({
   required final IconData icon,
@@ -14,20 +15,19 @@ class const TabItem({
 });
 
 /// The navy bar along the bottom of the app's top pages: a tab on each
-/// side for swapping between them, and a round + button in the middle for
-/// adding to the open one. Give it to a `PageScaffold` as its `bottomBar`.
+/// side for swapping between them, with a gap in the middle for an
+/// [AddButton]. Give both to a `PageScaffold`, as its `bottomBar` and
+/// `addButton`.
 ///
 /// The navy runs on under the phone's home indicator. Tabs grow with the
 /// text size. A label too wide for its half of the bar shrinks just enough
 /// to fit, since a single word can't wrap.
-class TabBarWithAdd extends StatelessWidget {
+class BottomTabs extends StatelessWidget {
   const new({
     required this.start,
     required this.end,
     required this.selectedIndex,
     required this.onSelected,
-    required this.addTooltip,
-    required this.onAdd,
     super.key,
   });
 
@@ -39,15 +39,10 @@ class TabBarWithAdd extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onSelected;
 
-  /// What the + button does, such as "New note", shown on a long press and
-  /// read by VoiceOver.
-  final String addTooltip;
-  final VoidCallback onAdd;
-
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: NotepadColors.of(context).cover,
+      color: AppPalette.of(context).brand,
       child: SafeArea(
         top: false,
         child: Padding(
@@ -56,7 +51,7 @@ class TabBarWithAdd extends StatelessWidget {
             spacing: AppSpacing.row,
             children: [
               Expanded(child: _tab(0, start)),
-              _AddButton(tooltip: addTooltip, onPressed: onAdd),
+              const SizedBox(width: AddButton.size),
               Expanded(child: _tab(1, end)),
             ],
           ),
@@ -79,14 +74,14 @@ class _Tab extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  static const double _iconSize = 24;
+  static const double _iconSize = 20;
 
   /// How strongly the open tab is tinted with the text colour.
   static const double _selectedTint = 0.16;
 
   @override
   Widget build(BuildContext context) {
-    final onCover = NotepadColors.of(context).onCover;
+    final onBrand = AppPalette.of(context).onBrand;
     const radius = BorderRadius.all(Radius.circular(AppRadii.sm));
     return Semantics(
       button: true,
@@ -100,7 +95,7 @@ class _Tab extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: AppSpacing.tapTarget),
           padding: const EdgeInsets.all(AppSpacing.xs),
           decoration: BoxDecoration(
-            color: onCover.withValues(alpha: selected ? _selectedTint : 0),
+            color: onBrand.withValues(alpha: selected ? _selectedTint : 0),
             borderRadius: radius,
           ),
           child: Column(
@@ -109,46 +104,20 @@ class _Tab extends StatelessWidget {
               Icon(
                 selected ? item.selectedIcon : item.icon,
                 size: MediaQuery.textScalerOf(context).scale(_iconSize),
-                color: onCover,
+                color: onBrand,
               ),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
                   item.label,
                   style: Theme.of(context).textTheme.bodyMedium
-                      ?.copyWith(color: onCover),
+                      ?.copyWith(color: onBrand),
                 ),
               ),
             ],
           ),
         ),
       ),
-    );
-  }
-}
-
-class _AddButton extends StatelessWidget {
-  const new({required this.tooltip, required this.onPressed});
-
-  final String tooltip;
-  final VoidCallback onPressed;
-
-  static const double _iconSize = 32;
-
-  @override
-  Widget build(BuildContext context) {
-    final notepad = NotepadColors.of(context);
-    return IconButton.filled(
-      onPressed: onPressed,
-      tooltip: tooltip,
-      iconSize: MediaQuery.textScalerOf(context).scale(_iconSize),
-      style: IconButton.styleFrom(
-        backgroundColor: notepad.onCover,
-        foregroundColor: notepad.cover,
-        minimumSize: const Size.square(AppSpacing.tapTarget),
-        shape: const CircleBorder(),
-      ),
-      icon: const Icon(Icons.add),
     );
   }
 }
