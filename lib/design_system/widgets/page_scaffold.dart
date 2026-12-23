@@ -20,6 +20,8 @@ class PageScaffold extends StatelessWidget {
     required this.body,
     this.actions = const [],
     this.bottomBar,
+    this.onTitleTap,
+    this.titleTapHint,
     this.addButton,
     super.key,
   });
@@ -30,6 +32,12 @@ class PageScaffold extends StatelessWidget {
 
   /// Usually `BottomTabs`. It covers the bottom safe area itself.
   final Widget? bottomBar;
+
+  /// Runs when the title is tapped, such as to rename a list.
+  final VoidCallback? onTitleTap;
+
+  /// What tapping the title does, such as "Rename", read by VoiceOver.
+  final String? titleTapHint;
 
   /// Usually an `AddButton`. It sits in the middle, half above the
   /// [bottomBar].
@@ -46,7 +54,7 @@ class PageScaffold extends StatelessWidget {
           // The back button AppBar adds on a page opened on top of another.
           hasLeading: ModalRoute.of(context)?.impliesAppBarDismissal ?? false,
         ),
-        title: HeaderTitle(title),
+        title: HeaderTitle(title, onTap: onTitleTap, tapHint: titleTapHint),
         actions: actions,
       ),
       body: SafeArea(child: body),

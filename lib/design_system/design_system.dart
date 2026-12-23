@@ -43,3 +43,4 @@ export 'widgets/section_heading.dart';
 export 'widgets/setting_row.dart';
 export 'widgets/store_row.dart';
 export 'widgets/suggestion_row.dart';
+export 'widgets/swipe_to_delete.dart';

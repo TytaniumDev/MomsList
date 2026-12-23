@@ -58,6 +58,29 @@ void main() {
       expect(find.text('Target'), findsOneWidget);
     });
 
+    testWidgets('is a button when it can be tapped', (tester) async {
+      var taps = 0;
+      await tester.pumpApp(
+        Scaffold(
+          appBar: AppBar(
+            title: HeaderTitle(
+              'Costco',
+              onTap: () => taps++,
+              tapHint: 'Rename',
+            ),
+          ),
+        ),
+      );
+
+      expect(
+        tester.getSemantics(find.text('Costco')),
+        isSemantics(isButton: true, hint: 'Rename', hasTapAction: true),
+      );
+      await tester.expectAccessibilityGuidelines();
+      await tester.tap(find.text('Costco'));
+      expect(taps, 1);
+    });
+
     testWidgets('keeps the standard app bar height for short titles', (
       tester,
     ) async {

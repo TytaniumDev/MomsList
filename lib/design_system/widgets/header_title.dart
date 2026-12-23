@@ -11,11 +11,17 @@ import 'package:moms_list/design_system/widgets/fade_switcher.dart';
 /// title uses the system text size again and wraps instead of being cut
 /// off. Give the [AppBar] a matching [toolbarHeight] so it fits.
 ///
+/// With [onTap] the title is a button, such as for renaming a list.
+///
 /// A new [text], such as a store's name once it loads, cross-fades in.
 class HeaderTitle extends StatelessWidget {
-  const new(this.text, {super.key});
+  const new(this.text, {this.onTap, this.tapHint, super.key});
 
   final String text;
+  final VoidCallback? onTap;
+
+  /// What [onTap] does, such as "Rename", read by VoiceOver.
+  final String? tapHint;
 
   /// Side spacing [AppBar] keeps around its title.
   static const double _sideSpacing = 16;
@@ -63,20 +69,36 @@ class HeaderTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final title = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(
+          child: FadeSwitcher(
+            duration: AppMotion.quick,
+            child: Text(text, key: ValueKey(text), style: _style(context)),
+          ),
+        ),
+      ],
+    );
     return MediaQuery(
       data: MediaQuery.of(context)
           .copyWith(textScaler: _systemTextScaler(context)),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Flexible(
-            child: FadeSwitcher(
-              duration: AppMotion.quick,
-              child: Text(text, key: ValueKey(text), style: _style(context)),
+      child: onTap == null
+          ? title
+          : Semantics(
+              button: true,
+              hint: tapHint,
+              child: InkWell(
+                onTap: onTap,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minWidth: AppSpacing.tapTarget,
+                    minHeight: AppSpacing.tapTarget,
+                  ),
+                  child: title,
+                ),
+              ),
             ),
-          ),
-        ],
-      ),
     );
   }
 }

@@ -14,24 +14,27 @@ class NoteList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      // Room to scroll the last row out from under the + button.
-      padding: const EdgeInsets.only(bottom: AddButton.clearance),
-      children: [
-        if (notes.isEmpty)
-          EmptyState(message: context.l10n.noNotesMessage)
-        else
-          GlidingColumn(
-            children: [
-              for (final note in notes)
-                NoteTile(
-                  key: ValueKey(note.id),
-                  note: note,
-                  onTap: () => openNote(context, id: note.id, kind: note.kind),
-                ),
-            ],
-          ),
-      ],
+    return SwipeToDeleteGroup(
+      child: ListView(
+        // Room to scroll the last row out from under the + button.
+        padding: const EdgeInsets.only(bottom: AddButton.clearance),
+        children: [
+          if (notes.isEmpty)
+            EmptyState(message: context.l10n.noNotesMessage)
+          else
+            GlidingColumn(
+              children: [
+                for (final note in notes)
+                  NoteTile(
+                    key: ValueKey(note.id),
+                    note: note,
+                    onTap: () =>
+                        openNote(context, id: note.id, kind: note.kind),
+                  ),
+              ],
+            ),
+        ],
+      ),
     );
   }
 }

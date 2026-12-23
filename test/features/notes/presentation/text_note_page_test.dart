@@ -21,6 +21,18 @@ void main() {
       expect(actions?.map((action) => action.runtimeType), [FeedbackButton]);
     });
 
+    testWidgets('renames the note from its title', (tester) async {
+      await tester.pumpApp(
+        const TextNotePage(noteId: 'recipe'),
+        overrides: groceryOverrides(await seededNotes()),
+      );
+
+      await tester.tap(find.text('Recipe'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Rename note'), findsOneWidget);
+    });
+
     testWidgets('is blank until the note arrives', (tester) async {
       await tester.pumpApp(const TextNotePage(noteId: 'new'));
 
