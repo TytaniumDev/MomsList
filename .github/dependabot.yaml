@@ -14,3 +14,11 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "chore(deps)"
+    # One weekly PR for the small updates, so they don't conflict in
+    # pubspec.lock. dependabot_auto_merge.yaml merges it once CI passes.
+    # Major versions get a PR each and wait for a person.
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
