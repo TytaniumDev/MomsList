@@ -28,6 +28,7 @@ export 'widgets/form_section.dart';
 export 'widgets/gliding_column.dart';
 export 'widgets/got_it_band.dart';
 export 'widgets/item_row.dart';
+export 'widgets/keyboard_dismisser.dart';
 export 'widgets/margin_line.dart';
 export 'widgets/menu_dialog.dart';
 export 'widgets/name_field.dart';

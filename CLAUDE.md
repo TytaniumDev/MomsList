@@ -61,8 +61,10 @@ The codebase follows Very Good Ventures conventions (Very Good Core template,
   - Design system widgets take plain values and labels (never entities,
     providers or `context.l10n`), and are tested in both themes with
     `brightnessesUnderTest`.
-  - Sizes are designed at 375pt wide and text scale 1.0, which is Mom's
-    real setup.
+  - Mom's real setup is 375pt wide (Display Zoom) with text at about 1.25x.
+    Text sizes in code are at scale 1.0 and chosen so that on her phone
+    they match her old app, Out of Milk: list text 12 (shows at about 15pt)
+    and category headings 10.5 (about 13pt).
 - Every big UI change (a page's state, a dropdown, one list replacing
   another, rows moving) gets a brief, smooth transition instead of a jump:
   `FadeSwitcher` between keyed states, `GlidingColumn` for keyed rows that
@@ -70,6 +72,9 @@ The codebase follows Very Good Ventures conventions (Very Good Core template,
   Animate only opacity, transforms and clips, never layout on each frame.
   Read durations through `AppMotion.durationOf`, and only slide when
   `AppMotion.allowsMovementOf` (Reduce Motion means fades only).
+- Any tap outside a text box closes the keyboard: `KeyboardDismisser` wraps
+  the whole app, so don't set `onTapOutside` on a field or refocus one after
+  a tap.
 - Never clamp or override `TextScaler`. Layouts must reflow (wrap, scroll,
   stack vertically) instead of truncating at large text sizes.
 - Every page gets a widget test that loops over `textScalesUnderTest`, pumps
