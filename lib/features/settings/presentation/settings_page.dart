@@ -16,11 +16,7 @@ class SettingsPage extends StatelessWidget {
       title: context.l10n.settingsTitle,
       actions: const [FeedbackButton()],
       body: const SingleChildScrollView(
-        child: MarginLine(
-          child: Column(
-            children: [AccountRow(), SignOutRow(), AppVersionRow()],
-          ),
-        ),
+        child: Column(children: [AccountRow(), SignOutRow(), AppVersionRow()]),
       ),
     );
   }

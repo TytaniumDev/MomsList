@@ -68,11 +68,7 @@ class _GroceryListViewState extends ConsumerState<GroceryListView> {
           focusNode: _focusNode,
           hintText: l10n.addItemHint,
           onSubmitted: _add,
-          button: CoverIconButton(
-            icon: Icons.add,
-            tooltip: l10n.addItemButtonTooltip,
-            onPressed: () => _add(_controller.text),
-          ),
+          addTooltip: l10n.addItemButtonTooltip,
         ),
         Expanded(
           child: FadeSwitcher(

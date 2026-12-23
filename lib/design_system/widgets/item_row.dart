@@ -1,14 +1,16 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:moms_list/design_system/theme/notepad_colors.dart';
+import 'package:moms_list/design_system/theme/app_palette.dart';
 import 'package:moms_list/design_system/tokens/marker_color.dart';
-import 'package:moms_list/design_system/widgets/ruled_row.dart';
+import 'package:moms_list/design_system/widgets/check_circle.dart';
+import 'package:moms_list/design_system/widgets/list_row.dart';
+import 'package:moms_list/design_system/widgets/marker_stripe.dart';
 
-/// One item on a store's list, written like a line on a legal pad.
+/// One item on a store's list, with a circle to check it off.
 ///
-/// A [checked] item is crossed out in muted ink. There's no checkbox: the
-/// strike-through and the Got it section say what's done, and VoiceOver
-/// reads the checked state. The row is opaque paper, so one gliding past
-/// others (see `GlidingColumn`) covers them.
+/// A [checked] item has a filled circle and is crossed out in muted ink.
+/// Tapping anywhere on the row counts, not just the circle, and VoiceOver
+/// reads the checked state. The row is opaque, so one gliding past others
+/// (see `GlidingColumn`) covers them.
 ///
 /// [quantity] follows the name on the same line, [notes] sit under it in
 /// small muted text, and a [marker] stripe runs down the left edge. With
@@ -21,6 +23,8 @@ class ItemRow extends StatelessWidget {
     this.quantity,
     this.notes,
     this.marker,
+    this.startsGroup = false,
+    this.endsGroup = false,
     this.onTap,
     this.onLongPress,
     this.onEdit,
@@ -42,6 +46,12 @@ class ItemRow extends StatelessWidget {
 
   /// The stripe down the left edge, such as the item's category colour.
   final MarkerColor? marker;
+
+  /// Rounds the top of the stripe, when the line above has another colour.
+  final bool startsGroup;
+
+  /// Rounds the end of the stripe, when the line below has another colour.
+  final bool endsGroup;
 
   /// Usually checks the item off or puts it back.
   final VoidCallback? onTap;
@@ -93,11 +103,17 @@ class ItemRow extends StatelessWidget {
 
     return Semantics(
       checked: checked,
-      child: RuledRow(
+      child: ListRow(
         color: theme.colorScheme.surface,
-        marker: marker == null
-            ? null
-            : NotepadColors.of(context).marker(marker!),
+        leading: CheckCircle(checked: checked),
+        stripe: switch (marker) {
+          final marker? => MarkerStripe(
+            color: AppPalette.of(context).marker(marker),
+            roundTop: startsGroup,
+            roundBottom: endsGroup,
+          ),
+          null => null,
+        },
         onTap: onTap,
         onLongPress: onLongPress,
         trailing: onEdit == null
@@ -105,8 +121,8 @@ class ItemRow extends StatelessWidget {
             : IconButton(
                 onPressed: onEdit,
                 tooltip: editLabel,
-                icon: const Icon(Icons.edit),
-                color: theme.colorScheme.onSurface,
+                icon: const Icon(Icons.edit_outlined),
+                color: muted,
               ),
         child: text,
       ),

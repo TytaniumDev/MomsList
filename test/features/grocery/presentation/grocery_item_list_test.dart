@@ -72,6 +72,24 @@ void main() {
       expect(towels, lessThan(tester.getTopLeft(find.text('Got it (1)')).dy));
     });
 
+    testWidgets("rounds the stripe only at a group's end", (tester) async {
+      final repository = await seededGroceries();
+      for (final name in ['Eggs', 'Paper towels']) {
+        await repository.updateDetails(
+          GroceryItem.idFor(storeId: 'costco', name: name),
+          category: ItemCategory.household,
+          quantity: 1,
+          notes: '',
+        );
+      }
+      await pumpList(tester, repository);
+
+      final stripes = tester
+          .widgetList<MarkerStripe>(find.byType(MarkerStripe))
+          .map((stripe) => (stripe.roundTop, stripe.roundBottom));
+      expect(stripes, [(true, false), (false, false), (false, true)]);
+    });
+
     testWidgets('glides an item to its new category', (tester) async {
       final repository = await seededGroceries();
       await pumpList(tester, repository);

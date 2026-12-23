@@ -15,18 +15,43 @@ void main() {
           body: EntryRow(
             controller: controller,
             hintText: 'Add item',
-            button: const Text('Go'),
+            addTooltip: 'Add',
             onSubmitted: (text) => submitted = text,
           ),
         ),
       );
 
       expect(find.text('Add item'), findsOneWidget);
-      expect(find.text('Go'), findsOneWidget);
       await tester.enterText(find.byType(TextField), 'Milk');
       await tester.testTextInput.receiveAction(TextInputAction.done);
 
       expect(submitted, 'Milk');
     });
+
+    for (final MapEntry(key: theme, value: brightness)
+        in brightnessesUnderTest.entries) {
+      testWidgets('submits from the + and meets accessibility guidelines '
+          'in the $theme theme', (tester) async {
+        String? submitted;
+        final controller = TextEditingController(text: 'Milk');
+        addTearDown(controller.dispose);
+        await tester.pumpApp(
+          Scaffold(
+            body: EntryRow(
+              controller: controller,
+              hintText: 'Add item',
+              addTooltip: 'Add',
+              onSubmitted: (text) => submitted = text,
+            ),
+          ),
+          brightness: brightness,
+        );
+
+        await tester.tap(find.byTooltip('Add'));
+
+        expect(submitted, 'Milk');
+        await tester.expectAccessibilityGuidelines();
+      });
+    }
   });
 }

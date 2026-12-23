@@ -105,18 +105,21 @@ void main() {
         in brightnessesUnderTest.entries) {
       for (final MapEntry(key: size, value: scale)
           in textScalesUnderTest.entries) {
-        testWidgets('meets accessibility guidelines on the $theme at $size '
-            'text', (tester) async {
-          await open(
-            tester,
-            onDelete: () {},
-            textScale: scale,
-            brightness: brightness,
-          );
+        testWidgets(
+          'meets accessibility guidelines in the $theme theme at $size '
+          'text',
+          (tester) async {
+            await open(
+              tester,
+              onDelete: () {},
+              textScale: scale,
+              brightness: brightness,
+            );
 
-          expect(tester.takeException(), isNull);
-          await tester.expectAccessibilityGuidelines();
-        });
+            expect(tester.takeException(), isNull);
+            await tester.expectAccessibilityGuidelines();
+          },
+        );
       }
     }
   });

@@ -1,10 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:moms_list/design_system/theme/notepad_colors.dart';
+import 'package:moms_list/design_system/theme/app_palette.dart';
 import 'package:moms_list/design_system/tokens/app_spacing.dart';
 
-/// How many of something, with − and + buttons either side: a
-/// `paper-field` box with a 2px ink border, the number big and bold in
-/// the middle.
+/// How many of something, with − and + buttons either side: a soft filled
+/// box with the number big and bold in the middle.
 ///
 /// The − button is off at [min] and the + button at [max].
 class QuantityStepper extends StatelessWidget {
@@ -36,8 +35,8 @@ class QuantityStepper extends StatelessWidget {
     final ink = theme.colorScheme.onSurface;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: NotepadColors.of(context).paperField,
-        border: Border.all(color: ink, width: AppStrokes.field),
+        color: AppPalette.of(context).field,
+        border: Border.all(color: AppPalette.of(context).fieldEdge),
         borderRadius: BorderRadius.circular(AppRadii.sm),
       ),
       child: Row(

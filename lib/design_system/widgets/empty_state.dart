@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:moms_list/design_system/widgets/ruled_row.dart';
+import 'package:moms_list/design_system/tokens/app_spacing.dart';
 
 /// One plain sentence where a list would be, when it's empty or couldn't
 /// load. It says what to do next. With [isError] it's in the error colour.
@@ -15,7 +15,7 @@ class EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: RuledRow.padding,
+      padding: const EdgeInsets.all(AppSpacing.inset),
       child: Text(
         message,
         style: isError

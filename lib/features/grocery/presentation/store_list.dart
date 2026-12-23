@@ -23,20 +23,19 @@ class StoreList extends StatelessWidget {
         Expanded(
           child: ListView(
             children: [
-              MarginLine(
-                child: stores.isEmpty
-                    ? EmptyState(message: context.l10n.noStoresMessage)
-                    : GlidingColumn(
-                        children: [
-                          for (final store in stores)
-                            StoreTile(
-                              key: ValueKey(store.id),
-                              store: store,
-                              onTap: () => _open(context, store.id),
-                            ),
-                        ],
+              if (stores.isEmpty)
+                EmptyState(message: context.l10n.noStoresMessage)
+              else
+                GlidingColumn(
+                  children: [
+                    for (final store in stores)
+                      StoreTile(
+                        key: ValueKey(store.id),
+                        store: store,
+                        onTap: () => _open(context, store.id),
                       ),
-              ),
+                  ],
+                ),
             ],
           ),
         ),

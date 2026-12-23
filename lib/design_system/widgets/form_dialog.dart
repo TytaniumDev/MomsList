@@ -38,7 +38,7 @@ class FormDialog extends StatelessWidget {
   /// choices fit side by side on a 375pt screen.
   static const insetPadding = EdgeInsets.symmetric(
     horizontal: AppSpacing.row,
-    vertical: AppSpacing.textInset,
+    vertical: AppSpacing.dialog,
   );
 
   @override
@@ -51,10 +51,10 @@ class FormDialog extends StatelessWidget {
       insetPadding: insetPadding,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
+          AppSpacing.inset,
+          AppSpacing.dialog,
+          AppSpacing.inset,
           AppSpacing.row,
-          AppSpacing.row,
-          AppSpacing.row,
-          AppSpacing.xs,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -69,7 +69,7 @@ class FormDialog extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: AppSpacing.row),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: AppSpacing.row + AppSpacing.xs,
+                  spacing: AppSpacing.inset,
                   children: children,
                 ),
               ),

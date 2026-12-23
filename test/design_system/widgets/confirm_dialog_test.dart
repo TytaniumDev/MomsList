@@ -70,15 +70,12 @@ void main() {
       final delete = tester.widget<TextButton>(
         find.widgetWithText(TextButton, 'Delete'),
       );
-      expect(
-        delete.style?.foregroundColor?.resolve({}),
-        AppColors.legalPad.error,
-      );
+      expect(delete.style?.foregroundColor?.resolve({}), AppColors.light.error);
     });
 
     for (final MapEntry(key: theme, value: brightness)
         in brightnessesUnderTest.entries) {
-      testWidgets('meets accessibility guidelines on the $theme', (
+      testWidgets('meets accessibility guidelines in the $theme theme', (
         tester,
       ) async {
         await open(tester, brightness: brightness);

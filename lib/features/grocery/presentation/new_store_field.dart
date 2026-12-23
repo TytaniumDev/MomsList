@@ -39,7 +39,7 @@ class _NewStoreFieldState extends ConsumerState<NewStoreField> {
       controller: _controller,
       hintText: l10n.newStoreHint,
       onSubmitted: (_) => _add(),
-      button: FilledButton(onPressed: _add, child: Text(l10n.addStoreButton)),
+      addTooltip: l10n.addStoreButton,
     );
   }
 }

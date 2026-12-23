@@ -14,20 +14,18 @@ class SuggestionList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return MarginLine(
-      child: ListView(
-        children: [
-          for (final suggestion in suggestions)
-            SuggestionRow(
-              name: suggestion.name,
-              whereLabel: switch (suggestion.source) {
-                .onThisList => l10n.suggestionOnThisList,
-                .boughtBefore => l10n.suggestionBoughtBefore,
-              },
-              onTap: () => onSelected(suggestion.name),
-            ),
-        ],
-      ),
+    return ListView(
+      children: [
+        for (final suggestion in suggestions)
+          SuggestionRow(
+            name: suggestion.name,
+            whereLabel: switch (suggestion.source) {
+              .onThisList => l10n.suggestionOnThisList,
+              .boughtBefore => l10n.suggestionBoughtBefore,
+            },
+            onTap: () => onSelected(suggestion.name),
+          ),
+      ],
     );
   }
 }
