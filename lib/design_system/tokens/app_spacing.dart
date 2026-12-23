@@ -10,8 +10,8 @@ abstract final class AppSpacing {
   /// Vertical padding of the Got it band.
   static const double md = 8;
 
-  /// Vertical padding of a list row (24px line + 24px = 48px), and the
-  /// margin line's distance from the edge.
+  /// Vertical padding of a list row, and the margin line's distance from
+  /// the edge.
   static const double row = 12;
 
   /// Where list text starts: past the margin line (12 + 2 + 12).
