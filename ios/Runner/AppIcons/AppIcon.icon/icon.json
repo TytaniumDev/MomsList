@@ -2,7 +2,7 @@
   "fill-specializations" : [
     {
       "value" : {
-        "automatic-gradient" : "extended-srgb:0.18039,0.49020,0.19608,1.00000"
+        "automatic-gradient" : "extended-srgb:0.11373,0.20784,0.34118,1.00000"
       }
     },
     {
@@ -15,10 +15,10 @@
       "layers" : [
         {
           "glass" : false,
-          "image-name" : "Notepad.svg",
-          "name" : "Notepad",
+          "image-name" : "Checklist.svg",
+          "name" : "Checklist",
           "position" : {
-            "scale" : 1.1,
+            "scale" : 1,
             "translation-in-points" : [
               0,
               0
