@@ -14,6 +14,7 @@ void main() {
       brand: const Color(0xFF000005),
       onBrand: const Color(0xFF000006),
       brandHint: const Color(0xFF000007),
+      brandLight: const Color(0xFF000008),
       markers: {
         for (final color in MarkerColor.values) color: const Color(0xFF123456),
       },
@@ -28,6 +29,7 @@ void main() {
       expect(light.brand, AppColors.light.brand);
       expect(light.onBrand, AppColors.light.onBrand);
       expect(light.brandHint, AppColors.light.brandHint);
+      expect(light.brandLight, AppColors.light.brandLight);
       expect(light.markers, AppColors.light.markers);
     });
 
@@ -52,6 +54,7 @@ void main() {
           brand: other.brand,
           onBrand: other.onBrand,
           brandHint: other.brandHint,
+          brandLight: other.brandLight,
           markers: other.markers,
         ),
         other,

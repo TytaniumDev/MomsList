@@ -34,6 +34,18 @@ void main() {
       );
     });
 
+    testWidgets('is light blue in both themes', (tester) async {
+      for (final brightness in Brightness.values) {
+        await pump(tester, brightness: brightness);
+
+        final button = tester.widget<FloatingActionButton>(
+          find.byType(FloatingActionButton),
+        );
+        expect(button.backgroundColor, AppColors.light.brandLight);
+        expect(button.foregroundColor, AppColors.light.brand);
+      }
+    });
+
     testWidgets('calls onPressed when tapped', (tester) async {
       var presses = 0;
       await pump(tester, onPressed: () => presses++);
