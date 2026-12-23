@@ -61,10 +61,10 @@ The codebase follows Very Good Ventures conventions (Very Good Core template,
   - Design system widgets take plain values and labels (never entities,
     providers or `context.l10n`), and are tested in both themes with
     `brightnessesUnderTest`.
-  - Mom's real setup is 375pt wide (Display Zoom) with text at about 1.25x.
-    Text sizes in code are at scale 1.0 and chosen so that on her phone
-    they match her old app, Out of Milk: list text 12 (shows at about 15pt)
-    and category headings 10.5 (about 13pt).
+  - Text sizes are normal at the iPhone's default text size (scale 1.0),
+    where they match Mom's old app, Out of Milk: list text 16, category
+    headings 14. Mom's phone was measured at 402pt wide and about 1.35x.
+    Check layouts there too, but never shrink sizes to offset it.
 - Every big UI change (a page's state, a dropdown, one list replacing
   another, rows moving) gets a brief, smooth transition instead of a jump:
   `FadeSwitcher` between keyed states, `GlidingColumn` for keyed rows that
