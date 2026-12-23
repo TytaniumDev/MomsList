@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:moms_list/design_system/design_system.dart';
 import 'package:moms_list/features/grocery/application/grocery_controller.dart';
+import 'package:moms_list/features/grocery/application/grocery_providers.dart';
 import 'package:moms_list/features/grocery/domain/grocery_item.dart';
 import 'package:moms_list/features/grocery/domain/item_category.dart';
 import 'package:moms_list/features/grocery/presentation/item_category_style.dart';
@@ -16,7 +17,7 @@ Future<void> showItemDetailsDialog(BuildContext context, GroceryItem item) =>
 
 /// Changes an item's category, how many to get and its notes, in that
 /// order. Save keeps the changes, Cancel drops them, and Delete asks first,
-/// like holding the item down.
+/// like holding the item down. Items on a checklist have no category.
 class ItemDetailsDialog extends ConsumerStatefulWidget {
   const new({required this.item, super.key});
 
@@ -40,6 +41,7 @@ class _ItemDetailsDialogState extends ConsumerState<ItemDetailsDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final list = ref.watch(storeProvider(widget.item.storeId));
     return FormDialog(
       title: widget.item.name,
       cancelLabel: l10n.itemDetailsCancelButton,
@@ -48,19 +50,22 @@ class _ItemDetailsDialogState extends ConsumerState<ItemDetailsDialog> {
       deleteLabel: l10n.itemDetailsDeleteButton,
       onDelete: _delete,
       children: [
-        FormSection(
-          label: l10n.itemDetailsCategoryLabel,
-          child: ChoiceGrid(
-            labels: [
-              for (final category in ItemCategory.values) category.label(l10n),
-            ],
-            selected: _category?.index,
-            onSelected: (index) => setState(
-              () =>
-                  _category = index == null ? null : ItemCategory.values[index],
+        if (list?.kind.hasCategories ?? true)
+          FormSection(
+            label: l10n.itemDetailsCategoryLabel,
+            child: ChoiceGrid(
+              labels: [
+                for (final category in ItemCategory.values)
+                  category.label(l10n),
+              ],
+              selected: _category?.index,
+              onSelected: (index) => setState(
+                () => _category = index == null
+                    ? null
+                    : ItemCategory.values[index],
+              ),
             ),
           ),
-        ),
         FormSection(
           label: l10n.itemDetailsQuantityLabel,
           child: QuantityStepper(

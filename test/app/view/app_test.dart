@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:moms_list/app/app.dart';
 import 'package:moms_list/features/home/home.dart';
 
@@ -17,11 +16,11 @@ void main() {
       tester,
     ) async {
       await tester.pumpRootApp(const App());
-      await tester.tap(find.byType(TextField));
-      await tester.pump();
+      await tester.tap(find.byTooltip('New grocery list'));
+      await tester.pumpAndSettle();
       expect(tester.testTextInput.isVisible, isTrue);
 
-      await tester.tap(find.byType(AppBar));
+      await tester.tap(find.text('Name'));
       await tester.pump();
 
       expect(tester.testTextInput.isVisible, isFalse);

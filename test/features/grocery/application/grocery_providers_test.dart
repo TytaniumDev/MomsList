@@ -62,6 +62,37 @@ void main() {
       expect(stores.map((store) => store.name), ['Costco', 'Albertsons']);
     });
 
+    test('splits lists between the Groceries and Notes tabs', () async {
+      await repository.addStore(
+        id: 'packing',
+        name: 'Packing',
+        kind: ListKind.checklist,
+      );
+      await repository.addStore(
+        id: 'recipe',
+        name: 'Recipe',
+        kind: ListKind.text,
+      );
+      final groceries = container.listen(groceryListsProvider, (_, _) {});
+      final notes = container.listen(notesProvider, (_, _) {});
+      await container.read(storesProvider.future);
+
+      expect(groceries.read().value?.map((list) => list.id), [
+        'costco',
+        'albertsons',
+      ]);
+      expect(notes.read().value?.map((list) => list.id), ['packing', 'recipe']);
+    });
+
+    test('storeProvider finds a list by id once loaded', () async {
+      final store = container.listen(storeProvider('costco'), (_, _) {});
+      expect(store.read(), isNull);
+      await container.read(storesProvider.future);
+
+      expect(store.read()?.name, 'Costco');
+      expect(container.read(storeProvider('gone')), isNull);
+    });
+
     test("storeItemsProvider lists one store's items", () async {
       final items = container.listen(storeItemsProvider('costco'), (_, _) {});
       await container.read(groceryItemsProvider.future);

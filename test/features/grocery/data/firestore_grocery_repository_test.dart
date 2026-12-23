@@ -1,7 +1,9 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moms_list/features/grocery/data/firestore_grocery_repository.dart';
 import 'package:moms_list/features/grocery/domain/item_category.dart';
+import 'package:moms_list/features/grocery/domain/list_kind.dart';
 
 import 'grocery_repository_contract.dart';
 
@@ -35,6 +37,25 @@ void main() {
           containsPair('checked', false),
         ),
       );
+    });
+
+    test('reads lists saved before there were kinds as groceries', () async {
+      final repository = create();
+      await firestore
+          .collection('users')
+          .doc('mom')
+          .collection('stores')
+          .doc('costco')
+          .set({
+            'name': 'Costco',
+            'createdAt': Timestamp.fromDate(DateTime(2026, 11, 26)),
+          });
+
+      final store = (await repository.watchStores().first).single;
+
+      expect(store.name, 'Costco');
+      expect(store.kind, ListKind.groceries);
+      expect(store.text, isEmpty);
     });
 
     test(

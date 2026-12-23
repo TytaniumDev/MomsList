@@ -3,11 +3,14 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:moms_list/features/grocery/domain/grocery_item.dart';
 import 'package:moms_list/features/grocery/domain/grocery_repository.dart';
 import 'package:moms_list/features/grocery/domain/item_category.dart';
+import 'package:moms_list/features/grocery/domain/list_kind.dart';
 import 'package:moms_list/features/grocery/domain/store.dart';
 
 /// [GroceryRepository] in Cloud Firestore, under the signed-in user:
 ///
-/// - `users/{uid}/stores/{storeId}`: `name`, `createdAt`
+/// - `users/{uid}/stores/{storeId}`: `name`, `createdAt`, `kind` (a
+///   [ListKind] name; lists saved before kinds have none and are grocery
+///   lists) and, for text notes, `text`
 /// - `users/{uid}/items/{itemId}`: `storeId`, `name`, `checked`,
 ///   `addedAt`, `checkedAt`, and once Mom sets them `category` (an
 ///   [ItemCategory] name), `quantity` and `notes`
@@ -42,13 +45,23 @@ class FirestoreGroceryRepository({
   );
 
   @override
-  Future<void> addStore({required String id, required String name}) => _stores
-      .doc(id)
-      .set({'name': name.trim(), 'createdAt': Timestamp.fromDate(clock.now())});
+  Future<void> addStore({
+    required String id,
+    required String name,
+    ListKind kind = ListKind.groceries,
+  }) => _stores.doc(id).set({
+    'name': name.trim(),
+    'createdAt': Timestamp.fromDate(clock.now()),
+    'kind': kind.name,
+  });
 
   @override
   Future<void> renameStore({required String id, required String name}) =>
       _stores.doc(id).update({'name': name.trim()});
+
+  @override
+  Future<void> updateText({required String id, required String text}) =>
+      _stores.doc(id).update({'text': text});
 
   @override
   Future<void> deleteStore(String id) async {
@@ -102,6 +115,8 @@ Store _toStore(DocumentSnapshot<Map<String, dynamic>> doc) {
     id: doc.id,
     name: data['name'] as String,
     createdAt: (data['createdAt'] as Timestamp).toDate(),
+    kind: ListKind.fromName(data['kind'] as String?),
+    text: data['text'] as String? ?? '',
   );
 }
 

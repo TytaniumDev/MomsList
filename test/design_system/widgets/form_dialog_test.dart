@@ -80,6 +80,17 @@ void main() {
       expect(find.text('Delete'), findsNothing);
     });
 
+    testWidgets('keeps Cancel and Save on the right without Delete', (
+      tester,
+    ) async {
+      await open(tester);
+
+      expect(
+        tester.getRect(find.widgetWithText(FilledButton, 'Save')).right,
+        iPhoneProSize.width - FormDialog.insetPadding.right - AppSpacing.row,
+      );
+    });
+
     testWidgets('calls onSave and onDelete', (tester) async {
       var saves = 0;
       var deletes = 0;

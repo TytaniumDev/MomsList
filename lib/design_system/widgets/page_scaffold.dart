@@ -12,18 +12,23 @@ import 'package:moms_list/design_system/widgets/header_title.dart';
 /// header's color, so the page is framed at both ends.
 ///
 /// A page opened on top of another, such as a store's list or Settings,
-/// gets a back button before the title.
+/// gets a back button before the title. The app's top page has a
+/// [bottomBar] of tabs instead.
 class PageScaffold extends StatelessWidget {
   const new({
     required this.title,
     required this.body,
     this.actions = const [],
+    this.bottomBar,
     super.key,
   });
 
   final String title;
   final Widget body;
   final List<Widget> actions;
+
+  /// Usually a `TabBarWithAdd`. It covers the bottom safe area itself.
+  final Widget? bottomBar;
 
   @override
   Widget build(BuildContext context) {
@@ -40,15 +45,17 @@ class PageScaffold extends StatelessWidget {
         actions: actions,
       ),
       body: SafeArea(child: body),
-      bottomNavigationBar: ColoredBox(
-        color: NotepadColors.of(context).cover,
-        // The view padding, so the strip also shows around the keyboard's
-        // rounded corners.
-        child: SizedBox(
-          width: double.infinity,
-          height: MediaQuery.viewPaddingOf(context).bottom,
-        ),
-      ),
+      bottomNavigationBar:
+          bottomBar ??
+          ColoredBox(
+            color: NotepadColors.of(context).cover,
+            // The view padding, so the strip also shows around the keyboard's
+            // rounded corners.
+            child: SizedBox(
+              width: double.infinity,
+              height: MediaQuery.viewPaddingOf(context).bottom,
+            ),
+          ),
     );
   }
 }

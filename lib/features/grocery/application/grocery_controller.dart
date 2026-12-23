@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:moms_list/features/grocery/application/grocery_providers.dart';
 import 'package:moms_list/features/grocery/domain/grocery_repository.dart';
 import 'package:moms_list/features/grocery/domain/item_category.dart';
+import 'package:moms_list/features/grocery/domain/list_kind.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
@@ -21,15 +22,20 @@ class GroceryController extends _$GroceryController {
   @override
   void build() {}
 
-  /// Adds a store called [name] and returns its id, so the UI can open it.
-  String addStore(String name) {
+  /// Adds a list of [kind] called [name] and returns its id, so the UI can
+  /// open it.
+  String addStore(String name, {ListKind kind = ListKind.groceries}) {
     final id = _uuid.v4();
-    _save((repository) => repository.addStore(id: id, name: name));
+    _save((repository) => repository.addStore(id: id, name: name, kind: kind));
     return id;
   }
 
   void renameStore(String id, String name) =>
       _save((repository) => repository.renameStore(id: id, name: name));
+
+  /// Saves what's written in a text note.
+  void updateText(String id, String text) =>
+      _save((repository) => repository.updateText(id: id, text: text));
 
   void deleteStore(String id) =>
       _save((repository) => repository.deleteStore(id));
