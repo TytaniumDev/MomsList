@@ -180,15 +180,7 @@
             }
         }
     },
-    "newStoreHint": "New store",
-    "@newStoreHint": {
-        "description": "Hint in the box for adding a store, such as Costco"
-    },
-    "addStoreButton": "Add",
-    "@addStoreButton": {
-        "description": "Button that adds the typed store"
-    },
-    "noStoresMessage": "Add a store to start a list, like Costco or Albertsons.",
+    "noStoresMessage": "Tap + to start a list for a store, like Costco or Albertsons.",
     "@noStoresMessage": {
         "description": "Shown before any stores exist"
     },
@@ -333,5 +325,91 @@
     "sortZToADetail": "Tap for Z to A",
     "@sortZToADetail": {
         "description": "Under Alphabetically in the sort dialog: tapping orders items Z to A"
+    },
+    "groceriesTabLabel": "Groceries",
+    "@groceriesTabLabel": {
+        "description": "The tab with the grocery lists, and its page title"
+    },
+    "notesTabLabel": "Notes",
+    "@notesTabLabel": {
+        "description": "The tab with the checklists and text notes, and its page title"
+    },
+    "newGroceryListTitle": "New grocery list",
+    "@newGroceryListTitle": {
+        "description": "The + button on the Groceries tab and the title of the dialog it opens"
+    },
+    "newGroceryListHint": "Like: Costco",
+    "@newGroceryListHint": {
+        "description": "Hint in the box for naming a new grocery list"
+    },
+    "newNoteTitle": "New note",
+    "@newNoteTitle": {
+        "description": "The + button on the Notes tab and the title of the dialog it opens"
+    },
+    "newNoteHint": "Like: Packing list",
+    "@newNoteHint": {
+        "description": "Hint in the box for naming a new note"
+    },
+    "newListKindLabel": "What kind?",
+    "@newListKindLabel": {
+        "description": "Heading above the kinds of note to pick from"
+    },
+    "newListNameLabel": "Name",
+    "@newListNameLabel": {
+        "description": "Heading above the box for naming a new list or note"
+    },
+    "newListAddButton": "Add",
+    "@newListAddButton": {
+        "description": "Adds the new list or note and opens it"
+    },
+    "newListCancelButton": "Cancel",
+    "@newListCancelButton": {
+        "description": "Closes the new list dialog without adding one"
+    },
+    "listKindGroceries": "Groceries",
+    "@listKindGroceries": {
+        "description": "A grocery list, as a kind of list"
+    },
+    "listKindChecklist": "Checklist",
+    "@listKindChecklist": {
+        "description": "A note with items to check off, as a kind of list"
+    },
+    "listKindText": "Text note",
+    "@listKindText": {
+        "description": "A note that is just text, as a kind of list"
+    },
+    "noNotesMessage": "Tap + to add a checklist or write a note.",
+    "@noNotesMessage": {
+        "description": "Shown on the Notes tab before any notes exist"
+    },
+    "checklistItemsToDo": "{count, plural, =0{Nothing to do} =1{1 to do} other{{count} to do}}",
+    "@checklistItemsToDo": {
+        "description": "How many unchecked items a checklist has, under its name on the Notes tab",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "checklistEmptyMessage": "Nothing to do. Type an item above.",
+    "@checklistEmptyMessage": {
+        "description": "Shown on a checklist with nothing left to check off"
+    },
+    "checklistDoneHeading": "Done ({count})",
+    "@checklistDoneHeading": {
+        "description": "Heading above the checked items on a checklist",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "textNoteEmptyLabel": "Nothing written yet",
+    "@textNoteEmptyLabel": {
+        "description": "Under the name of an empty text note on the Notes tab"
+    },
+    "textNoteHint": "Write your note here",
+    "@textNoteHint": {
+        "description": "Hint on an empty text note page"
     }
 }

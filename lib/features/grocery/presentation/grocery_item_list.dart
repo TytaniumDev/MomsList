@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:moms_list/design_system/design_system.dart';
 import 'package:moms_list/features/grocery/application/grocery_providers.dart';
+import 'package:moms_list/features/grocery/domain/list_kind.dart';
 import 'package:moms_list/features/grocery/domain/list_lines.dart';
 import 'package:moms_list/features/grocery/presentation/grocery_item_tile.dart';
 import 'package:moms_list/features/grocery/presentation/item_category_style.dart';
@@ -18,11 +19,17 @@ class GroceryItemList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final lines = ref.watch(storeLinesProvider(storeId)).value ?? const [];
+    final isChecklist = ref.watch(
+      storeProvider(storeId).select((list) => list?.kind == ListKind.checklist),
+    );
 
     return MarginLine(
       child: SingleChildScrollView(
         child: GlidingColumn(
-          children: [for (final line in lines) _line(context, line)],
+          children: [
+            for (final line in lines)
+              _line(context, line, isChecklist: isChecklist),
+          ],
         ),
       ),
     );
@@ -30,7 +37,11 @@ class GroceryItemList extends ConsumerWidget {
 
   // Headings are keyed by their widget type or category, so they can't
   // match an item's `ValueKey<String>`.
-  static Widget _line(BuildContext context, ListLine line) {
+  static Widget _line(
+    BuildContext context,
+    ListLine line, {
+    required bool isChecklist,
+  }) {
     final l10n = context.l10n;
     return switch (line) {
       ItemLine(:final item) => GroceryItemTile(
@@ -44,11 +55,15 @@ class GroceryItemList extends ConsumerWidget {
       ),
       GotItLine(:final count) => GotItBand(
         key: const ValueKey(GotItBand),
-        label: l10n.gotItHeading(count),
+        label: isChecklist
+            ? l10n.checklistDoneHeading(count)
+            : l10n.gotItHeading(count),
       ),
       NothingToGetLine() => EmptyState(
         key: const ValueKey(EmptyState),
-        message: l10n.groceryListEmptyMessage,
+        message: isChecklist
+            ? l10n.checklistEmptyMessage
+            : l10n.groceryListEmptyMessage,
       ),
     };
   }

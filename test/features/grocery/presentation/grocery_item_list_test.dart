@@ -54,6 +54,24 @@ void main() {
       expect(tester.getTopLeft(find.text('Eggs')).dy, from);
     });
 
+    testWidgets('says to do and done on a checklist', (tester) async {
+      final repository = InMemoryGroceryRepository();
+      await repository.addStore(
+        id: 'packing',
+        name: 'Packing',
+        kind: ListKind.checklist,
+      );
+      await repository.addItem(storeId: 'packing', name: 'Socks');
+      await repository.setChecked(
+        GroceryItem.idFor(storeId: 'packing', name: 'Socks'),
+        checked: true,
+      );
+      await pumpList(tester, repository, storeId: 'packing');
+
+      expect(find.text('Nothing to do. Type an item above.'), findsOneWidget);
+      expect(find.text('Done (1)'), findsOneWidget);
+    });
+
     testWidgets('groups items to get under category headings', (tester) async {
       final repository = await seededGroceries();
       await repository.updateDetails(

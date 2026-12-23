@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:moms_list/features/grocery/domain/grocery_item.dart';
 import 'package:moms_list/features/grocery/domain/grocery_repository.dart';
 import 'package:moms_list/features/grocery/domain/item_category.dart';
+import 'package:moms_list/features/grocery/domain/list_kind.dart';
 import 'package:moms_list/features/grocery/domain/store.dart';
 
 /// Behaviour every [GroceryRepository] must have. Each implementation's test
@@ -43,6 +44,33 @@ void groceryRepositoryContract(GroceryRepository Function() create) {
       await repository.renameStore(id: 'a', name: 'Safeway');
 
       expect(await stores(), [Store(id: 'a', name: 'Safeway', createdAt: t0)]);
+    });
+
+    test('are grocery lists unless another kind is given', () async {
+      await repository.addStore(id: 'a', name: 'Costco');
+      await repository.addStore(
+        id: 'b',
+        name: 'Packing',
+        kind: ListKind.checklist,
+      );
+
+      expect(
+        {for (final store in await stores()) store.id: store.kind},
+        {'a': ListKind.groceries, 'b': ListKind.checklist},
+      );
+    });
+
+    test('keep a text note exactly as typed, and when renamed', () async {
+      await repository.addStore(id: 'a', name: 'Recipe', kind: ListKind.text);
+      expect((await stores()).single.text, isEmpty);
+
+      await repository.updateText(id: 'a', text: 'Flour\n\n 2 eggs ');
+      await repository.renameStore(id: 'a', name: 'Cake');
+
+      final note = (await stores()).single;
+      expect(note.name, 'Cake');
+      expect(note.kind, ListKind.text);
+      expect(note.text, 'Flour\n\n 2 eggs ');
     });
 
     test('take their items with them when deleted', () async {

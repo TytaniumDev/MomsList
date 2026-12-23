@@ -46,7 +46,8 @@ The codebase follows Very Good Ventures conventions (Very Good Core template,
   `AppTheme.blackPad()` for dark mode, following the phone, plus
   `NotepadColors`) and one widget per component (`PageScaffold`,
   `EntryRow`, `CoverIconButton`, `ItemRow`, `GotItBand`, `StoreRow`,
-  `SuggestionRow`, `SettingRow`, `CategoryHeading`, `ConfirmDialog`,
+  `SuggestionRow`, `SettingRow`, `NoteRow`, `NoteEditor`, `NameField`,
+  `TabBarWithAdd`, `CategoryHeading`, `ConfirmDialog`,
   `MenuDialog` (with `MenuOption`),
   `FormDialog` (with `FormSection`, `ChoiceGrid`, `QuantityStepper` and
   `NotesField`), `EmptyState`, `FadeSwitcher`, `GlidingColumn`,
@@ -78,12 +79,19 @@ The codebase follows Very Good Ventures conventions (Very Good Core template,
   `FeedbackButton()` (from `lib/features/feedback/`), so Mom can always
   send feedback. It opens
   Sentry's feedback form with a screenshot of the page attached.
-- The app opens on the lists page (`HomePage`), whose header holds only
-  `SettingsButton()` and `FeedbackButton()`; everything else, such as
-  Sign out, goes on the Settings page (`lib/features/settings/`). A
-  store's list (`StorePage`) opens on top, and its header holds only
-  `FeedbackButton()` and the ⋮ `SortButton()`, last. Open pages on top
-  with `AppPageRoute`.
+- The app opens on `HomePage`, with a Groceries tab and a Notes tab. Its
+  `TabBarWithAdd` (the tabs, with a + button in the middle that adds to the
+  open one) shows only there: lists and notes open on top and cover it.
+  `HomePage`'s header holds only `SettingsButton()` and `FeedbackButton()`;
+  everything else, such as Sign out, goes on the Settings page
+  (`lib/features/settings/`). A list's page (`StorePage`) has only
+  `FeedbackButton()` and the ⋮ `SortButton()`, last; a text note's
+  (`TextNotePage`) has only `FeedbackButton()`. Open pages on top with
+  `AppPageRoute`.
+- Every list is a `Store` with a `ListKind`: `groceries` (the default, and
+  what lists saved without a kind are), `checklist` or `text`. Checklists
+  reuse the grocery items and `StorePage`, without categories. The Notes
+  tab and the text note page are in `lib/features/notes/`.
 - No IDE folders (`.idea/`, `.vscode/`) and no build flavors: there is one
   production build from `lib/main.dart`.
 - State management is Riverpod 3 with code generation only (`@riverpod`,

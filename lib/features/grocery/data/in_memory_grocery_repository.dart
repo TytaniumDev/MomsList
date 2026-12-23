@@ -4,6 +4,7 @@ import 'package:clock/clock.dart';
 import 'package:moms_list/features/grocery/domain/grocery_item.dart';
 import 'package:moms_list/features/grocery/domain/grocery_repository.dart';
 import 'package:moms_list/features/grocery/domain/item_category.dart';
+import 'package:moms_list/features/grocery/domain/list_kind.dart';
 import 'package:moms_list/features/grocery/domain/store.dart';
 
 /// [GroceryRepository] kept in memory, for builds without Firebase config
@@ -25,16 +26,38 @@ class InMemoryGroceryRepository() implements GroceryRepository {
       _watch(() => _items.values.toList());
 
   @override
-  Future<void> addStore({required String id, required String name}) async {
-    _stores[id] = Store(id: id, name: name.trim(), createdAt: clock.now());
+  Future<void> addStore({
+    required String id,
+    required String name,
+    ListKind kind = ListKind.groceries,
+  }) async {
+    _stores[id] = Store(
+      id: id,
+      name: name.trim(),
+      createdAt: clock.now(),
+      kind: kind,
+    );
     _changed();
   }
 
   @override
-  Future<void> renameStore({required String id, required String name}) async {
+  Future<void> renameStore({required String id, required String name}) =>
+      _updateStore(id, name: name.trim());
+
+  @override
+  Future<void> updateText({required String id, required String text}) =>
+      _updateStore(id, text: text);
+
+  Future<void> _updateStore(String id, {String? name, String? text}) async {
     final store = _stores[id];
     if (store == null) return;
-    _stores[id] = Store(id: id, name: name.trim(), createdAt: store.createdAt);
+    _stores[id] = Store(
+      id: id,
+      name: name ?? store.name,
+      createdAt: store.createdAt,
+      kind: store.kind,
+      text: text ?? store.text,
+    );
     _changed();
   }
 

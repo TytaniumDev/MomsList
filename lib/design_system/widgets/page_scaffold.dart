@@ -8,18 +8,23 @@ import 'package:moms_list/design_system/widgets/header_title.dart';
 /// it wraps. [actions] include the app's Send feedback button.
 ///
 /// A page opened on top of another, such as a store's list or Settings,
-/// gets a back button before the title.
+/// gets a back button before the title. The app's top page has a
+/// [bottomBar] of tabs instead.
 class PageScaffold extends StatelessWidget {
   const new({
     required this.title,
     required this.body,
     this.actions = const [],
+    this.bottomBar,
     super.key,
   });
 
   final String title;
   final Widget body;
   final List<Widget> actions;
+
+  /// Usually a `TabBarWithAdd`. It covers the bottom safe area itself.
+  final Widget? bottomBar;
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +41,7 @@ class PageScaffold extends StatelessWidget {
         actions: actions,
       ),
       body: SafeArea(child: body),
+      bottomNavigationBar: bottomBar,
     );
   }
 }

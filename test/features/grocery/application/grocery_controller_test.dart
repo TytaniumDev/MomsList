@@ -39,6 +39,15 @@ void main() {
       expect(await storeNames(), isEmpty);
     });
 
+    test('adds a text note and saves what is written in it', () async {
+      final id = controller().addStore('Recipe', kind: ListKind.text);
+      controller().updateText(id, 'Flour');
+
+      final note = (await repository.watchStores().first).single;
+      expect(note.kind, ListKind.text);
+      expect(note.text, 'Flour');
+    });
+
     test('adds, checks and deletes items', () async {
       controller().addItem(storeId: 's', name: 'Milk');
       final id = (await items()).single.id;

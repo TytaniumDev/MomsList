@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:moms_list/app/services/firebase.dart';
 import 'package:moms_list/features/account/account.dart';
@@ -23,10 +24,30 @@ GroceryRepository groceryRepository(Ref ref) {
   return FirestoreGroceryRepository(firestore: firestore, userId: userId);
 }
 
-/// Every store, in the order they were added.
+/// Every list, of every kind, in the order they were added.
 @riverpod
 Stream<List<Store>> stores(Ref ref) =>
     ref.watch(groceryRepositoryProvider).watchStores();
+
+/// The grocery lists, for the Groceries tab.
+@riverpod
+AsyncValue<List<Store>> groceryLists(Ref ref) => ref
+    .watch(storesProvider)
+    .whenData((lists) => lists.where((list) => !list.kind.isNote).toList());
+
+/// The checklists and text notes, for the Notes tab.
+@riverpod
+AsyncValue<List<Store>> notes(Ref ref) => ref
+    .watch(storesProvider)
+    .whenData((lists) => lists.where((list) => list.kind.isNote).toList());
+
+/// The list with [id], or null for the moment a just-added one takes to
+/// arrive.
+@riverpod
+Store? store(Ref ref, String id) => ref
+    .watch(storesProvider)
+    .value
+    ?.firstWhereOrNull((store) => store.id == id);
 
 /// Every item at every store.
 @riverpod
@@ -47,9 +68,10 @@ AsyncValue<List<GroceryItem>> storeItems(Ref ref, String storeId) => ref
 @riverpod
 AsyncValue<List<ListLine>> storeLines(Ref ref, String storeId) {
   final items = ref.watch(storeItemsProvider(storeId));
+  final kind = ref.watch(storeProvider(storeId).select((list) => list?.kind));
   return switch (ref.watch(itemSortSettingProvider)) {
     AsyncData(value: final sort) => items.whenData(
-      (items) => listLines(items, sort),
+      (items) => listLines(items, kind == null ? sort : sort.forKind(kind)),
     ),
     _ => const AsyncLoading(),
   };
