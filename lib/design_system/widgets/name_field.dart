@@ -9,26 +9,34 @@ class NameField extends StatelessWidget {
     required this.controller,
     required this.hintText,
     required this.onSubmitted,
-    this.focusNode,
+    this.errorText,
     super.key,
   });
 
   final TextEditingController controller;
-  final FocusNode? focusNode;
   final String hintText;
   final ValueChanged<String> onSubmitted;
 
+  /// Shown under the box when set, such as "Type a name first."
+  final String? errorText;
+
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return TextField(
       controller: controller,
-      focusNode: focusNode,
       autofocus: true,
       onSubmitted: onSubmitted,
       textCapitalization: TextCapitalization.sentences,
       textInputAction: TextInputAction.done,
-      style: Theme.of(context).textTheme.bodyLarge,
-      decoration: fieldDecoration(context, hintText: hintText),
+      style: theme.textTheme.bodyLarge,
+      decoration: fieldDecoration(context, hintText: hintText).copyWith(
+        errorText: errorText,
+        errorStyle: theme.textTheme.bodyMedium?.copyWith(
+          color: theme.colorScheme.error,
+        ),
+        errorMaxLines: 3,
+      ),
     );
   }
 }

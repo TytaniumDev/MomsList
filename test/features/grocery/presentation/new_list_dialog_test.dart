@@ -80,7 +80,7 @@ void main() {
       expect(find.text('Groceries'), findsNothing);
     });
 
-    testWidgets('stays open without a name', (tester) async {
+    testWidgets('asks for a name when there is none', (tester) async {
       await open(tester);
 
       await tester.enterText(find.byType(TextField), '   ');
@@ -88,7 +88,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(NewListDialog), findsOneWidget);
-      expect(tester.testTextInput.hasAnyClients, isTrue);
+      expect(find.text('Type a name first.'), findsOneWidget);
+      await tester.expectAccessibilityGuidelines();
       expect(await lists(), isEmpty);
     });
 

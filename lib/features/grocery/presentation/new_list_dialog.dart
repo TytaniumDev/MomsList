@@ -22,7 +22,7 @@ Future<NewList?> showNewListDialog(
 );
 
 /// The form [showNewListDialog] shows. The first of [kinds] is picked to
-/// start with. Adding without a name goes back to the name box.
+/// start with. Adding without a name asks for one.
 class NewListDialog extends ConsumerStatefulWidget {
   const new({
     required this.title,
@@ -41,19 +41,18 @@ class NewListDialog extends ConsumerStatefulWidget {
 
 class _NewListDialogState extends ConsumerState<NewListDialog> {
   final _name = TextEditingController();
-  final _nameFocus = FocusNode();
   late ListKind _kind = widget.kinds.first;
+  bool _nameMissing = false;
 
   @override
   void dispose() {
     _name.dispose();
-    _nameFocus.dispose();
     super.dispose();
   }
 
   void _add() {
     final name = _name.text.trim();
-    if (name.isEmpty) return _nameFocus.requestFocus();
+    if (name.isEmpty) return setState(() => _nameMissing = true);
     final id = ref
         .read(groceryControllerProvider.notifier)
         .addStore(name, kind: _kind);
@@ -86,9 +85,9 @@ class _NewListDialogState extends ConsumerState<NewListDialog> {
           label: l10n.newListNameLabel,
           child: NameField(
             controller: _name,
-            focusNode: _nameFocus,
             hintText: widget.nameHint,
             onSubmitted: (_) => _add(),
+            errorText: _nameMissing ? l10n.newListNameMissingError : null,
           ),
         ),
       ],

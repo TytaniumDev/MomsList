@@ -411,5 +411,9 @@
     "textNoteHint": "Write your note here",
     "@textNoteHint": {
         "description": "Hint on an empty text note page"
+    },
+    "newListNameMissingError": "Type a name first.",
+    "@newListNameMissingError": {
+        "description": "Shown under the name box when adding a list or note without a name"
     }
 }
