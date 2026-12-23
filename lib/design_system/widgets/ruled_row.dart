@@ -5,9 +5,8 @@ import 'package:moms_list/design_system/tokens/app_spacing.dart';
 /// One tappable line of the notepad: full width, a rule line underneath and
 /// almost no padding, so as much text as possible fits on screen.
 ///
-/// A one-line row is exactly 48 tall (a 24px line with 12px above and
-/// below) and grows with the text. Text starts past the margin line; put
-/// rows inside a `MarginLine` to draw it.
+/// A one-line row is at least 48 tall and grows with the text. Text starts
+/// past the margin line; put rows inside a `MarginLine` to draw it.
 ///
 /// A [marker] colour draws a stripe down the left edge, and a [trailing]
 /// button sits at the end of the row, outside the text's padding.

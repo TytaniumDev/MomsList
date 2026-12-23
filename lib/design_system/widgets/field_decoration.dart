@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:moms_list/design_system/theme/notepad_colors.dart';
 import 'package:moms_list/design_system/tokens/app_spacing.dart';
@@ -6,8 +8,7 @@ import 'package:moms_list/design_system/tokens/app_spacing.dart';
 /// with a 2px ink border that turns the accent blue when focused, and
 /// [hintText] in muted ink.
 ///
-/// A one-line box is 48 tall at Mom's text size, as tall as the buttons
-/// beside it.
+/// A one-line box is at least 48 tall, as tall as the buttons beside it.
 InputDecoration fieldDecoration(
   BuildContext context, {
   required String hintText,
@@ -28,10 +29,9 @@ InputDecoration fieldDecoration(
     hintStyle: theme.textTheme.bodyLarge?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     ),
-    // A 24pt line plus this padding makes the box 48pt tall.
-    contentPadding: const EdgeInsets.symmetric(
+    contentPadding: EdgeInsets.symmetric(
       horizontal: AppSpacing.md,
-      vertical: AppSpacing.row,
+      vertical: _verticalPadding(context),
     ),
     border: border,
     enabledBorder: border,
@@ -40,4 +40,13 @@ InputDecoration fieldDecoration(
       borderSide: border.borderSide.copyWith(color: theme.colorScheme.primary),
     ),
   );
+}
+
+/// Fills a one-line box up to the tap target's height, and never goes under
+/// a list row's padding when the text is larger.
+double _verticalPadding(BuildContext context) {
+  final style = Theme.of(context).textTheme.bodyLarge!;
+  final lineHeight =
+      MediaQuery.textScalerOf(context).scale(style.fontSize!) * style.height!;
+  return math.max(AppSpacing.row, (AppSpacing.tapTarget - lineHeight) / 2);
 }

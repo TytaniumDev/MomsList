@@ -26,6 +26,38 @@ void main() {
       expect(find.text('Body'), findsOneWidget);
     });
 
+    testWidgets('fills the strip below the safe area with the header color', (
+      tester,
+    ) async {
+      const inset = 34.0;
+      tester.view.viewPadding = const FakeViewPadding(bottom: inset * 3);
+      tester.view.padding = const FakeViewPadding(bottom: inset * 3);
+      await tester.pumpApp(
+        const PageScaffold(
+          title: 'Costco',
+          body: SizedBox.expand(key: Key('body')),
+        ),
+      );
+
+      final strip = find.byWidgetPredicate(
+        (widget) =>
+            widget is ColoredBox && widget.color == AppColors.legalPad.cover,
+      );
+      expect(
+        tester.getRect(strip),
+        Rect.fromLTRB(
+          0,
+          iPhoneProSize.height - inset,
+          iPhoneProSize.width,
+          iPhoneProSize.height,
+        ),
+      );
+      expect(
+        tester.getBottomLeft(find.byKey(const Key('body'))).dy,
+        iPhoneProSize.height - inset,
+      );
+    });
+
     testWidgets('grows the header to fit a long title', (tester) async {
       await tester.pumpApp(
         const PageScaffold(

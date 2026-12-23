@@ -41,6 +41,7 @@ void main() {
         for (final item in await costcoItems()) item.name,
       ], contains('Bananas'));
       expect(find.text('Bananas'), findsOneWidget);
+      expect(tester.testTextInput.isVisible, isTrue);
       expect(find.byType(GroceryItemList), findsOneWidget);
     });
 
@@ -48,12 +49,14 @@ void main() {
       await pumpView(tester);
 
       await tester.enterText(find.byType(TextField), 'Bananas');
+      await tester.pump();
       await tester.tap(find.byTooltip('Add'));
       await tester.pumpAndSettle();
 
       expect([
         for (final item in await costcoItems()) item.name,
       ], contains('Bananas'));
+      expect(tester.testTextInput.isVisible, isFalse);
     });
 
     testWidgets('suggests items entered before and re-adds the pick', (
