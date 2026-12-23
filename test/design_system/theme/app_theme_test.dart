@@ -25,14 +25,14 @@ void main() {
         final text = theme.textTheme;
 
         expect(text.bodyLarge?.fontFamily, 'Lato');
-        expect(text.bodyLarge?.fontSize, 12);
+        expect(text.bodyLarge?.fontSize, 16);
         expect(text.bodyLarge?.fontWeight, FontWeight.w400);
-        expect(text.titleLarge?.fontSize, 14);
+        expect(text.titleLarge?.fontSize, 18);
         expect(text.titleLarge?.fontWeight, FontWeight.w900);
-        expect(text.titleSmall?.fontSize, 10.5);
+        expect(text.titleSmall?.fontSize, 14);
         expect(text.labelLarge?.fontWeight, FontWeight.w700);
-        expect(text.bodyMedium?.fontSize, 10.5);
-        expect(text.bodyLarge!.fontSize! * text.bodyLarge!.height!, 17);
+        expect(text.bodyMedium?.fontSize, 14);
+        expect(text.bodyLarge!.fontSize! * text.bodyLarge!.height!, 22);
       });
 
       test('keeps tap targets padded to the minimum size', () {

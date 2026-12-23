@@ -6,7 +6,7 @@ import '../../helpers/helpers.dart';
 
 void main() {
   group(EntryRow, () {
-    for (final scale in [1.0, 1.25]) {
+    for (final scale in [0.82, 1.0]) {
       testWidgets('makes the box as tall as its button at ${scale}x', (
         tester,
       ) async {
