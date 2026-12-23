@@ -111,5 +111,8 @@ The codebase follows Very Good Ventures conventions (Very Good Core template,
   the offline cache on. Without Firebase or while signed out, the app uses
   `InMemoryGroceryRepository`. `firestore.rules` is owner-only; change it
   together with `test/firestore_rules_test.dart`.
+- CI always uses the latest stable Flutter, so don't pin a version in the
+  workflows. Dependabot's minor and patch package updates merge themselves
+  (`dependabot_auto_merge.yaml`).
 - PR titles follow Conventional Commits (`feat:`, `fix:`, `chore:` ...);
   CI checks this.

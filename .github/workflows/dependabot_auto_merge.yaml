@@ -1,0 +1,72 @@
+name: Dependabot auto-merge
+
+# Squash-merges Dependabot's minor and patch updates once every check on the
+# pull request has passed. These stay open for a person:
+#
+# - Major versions, which can break things CI doesn't catch.
+# - Updates to workflow files, which GITHUB_TOKEN isn't allowed to merge.
+#
+# A merge made with GITHUB_TOKEN doesn't start the push workflows, so updates
+# reach TestFlight and the website with the next regular change.
+on:
+  workflow_run:
+    # Every workflow that checks pull requests. Each one that finishes looks
+    # at all the checks, so the last one to finish does the merge.
+    workflows: [moms_list, Release]
+    types: [completed]
+
+permissions:
+  checks: read
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.workflow_run.head_sha }}
+
+jobs:
+  merge:
+    name: Merge
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/pub/') &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: 🤖 Merge if every check passed
+        run: |
+          skip() { echo "::notice::Not merging: $1"; exit 0; }
+
+          pr=$(gh pr list --head "$HEAD_BRANCH" --state open \
+            --json number,headRefOid \
+            --jq ".[] | select(.headRefOid == \"$HEAD_SHA\") | .number")
+          [ -n "$pr" ] || skip "no open pull request is at this commit."
+
+          commits=$(gh api "repos/$GH_REPO/pulls/$pr/commits?per_page=100")
+          jq -e 'all(.[]; .author.login == "dependabot[bot]")' \
+            <<< "$commits" > /dev/null \
+            || skip "someone other than Dependabot has pushed to it."
+
+          # Dependabot lists each update's type at the end of its commit.
+          messages=$(jq -r '.[].commit.message' <<< "$commits")
+          grep -q 'update-type: version-update:semver-' <<< "$messages" \
+            || skip "the size of the update is unknown."
+          ! grep -q 'update-type: version-update:semver-major' \
+            <<< "$messages" || skip "it has a major version update."
+
+          waiting=$(gh api \
+            "repos/$GH_REPO/commits/$HEAD_SHA/check-runs?per_page=100" \
+            --jq '.check_runs[]
+              | select(.conclusion | IN("success", "skipped", "neutral") | not)
+              | .name')
+          [ -z "$waiting" ] || skip "unfinished or failed checks: $waiting"
+
+          gh pr merge "$pr" --squash \
+            --match-head-commit "$HEAD_SHA"
