@@ -41,7 +41,7 @@ void main() {
       );
     });
 
-    testWidgets('fills the strip below the safe area with the header color', (
+    testWidgets('runs the page background to the bottom edge without a bar', (
       tester,
     ) async {
       const inset = 34.0;
@@ -54,18 +54,17 @@ void main() {
         ),
       );
 
-      final strip = find.byWidgetPredicate(
-        (widget) =>
-            widget is ColoredBox && widget.color == AppColors.light.brand,
-      );
+      final page = find
+          .descendant(
+            of: find.byType(Scaffold),
+            matching: find.byType(Material),
+          )
+          .first;
+      expect(tester.widget<Material>(page).color, AppColors.light.page);
+      expect(tester.getSize(page), iPhoneProSize);
       expect(
-        tester.getRect(strip),
-        Rect.fromLTRB(
-          0,
-          iPhoneProSize.height - inset,
-          iPhoneProSize.width,
-          iPhoneProSize.height,
-        ),
+        tester.widget<Scaffold>(find.byType(Scaffold)).bottomNavigationBar,
+        isNull,
       );
       expect(
         tester.getBottomLeft(find.byKey(const Key('body'))).dy,
