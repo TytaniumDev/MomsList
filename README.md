@@ -101,7 +101,10 @@ with a warning.
    location near you; it can't be changed later.
 2. In [Google Cloud → IAM → Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts?project=moms-list-app),
    create `github-deploy` with the roles **Firebase Hosting Admin**,
-   **Firebase Rules Admin**, **API Keys Viewer** and **Cloud Run Viewer**.
+   **Firebase Rules Admin**, **API Keys Viewer**, **Cloud Run Viewer**,
+   **Service Usage Consumer** and **Cloud Datastore Index Admin**. The last
+   two let the rules deploy check that Firestore is on and that the database
+   exists. None of them can read Mom's lists.
 3. On its **Keys** tab, add a JSON key and save it as
    `~/Sousvite-secrets/moms-list-firebase-deploy.json`.
 4. Run `tools/secrets/set_github_secrets.sh`, which sets
