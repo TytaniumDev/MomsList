@@ -63,12 +63,12 @@ final class GroceryRepositoryProvider
 
 String _$groceryRepositoryHash() => r'014f24a38b7b83d4979d6ed877adf4b2a7d41757';
 
-/// Every store, in the order they were added.
+/// Every list, of every kind, in the order they were added.
 
 @ProviderFor(stores)
 final storesProvider = StoresProvider._();
 
-/// Every store, in the order they were added.
+/// Every list, of every kind, in the order they were added.
 
 final class StoresProvider
     extends
@@ -78,7 +78,7 @@ final class StoresProvider
           Stream<List<Store>>
         >
     with $FutureModifier<List<Store>>, $StreamProvider<List<Store>> {
-  /// Every store, in the order they were added.
+  /// Every list, of every kind, in the order they were added.
   StoresProvider._()
     : super(
         from: null,
@@ -106,6 +106,199 @@ final class StoresProvider
 }
 
 String _$storesHash() => r'96910b6d171effcaca7e57e8eb58a5736d469204';
+
+/// The grocery lists, for the Groceries tab.
+
+@ProviderFor(groceryLists)
+final groceryListsProvider = GroceryListsProvider._();
+
+/// The grocery lists, for the Groceries tab.
+
+final class GroceryListsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Store>>,
+          AsyncValue<List<Store>>,
+          AsyncValue<List<Store>>
+        >
+    with $Provider<AsyncValue<List<Store>>> {
+  /// The grocery lists, for the Groceries tab.
+  GroceryListsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'groceryListsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$groceryListsHash();
+
+  @$internal
+  @override
+  $ProviderElement<AsyncValue<List<Store>>> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AsyncValue<List<Store>> create(Ref ref) {
+    return groceryLists(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AsyncValue<List<Store>> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AsyncValue<List<Store>>>(value),
+    );
+  }
+}
+
+String _$groceryListsHash() => r'adfaeacafd9305bd934a67539e9c960f6f1f0043';
+
+/// The checklists and text notes, for the Notes tab.
+
+@ProviderFor(notes)
+final notesProvider = NotesProvider._();
+
+/// The checklists and text notes, for the Notes tab.
+
+final class NotesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Store>>,
+          AsyncValue<List<Store>>,
+          AsyncValue<List<Store>>
+        >
+    with $Provider<AsyncValue<List<Store>>> {
+  /// The checklists and text notes, for the Notes tab.
+  NotesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'notesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$notesHash();
+
+  @$internal
+  @override
+  $ProviderElement<AsyncValue<List<Store>>> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AsyncValue<List<Store>> create(Ref ref) {
+    return notes(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AsyncValue<List<Store>> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AsyncValue<List<Store>>>(value),
+    );
+  }
+}
+
+String _$notesHash() => r'4b2f0b1aa44eb01996205eb0d49662d03d834223';
+
+/// The list with [id], or null for the moment a just-added one takes to
+/// arrive.
+
+@ProviderFor(store)
+final storeProvider = StoreFamily._();
+
+/// The list with [id], or null for the moment a just-added one takes to
+/// arrive.
+
+final class StoreProvider extends $FunctionalProvider<Store?, Store?, Store?>
+    with $Provider<Store?> {
+  /// The list with [id], or null for the moment a just-added one takes to
+  /// arrive.
+  StoreProvider._({
+    required StoreFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'storeProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$storeHash();
+
+  @override
+  String toString() {
+    return r'storeProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $ProviderElement<Store?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  Store? create(Ref ref) {
+    final argument = this.argument as String;
+    return store(ref, argument);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(Store? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Store?>(value),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is StoreProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$storeHash() => r'8cc6392608c6ff4edc5b60b94694044f4cde6fcb';
+
+/// The list with [id], or null for the moment a just-added one takes to
+/// arrive.
+
+final class StoreFamily extends $Family
+    with $FunctionalFamilyOverride<Store?, String> {
+  StoreFamily._()
+    : super(
+        retry: null,
+        name: r'storeProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The list with [id], or null for the moment a just-added one takes to
+  /// arrive.
+
+  StoreProvider call(String id) => StoreProvider._(argument: id, from: this);
+
+  @override
+  String toString() => r'storeProvider';
+}
 
 /// Every item at every store.
 
@@ -321,7 +514,7 @@ final class StoreLinesProvider
   }
 }
 
-String _$storeLinesHash() => r'40c857833a033d76b0a2d78f3f5099a4f666f643';
+String _$storeLinesHash() => r'72414658f379a304c475c78234c7a33d49539e6c';
 
 /// The lines of [storeId]'s list, in the order Mom picked. Loading until
 /// both the items and her saved sort are read, so the list doesn't open in

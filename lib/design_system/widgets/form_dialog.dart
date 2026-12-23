@@ -75,7 +75,9 @@ class FormDialog extends StatelessWidget {
               ),
             ),
             Wrap(
-              alignment: WrapAlignment.spaceBetween,
+              alignment: deleteLabel == null
+                  ? WrapAlignment.end
+                  : WrapAlignment.spaceBetween,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 if (deleteLabel != null)

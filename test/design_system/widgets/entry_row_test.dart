@@ -17,8 +17,9 @@ void main() {
             body: EntryRow(
               controller: controller,
               hintText: 'Add item',
+              addTooltip: 'Add',
               onSubmitted: (_) {},
-              button: const SizedBox.shrink(),
+              onAdd: (_) {},
             ),
           ),
           textScale: scale,
@@ -42,6 +43,7 @@ void main() {
             hintText: 'Add item',
             addTooltip: 'Add',
             onSubmitted: (text) => submitted = text,
+            onAdd: (_) {},
           ),
         ),
       );
@@ -66,7 +68,8 @@ void main() {
               controller: controller,
               hintText: 'Add item',
               addTooltip: 'Add',
-              onSubmitted: (text) => submitted = text,
+              onSubmitted: (_) {},
+              onAdd: (text) => submitted = text,
             ),
           ),
           brightness: brightness,

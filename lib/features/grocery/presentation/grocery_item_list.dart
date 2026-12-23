@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:moms_list/design_system/design_system.dart';
 import 'package:moms_list/features/grocery/application/grocery_providers.dart';
+import 'package:moms_list/features/grocery/domain/list_kind.dart';
 import 'package:moms_list/features/grocery/domain/list_lines.dart';
 import 'package:moms_list/features/grocery/presentation/grocery_item_tile.dart';
 import 'package:moms_list/features/grocery/presentation/item_category_style.dart';
@@ -18,11 +19,15 @@ class GroceryItemList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final lines = ref.watch(storeLinesProvider(storeId)).value ?? const [];
+    final isChecklist = ref.watch(
+      storeProvider(storeId).select((list) => list?.kind == ListKind.checklist),
+    );
 
     return SingleChildScrollView(
       child: GlidingColumn(
         children: [
-          for (var i = 0; i < lines.length; i++) _line(context, lines, i),
+          for (var i = 0; i < lines.length; i++)
+            _line(context, lines, i, isChecklist: isChecklist),
         ],
       ),
     );
@@ -30,7 +35,12 @@ class GroceryItemList extends ConsumerWidget {
 
   // Headings are keyed by their widget type or category, so they can't
   // match an item's `ValueKey<String>`.
-  static Widget _line(BuildContext context, List<ListLine> lines, int i) {
+  static Widget _line(
+    BuildContext context,
+    List<ListLine> lines,
+    int i, {
+    required bool isChecklist,
+  }) {
     final l10n = context.l10n;
     return switch (lines[i]) {
       ItemLine(:final item) => GroceryItemTile(
@@ -46,11 +56,15 @@ class GroceryItemList extends ConsumerWidget {
       ),
       GotItLine(:final count) => SectionHeading(
         key: const ValueKey(SectionHeading),
-        label: l10n.gotItHeading(count),
+        label: isChecklist
+            ? l10n.checklistDoneHeading(count)
+            : l10n.gotItHeading(count),
       ),
       NothingToGetLine() => EmptyState(
         key: const ValueKey(EmptyState),
-        message: l10n.groceryListEmptyMessage,
+        message: isChecklist
+            ? l10n.checklistEmptyMessage
+            : l10n.groceryListEmptyMessage,
       ),
     };
   }

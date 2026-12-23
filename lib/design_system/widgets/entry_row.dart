@@ -3,8 +3,8 @@ import 'package:moms_list/design_system/theme/app_palette.dart';
 import 'package:moms_list/design_system/tokens/app_spacing.dart';
 import 'package:moms_list/design_system/widgets/field_decoration.dart';
 
-/// The white text box at the top of a list for typing a new item or
-/// store. It carries on the header's navy, so it reads as part of it.
+/// The white text box at the top of a list for typing a new item. It
+/// carries on the header's navy, so it reads as part of it.
 ///
 /// Pressing return calls [onSubmitted], and the + at the start of the box
 /// calls [onAdd].

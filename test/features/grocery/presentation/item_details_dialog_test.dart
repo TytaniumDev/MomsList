@@ -57,6 +57,18 @@ void main() {
       expect(find.text('Dairy & eggs'), findsOneWidget);
     });
 
+    testWidgets('has no category for an item on a checklist', (tester) async {
+      await repository.addStore(
+        id: 'albertsons',
+        name: 'Packing',
+        kind: ListKind.checklist,
+      );
+      await open(tester);
+
+      expect(find.text('Category'), findsNothing);
+      expect(find.text('How many'), findsOneWidget);
+    });
+
     testWidgets('saves the category, how many and notes', (tester) async {
       await open(tester);
 

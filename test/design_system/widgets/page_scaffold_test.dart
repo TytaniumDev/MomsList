@@ -26,6 +26,21 @@ void main() {
       expect(find.text('Body'), findsOneWidget);
     });
 
+    testWidgets('puts the bottom bar under the body', (tester) async {
+      await tester.pumpApp(
+        const PageScaffold(
+          title: 'Stores',
+          bottomBar: Text('Tabs'),
+          body: SizedBox.expand(key: Key('body')),
+        ),
+      );
+
+      expect(
+        tester.getBottomLeft(find.byKey(const Key('body'))).dy,
+        tester.getTopLeft(find.text('Tabs')).dy,
+      );
+    });
+
     testWidgets('fills the strip below the safe area with the header color', (
       tester,
     ) async {
@@ -41,7 +56,7 @@ void main() {
 
       final strip = find.byWidgetPredicate(
         (widget) =>
-            widget is ColoredBox && widget.color == AppColors.legalPad.cover,
+            widget is ColoredBox && widget.color == AppColors.light.brand,
       );
       expect(
         tester.getRect(strip),

@@ -1,5 +1,6 @@
 import 'package:moms_list/features/grocery/domain/grocery_item.dart';
 import 'package:moms_list/features/grocery/domain/item_category.dart';
+import 'package:moms_list/features/grocery/domain/list_kind.dart';
 import 'package:moms_list/features/grocery/domain/store.dart';
 
 /// Mom's stores and every item she has added to them.
@@ -14,9 +15,17 @@ abstract interface class GroceryRepository {
   /// Every item at every store, in no particular order.
   Stream<List<GroceryItem>> watchItems();
 
-  Future<void> addStore({required String id, required String name});
+  /// Adds a list of [kind] called [name].
+  Future<void> addStore({
+    required String id,
+    required String name,
+    ListKind kind = ListKind.groceries,
+  });
 
   Future<void> renameStore({required String id, required String name});
+
+  /// Saves what's written in a [ListKind.text] note, exactly as typed.
+  Future<void> updateText({required String id, required String text});
 
   /// Deletes the store and all of its items.
   Future<void> deleteStore(String id);

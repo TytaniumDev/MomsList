@@ -1,3 +1,5 @@
+import 'package:moms_list/features/grocery/domain/list_kind.dart';
+
 /// How a store's list is ordered, picked from the ⋮ button on the list.
 enum ItemSort {
   /// Items to get grouped under a heading per category, in the order Mom
@@ -24,6 +26,11 @@ enum ItemSort {
 
   /// Whether items are ordered by name.
   bool get isAlphabetical => this == aToZ || this == zToA;
+
+  /// This sort on a list of [kind]. Without categories there are no
+  /// headings to sort into, so it's by status instead.
+  ItemSort forKind(ListKind kind) =>
+      this == byCategory && !kind.hasCategories ? uncheckedFirst : this;
 
   /// What sorting by status switches to: the other way round when the list
   /// is already sorted by status, otherwise unchecked first.

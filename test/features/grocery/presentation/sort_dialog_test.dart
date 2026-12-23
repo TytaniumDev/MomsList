@@ -12,11 +12,12 @@ void main() {
     Future<ProviderContainer> open(
       WidgetTester tester, {
       ItemSort? sort,
+      ListKind kind = ListKind.groceries,
     }) async {
       await tester.pumpApp(
         Builder(
           builder: (context) => TextButton(
-            onPressed: () => showSortDialog(context),
+            onPressed: () => showSortDialog(context, kind),
             child: const Text('Open'),
           ),
         ),
@@ -61,6 +62,14 @@ void main() {
     ) async {
       await open(tester, sort: ItemSort.uncheckedFirst);
 
+      expect(isSelected(tester, 'By status'), isTrue);
+      expect(detailOf(tester, 'By status'), 'Tap for checked items first');
+    });
+
+    testWidgets('leaves out By category for a checklist', (tester) async {
+      await open(tester, kind: ListKind.checklist);
+
+      expect(find.text('By category'), findsNothing);
       expect(isSelected(tester, 'By status'), isTrue);
       expect(detailOf(tester, 'By status'), 'Tap for checked items first');
     });
