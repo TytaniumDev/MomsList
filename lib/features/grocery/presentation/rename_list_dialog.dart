@@ -53,14 +53,11 @@ class _RenameListDialogState extends ConsumerState<RenameListDialog> {
       saveLabel: l10n.renameListSaveButton,
       onSave: _save,
       children: [
-        FormSection(
+        NameField(
           label: l10n.newListNameLabel,
-          child: NameField(
-            controller: _name,
-            hintText: '',
-            onSubmitted: (_) => _save(),
-            errorText: _nameMissing ? l10n.newListNameMissingError : null,
-          ),
+          controller: _name,
+          onSubmitted: (_) => _save(),
+          errorText: _nameMissing ? l10n.newListNameMissingError : null,
         ),
       ],
     );

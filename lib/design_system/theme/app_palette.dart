@@ -17,7 +17,6 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.tint,
     required this.brand,
     required this.onBrand,
-    required this.brandHint,
     required this.brandLight,
     required this.markers,
   });
@@ -32,7 +31,6 @@ class AppPalette extends ThemeExtension<AppPalette> {
         tint: colors.tint,
         brand: colors.brand,
         onBrand: colors.onBrand,
-        brandHint: colors.brandHint,
         brandLight: colors.brandLight,
         markers: colors.markers,
       );
@@ -59,9 +57,6 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// Text and icons on [brand].
   final Color onBrand;
 
-  /// The hint in a text box in the header.
-  final Color brandHint;
-
   /// The + button on the tab bar. Its icon is [brand].
   final Color brandLight;
 
@@ -84,7 +79,6 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? tint,
     Color? brand,
     Color? onBrand,
-    Color? brandHint,
     Color? brandLight,
     Map<MarkerColor, Color>? markers,
   }) => AppPalette(
@@ -95,7 +89,6 @@ class AppPalette extends ThemeExtension<AppPalette> {
     tint: tint ?? this.tint,
     brand: brand ?? this.brand,
     onBrand: onBrand ?? this.onBrand,
-    brandHint: brandHint ?? this.brandHint,
     brandLight: brandLight ?? this.brandLight,
     markers: markers ?? this.markers,
   );
@@ -111,7 +104,6 @@ class AppPalette extends ThemeExtension<AppPalette> {
       tint: Color.lerp(tint, other.tint, t)!,
       brand: Color.lerp(brand, other.brand, t)!,
       onBrand: Color.lerp(onBrand, other.onBrand, t)!,
-      brandHint: Color.lerp(brandHint, other.brandHint, t)!,
       brandLight: Color.lerp(brandLight, other.brandLight, t)!,
       markers: {
         for (final color in MarkerColor.values)
@@ -130,7 +122,6 @@ class AppPalette extends ThemeExtension<AppPalette> {
       other.tint == tint &&
       other.brand == brand &&
       other.onBrand == onBrand &&
-      other.brandHint == brandHint &&
       other.brandLight == brandLight &&
       mapEquals(other.markers, markers);
 
@@ -143,7 +134,6 @@ class AppPalette extends ThemeExtension<AppPalette> {
     tint,
     brand,
     onBrand,
-    brandHint,
     brandLight,
     Object.hashAll([for (final color in MarkerColor.values) markers[color]]),
   );

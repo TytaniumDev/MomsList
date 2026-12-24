@@ -19,7 +19,6 @@ class AppColors {
     required this.inkMuted,
     required this.brand,
     required this.onBrand,
-    required this.brandHint,
     required this.brandLight,
     required this.accent,
     required this.divider,
@@ -38,7 +37,6 @@ class AppColors {
     inkMuted: Color(0xFF4B5260),
     brand: Color(0xFF1D3557),
     onBrand: Color(0xFFFFFFFF),
-    brandHint: Color(0xFF4B5260),
     brandLight: Color(0xFF8FB3E0),
     accent: Color(0xFF1D3557),
     divider: Color(0xFFDFE3E8),
@@ -67,7 +65,6 @@ class AppColors {
     inkMuted: Color(0xFFB8BCC4),
     brand: Color(0xFF1D3557),
     onBrand: Color(0xFFFFFFFF),
-    brandHint: Color(0xFF4B5260),
     brandLight: Color(0xFF8FB3E0),
     accent: Color(0xFF8FB3E0),
     divider: Color(0xFF2E3136),
@@ -101,7 +98,7 @@ class AppColors {
   /// All main text and icons.
   final Color ink;
 
-  /// Checked-off items, hints, counts, and quiet icons.
+  /// Checked-off items, counts, and quiet icons.
   final Color inkMuted;
 
   /// Navy: the header, the bottom of the screen and filled buttons.
@@ -109,9 +106,6 @@ class AppColors {
 
   /// Text and icons on [brand], and the fill of a text box in the header.
   final Color onBrand;
-
-  /// The hint in a text box in the header, on [onBrand].
-  final Color brandHint;
 
   /// Light blue: the + button on the tab bar, which has to stand out from
   /// both [page] and [brand]. Its icon is [brand].

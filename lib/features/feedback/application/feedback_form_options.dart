@@ -18,7 +18,8 @@ void configureFeedbackForm(
     ..showBranding = false
     ..showCaptureScreenshot = false
     ..messageLabel = l10n.feedbackMessageLabel
-    ..messagePlaceholder = l10n.feedbackMessagePlaceholder
+    // No hint: in an empty box it looks like text that's already typed.
+    ..messagePlaceholder = ''
     // Only one field is shown, so there is nothing to mark as required.
     ..isRequiredLabel = ''
     ..validationErrorLabel = l10n.feedbackValidationError

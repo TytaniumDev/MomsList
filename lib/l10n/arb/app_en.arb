@@ -16,10 +16,6 @@
     "@feedbackMessageLabel": {
         "description": "Label above the feedback message box. Keep it short so it fits on one line at the largest text size"
     },
-    "feedbackMessagePlaceholder": "What's wrong, or what would you like changed?",
-    "@feedbackMessagePlaceholder": {
-        "description": "Hint shown in the empty feedback message box"
-    },
     "feedbackValidationError": "Please type a message first.",
     "@feedbackValidationError": {
         "description": "Shown when the feedback form is sent without a message"
@@ -121,9 +117,9 @@
     "@signOutDialogConfirmButton": {
         "description": "Confirms signing out"
     },
-    "addItemHint": "Add item",
-    "@addItemHint": {
-        "description": "Hint in the box at the top of a store list for typing a new item. Keep it short"
+    "addItemLabel": "Add item",
+    "@addItemLabel": {
+        "description": "Label above the box at the top of a list for typing a new item. Keep it short"
     },
     "addItemButtonTooltip": "Add",
     "@addItemButtonTooltip": {
@@ -225,10 +221,6 @@
     "itemDetailsNotesLabel": "Notes",
     "@itemDetailsNotesLabel": {
         "description": "Heading above the notes box in an item's details dialog"
-    },
-    "itemDetailsNotesHint": "Like: 2%, the big jug",
-    "@itemDetailsNotesHint": {
-        "description": "Hint in the empty notes box of an item's details dialog"
     },
     "itemDetailsCancelButton": "Cancel",
     "@itemDetailsCancelButton": {
@@ -338,17 +330,9 @@
     "@newGroceryListTitle": {
         "description": "The + button on the Groceries tab and the title of the dialog it opens"
     },
-    "newGroceryListHint": "Like: Costco",
-    "@newGroceryListHint": {
-        "description": "Hint in the box for naming a new grocery list"
-    },
     "newNoteTitle": "New note",
     "@newNoteTitle": {
         "description": "The + button on the Notes tab and the title of the dialog it opens"
-    },
-    "newNoteHint": "Like: Packing list",
-    "@newNoteHint": {
-        "description": "Hint in the box for naming a new note"
     },
     "newListKindLabel": "What kind?",
     "@newListKindLabel": {
@@ -408,9 +392,9 @@
     "@textNoteEmptyLabel": {
         "description": "Under the name of an empty text note on the Notes tab"
     },
-    "textNoteHint": "Write your note here",
-    "@textNoteHint": {
-        "description": "Hint on an empty text note page"
+    "textNoteLabel": "Note",
+    "@textNoteLabel": {
+        "description": "Label above the text on a text note's page"
     },
     "newListNameMissingError": "Type a name first.",
     "@newListNameMissingError": {

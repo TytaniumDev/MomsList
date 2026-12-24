@@ -15,12 +15,12 @@ void main() {
         addTearDown(controller.dispose);
         await tester.pumpApp(
           Scaffold(
-            body: NotesField(controller: controller, hintText: 'Like: 2%'),
+            body: NotesField(controller: controller, label: 'Notes'),
           ),
           brightness: brightness,
         );
 
-        expect(find.text('Like: 2%'), findsOneWidget);
+        expect(find.text('Notes'), findsOneWidget);
         final empty = tester.getSize(find.byType(NotesField)).height;
         await tester.enterText(find.byType(NotesField), 'a\nb\nc\nd\ne');
         await tester.pump();

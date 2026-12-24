@@ -10,7 +10,6 @@ Future<void> addGroceryList(BuildContext context) async {
   final added = await showNewListDialog(
     context,
     title: l10n.newGroceryListTitle,
-    nameHint: l10n.newGroceryListHint,
     kinds: const [ListKind.groceries],
   );
   if (added != null && context.mounted) openStorePage(context, added.id);

@@ -23,13 +23,13 @@ void main() {
       expect(options.feedback.isRequiredLabel, isEmpty);
     });
 
+    test('has no hint in the message box', () {
+      expect(options.feedback.messagePlaceholder, isEmpty);
+    });
+
     test('uses the app strings', () {
       expect(options.feedback.title, l10n.feedbackFormTitle);
       expect(options.feedback.messageLabel, l10n.feedbackMessageLabel);
-      expect(
-        options.feedback.messagePlaceholder,
-        l10n.feedbackMessagePlaceholder,
-      );
       expect(
         options.feedback.validationErrorLabel,
         l10n.feedbackValidationError,

@@ -29,7 +29,6 @@ void main() {
               onPressed: () async => added = await showNewListDialog(
                 context,
                 title: 'New list',
-                nameHint: 'Like: Costco',
                 kinds: kinds,
               ),
               child: const Text('Open'),

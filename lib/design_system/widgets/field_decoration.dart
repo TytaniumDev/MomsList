@@ -5,27 +5,21 @@ import 'package:moms_list/design_system/theme/app_palette.dart';
 import 'package:moms_list/design_system/tokens/app_spacing.dart';
 
 /// The look of every text box on a page or dialog: a soft fill with a
-/// thin edge that turns into the accent when focused, and [hintText] in
-/// muted ink. The box in the header is an `EntryRow` instead.
+/// thin edge that turns into the accent when focused. It has no hint: wrap
+/// the box in a `LabeledField`. The box in the header is an `EntryRow`
+/// instead.
 ///
 /// A one-line box is at least 48 tall, as tall as the buttons beside it.
-InputDecoration fieldDecoration(
-  BuildContext context, {
-  required String hintText,
-}) {
+InputDecoration fieldDecoration(BuildContext context) {
   final theme = Theme.of(context);
   final border = OutlineInputBorder(
     borderRadius: BorderRadius.circular(AppRadii.sm),
     borderSide: BorderSide(color: AppPalette.of(context).fieldEdge),
   );
   return InputDecoration(
-    hintText: hintText,
     isDense: true,
     filled: true,
     fillColor: AppPalette.of(context).field,
-    hintStyle: theme.textTheme.bodyLarge?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    ),
     contentPadding: EdgeInsets.symmetric(
       horizontal: AppSpacing.row,
       vertical: fieldVerticalPadding(context),

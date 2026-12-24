@@ -10,7 +10,6 @@ Future<void> addNote(BuildContext context) async {
   final added = await showNewListDialog(
     context,
     title: l10n.newNoteTitle,
-    nameHint: l10n.newNoteHint,
     kinds: const [ListKind.checklist, ListKind.text],
   );
   if (added != null && context.mounted) {

@@ -14,25 +14,18 @@ typedef NewList = ({String id, ListKind kind});
 Future<NewList?> showNewListDialog(
   BuildContext context, {
   required String title,
-  required String nameHint,
   required List<ListKind> kinds,
 }) => showDialog<NewList>(
   context: context,
-  builder: (_) => NewListDialog(title: title, nameHint: nameHint, kinds: kinds),
+  builder: (_) => NewListDialog(title: title, kinds: kinds),
 );
 
 /// The form [showNewListDialog] shows. The first of [kinds] is picked to
 /// start with. Adding without a name asks for one.
 class NewListDialog extends ConsumerStatefulWidget {
-  const new({
-    required this.title,
-    required this.nameHint,
-    required this.kinds,
-    super.key,
-  });
+  const new({required this.title, required this.kinds, super.key});
 
   final String title;
-  final String nameHint;
   final List<ListKind> kinds;
 
   @override
@@ -81,14 +74,11 @@ class _NewListDialogState extends ConsumerState<NewListDialog> {
               },
             ),
           ),
-        FormSection(
+        NameField(
           label: l10n.newListNameLabel,
-          child: NameField(
-            controller: _name,
-            hintText: widget.nameHint,
-            onSubmitted: (_) => _add(),
-            errorText: _nameMissing ? l10n.newListNameMissingError : null,
-          ),
+          controller: _name,
+          onSubmitted: (_) => _add(),
+          errorText: _nameMissing ? l10n.newListNameMissingError : null,
         ),
       ],
     );
