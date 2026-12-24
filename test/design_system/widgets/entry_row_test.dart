@@ -16,7 +16,7 @@ void main() {
           Scaffold(
             body: EntryRow(
               controller: controller,
-              hintText: 'Add item',
+              label: 'Add item',
               addTooltip: 'Add',
               onSubmitted: (_) {},
               onAdd: (_) {},
@@ -40,7 +40,7 @@ void main() {
         Scaffold(
           body: EntryRow(
             controller: controller,
-            hintText: 'Add item',
+            label: 'Add item',
             addTooltip: 'Add',
             onSubmitted: (text) => submitted = text,
             onAdd: (_) {},
@@ -66,7 +66,7 @@ void main() {
           Scaffold(
             body: EntryRow(
               controller: controller,
-              hintText: 'Add item',
+              label: 'Add item',
               addTooltip: 'Add',
               onSubmitted: (_) {},
               onAdd: (text) => submitted = text,

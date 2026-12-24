@@ -51,13 +51,16 @@ The codebase follows Very Good Ventures conventions (Very Good Core template,
   `ConfirmDialog`, `MenuDialog` (with `MenuOption`), `FormDialog` (with
   `FormSection`, `ChoiceGrid`, `QuantityStepper` and `NotesField`),
   `EmptyState`, `FadeSwitcher`, `GlidingColumn`, `AppPageRoute`, with
-  `ListRow`, `IconTile`, `CheckCircle` and `MarkerStripe` underneath).
+  `ListRow`, `IconTile`, `CheckCircle`, `MarkerStripe` and `LabeledField`
+  underneath).
   Category stripes are `MarkerColor`s, read with `AppPalette.marker`.
   Import only `package:moms_list/design_system/design_system.dart`.
   - Features build screens from these widgets and read colors through the
     theme, never raw colors or numbers. `ColorScheme.primary` is the
     accent blue for marks on the page; filled buttons, the header and the
     bottom bar use the navy `AppPalette.brand`.
+  - Text boxes never have a hint: it looks like text that's already typed.
+    Each takes a `label` and shows it above the box through `LabeledField`.
   - Design system widgets take plain values and labels (never entities,
     providers or `context.l10n`), and are tested in both themes with
     `brightnessesUnderTest`.

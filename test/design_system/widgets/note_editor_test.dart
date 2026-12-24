@@ -17,7 +17,7 @@ void main() {
         Scaffold(
           body: NoteEditor(
             controller: controller,
-            hintText: 'Write here',
+            label: 'Note',
             onChanged: onChanged ?? (_) {},
           ),
         ),
@@ -28,8 +28,10 @@ void main() {
     testWidgets('fills the page and reports changes', (tester) async {
       String? text;
       await pump(tester, onChanged: (value) => text = value);
-      expect(find.text('Write here'), findsOneWidget);
-      expect(tester.getSize(find.byType(TextField)), iPhoneProSize);
+      expect(find.text('Note'), findsOneWidget);
+      final field = tester.getRect(find.byType(TextField));
+      expect(field.width, iPhoneProSize.width);
+      expect(field.bottom, iPhoneProSize.height);
 
       await tester.enterText(find.byType(TextField), 'Hi\nMom');
 

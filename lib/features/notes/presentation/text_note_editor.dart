@@ -79,8 +79,8 @@ class _TextNoteEditorState extends ConsumerState<TextNoteEditor> {
   @override
   Widget build(BuildContext context) {
     return NoteEditor(
+      label: context.l10n.textNoteLabel,
       controller: _controller,
-      hintText: context.l10n.textNoteHint,
       onChanged: (_) => _saveSoon(),
     );
   }

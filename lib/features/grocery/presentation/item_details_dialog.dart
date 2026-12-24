@@ -75,13 +75,7 @@ class _ItemDetailsDialogState extends ConsumerState<ItemDetailsDialog> {
             increaseLabel: l10n.itemDetailsQuantityIncrease,
           ),
         ),
-        FormSection(
-          label: l10n.itemDetailsNotesLabel,
-          child: NotesField(
-            controller: _notes,
-            hintText: l10n.itemDetailsNotesHint,
-          ),
-        ),
+        NotesField(label: l10n.itemDetailsNotesLabel, controller: _notes),
       ],
     );
   }

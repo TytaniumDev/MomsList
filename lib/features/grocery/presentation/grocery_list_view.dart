@@ -75,9 +75,9 @@ class _GroceryListViewState extends ConsumerState<GroceryListView> {
     return Column(
       children: [
         EntryRow(
+          label: l10n.addItemLabel,
           controller: _controller,
           focusNode: _focusNode,
-          hintText: l10n.addItemHint,
           onSubmitted: _addAndKeepTyping,
           onAdd: _addAndStopTyping,
           addTooltip: l10n.addItemButtonTooltip,

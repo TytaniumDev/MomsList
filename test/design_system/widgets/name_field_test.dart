@@ -17,7 +17,7 @@ void main() {
         Scaffold(
           body: NameField(
             controller: controller,
-            hintText: 'Like: Costco',
+            label: 'Name',
             onSubmitted: onSubmitted ?? (_) {},
           ),
         ),
@@ -28,7 +28,7 @@ void main() {
     testWidgets('is ready to type in and submits on return', (tester) async {
       String? submitted;
       await pump(tester, onSubmitted: (name) => submitted = name);
-      expect(find.text('Like: Costco'), findsOneWidget);
+      expect(find.text('Name'), findsOneWidget);
       expect(tester.testTextInput.hasAnyClients, isTrue);
 
       tester.testTextInput.enterText('Target');
